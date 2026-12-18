@@ -105,6 +105,8 @@ details.dd div{font-size:12.5px;color:var(--mu);padding-top:4px}
 .login .logo{width:68px;height:68px;border-radius:22px;margin:0 auto 16px}.login .logo svg{width:38px;height:38px}
 .login h2{justify-content:center;font-size:21px}.login h2:before{display:none}
 #who{font-size:13px;display:flex;gap:8px;align-items:center;font-weight:700;color:var(--p)}
+.rep-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:2px solid var(--p)}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;text-align:center;font-size:13px;font-weight:700;color:var(--mu)}.sig span{display:block;border-bottom:1px solid #999;height:34px}
 .prog{height:10px;background:#eee9dd;border-radius:10px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#f7c555);transition:width .2s}
 @media (max-width:860px){
  header{padding:9px 12px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
@@ -124,7 +126,7 @@ details.dd div{font-size:12.5px;color:var(--mu);padding-top:4px}
  main{padding:12px}.card{padding:14px;border-radius:18px}
  .hero{padding:18px;border-radius:22px}.hero .big2{font-size:38px}.hero .hs{margin-inline-start:0;width:100%}.hero .hs div{flex:1 1 40%}
 }
-@media print{header,nav,.noprint,#toast{display:none!important}body{background:#fff;padding:0}.card{border:0;box-shadow:none}.hero{display:none}}
+@media print{.rep-h{border-bottom:2px solid #000}header,nav,.noprint,#toast{display:none!important}body{background:#fff;padding:0}.card{border:0;box-shadow:none}.hero{display:none}}
 </style>
 </head>
 <body>
@@ -140,6 +142,7 @@ details.dd div{font-size:12.5px;color:var(--mu);padding-top:4px}
 <div id="more">
 <a href="#/load" data-r="load" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>التحميل</a>
 <a href="#/stock" data-r="stock" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21v-8h6v8"/></svg>المخزون</a>
+<a href="#/reports" data-r="reports" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التقارير</a>
 <a href="#/review" data-r="review" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>المراجعة</a>
 <a href="#/data" data-r="data" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>البيانات</a>
 </div>
@@ -265,6 +268,7 @@ function makeLocal(){
     stat(deptId,sid,arr){L.stats[deptId]=L.stats[deptId]||{r:{}};L.stats[deptId].r[sid]=arr;persist()},
     log(e){L.log.push(e);if(L.log.length>500)L.log.shift();persist()},
     async fetchRange(c,a,b){return cl(Object.values(L.days[c]).filter(x=>x.date>=a&&x.date<=b))},
+    async fetchBy(c,f,v){return cl(Object.values(L.days[c]).filter(x=>x[f]===v))},
     async fetchLog(){return cl(L.log.slice().reverse().slice(0,100))},
     async exportAll(){return cl(L)},
     async restore(j){L=j;persist()},
@@ -305,6 +309,7 @@ async function makeFirebase(){
     stat(deptId,sid,arr){fire(F.setDoc(R('stats',deptId),{r:{[sid]:arr}},{merge:true}))},
     log(e){fire(F.addDoc(C('log'),e))},
     async fetchRange(c,a,b){const sn=await F.getDocs(F.query(C(c),F.where('date','>=',a),F.where('date','<=',b)));return sn.docs.map(d=>({...d.data(),id:d.id}))},
+    async fetchBy(c,f,v){const sn=await F.getDocs(F.query(C(c),F.where(f,'==',v)));return sn.docs.map(d=>({...d.data(),id:d.id}))},
     async fetchLog(){const sn=await F.getDocs(F.query(C('log'),F.orderBy('at','desc'),F.limit(100)));return sn.docs.map(d=>d.data())},
     async exportAll(){const o={};for(const c of ['master','schools','stats','booklets','loads','permits','returns','closings','receipts','staff']){const sn=await F.getDocs(C(c));o[c]=sn.docs.map(d=>({id:d.id,...d.data()}))}return o},
     async listStaff(){const sn=await F.getDocs(C('staff'));return sn.docs.map(d=>({email:d.id,...d.data()}))},
@@ -702,6 +707,86 @@ function exportMatch(C){if(typeof XLSX==='undefined')return toast('مكتبة Ex
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s1),'ملخص المدارس');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s2),'الأذونات');
   XLSX.writeFile(wb,`مطابقة-${m.kind}-${m.from}-${m.to}.xlsx`)}
 
+/* ---------- التقارير ---------- */
+const monthStart=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01'};
+ctx.rp={type:'driver',from:monthStart(),to:todayStr(),driver:'',item:'i1',school:'',rep:null,busy:false};
+const RI=WH==='zefta'?['i1','i108']:['i1'];
+const RI_N=id=>(ITEMS.find(i=>i.id===id)||{}).short||id;
+const fmtN=n=>Number(n||0).toLocaleString('en');
+const REPORTS=[['driver','كشف حساب السواقين'],['stock','حركة المخزون اليومية'],['lines','ملخص الخطوط'],['school','كشف مدرسة']];
+const daysIn=(a,b)=>{const o=[];for(let d=new Date(a+'T00:00:00'),e=new Date(b+'T00:00:00');d<=e;d.setDate(d.getDate()+1))o.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));return o};
+const qOf=(list,id)=>list.reduce((a,x)=>a+(((x.qty||{})[id])||0),0);
+async function buildReport(){
+  const r=ctx.rp,a=r.from,b=r.to;
+  if(r.type!=='school'&&(!a||!b||a>b))throw new Error('اختر فترة صحيحة');
+  if(r.type==='driver'){
+    const [L,R,Pm]=await Promise.all([DB.fetchRange('loads',a,b),DB.fetchRange('returns',a,b),DB.fetchRange('permits',a,b)]);
+    const Pz=Pm.filter(p=>!p.void),ids=r.driver?[r.driver]:[...new Set([...L,...R,...Pz].map(x=>x.driverId))];
+    const heads=[r.driver?'التاريخ':'السواق',...RI.flatMap(i=>[RI_N(i)+' محمّل',RI_N(i)+' موزع',RI_N(i)+' مرتجع',RI_N(i)+' فرق']),'أذونات'];
+    const key=r.driver?x=>x.date:x=>x.driverId;
+    const keys=r.driver?[...new Set([...L,...R,...Pz].map(x=>x.date))].sort():ids.map(id=>id).sort((x,y)=>driverName(x).localeCompare(driverName(y),'ar'));
+    const rows=keys.map(k=>{const l=L.filter(x=>key(x)===k),rt=R.filter(x=>key(x)===k),p=Pz.filter(x=>key(x)===k),row=[r.driver?k:driverName(k)];
+      RI.forEach(i=>{const ld=qOf(l,i),ds=qOf(p,i),rr=qOf(rt,i);row.push(ld,ds,rr,ld-ds-rr)});row.push(p.length);return row});
+    const foot=['الإجمالي',...heads.slice(1).map((h,i)=>rows.reduce((s,x)=>s+(x[i+1]||0),0))];
+    const dr=S.drivers.find(d=>d.id===r.driver),days=new Set([...L,...Pz].filter(x=>!r.driver||x.driverId===r.driver).map(x=>x.date)).size;
+    const note=r.driver?`أيام العمل: ${days}${dr&&dr.wage?` • اليومية ${fmtN(dr.wage)} • الإجمالي ${fmtN(dr.wage*days)} جنيه`:''}. الفرق الموجب = عجز، السالب = زيادة (لسه بدون تسعير).`:'الفرق الموجب = عجز على السواق، السالب = زيادة في الموزع عن المحمّل.';
+    return{title:'كشف حساب '+(r.driver?driverName(r.driver):'السواقين'),sub:`من ${a} إلى ${b}`,heads,rows,foot,note};
+  }
+  if(r.type==='stock'){
+    const [Rc,L,Rt]=await Promise.all([DB.fetchRange('receipts','0000-01-01',b),DB.fetchRange('loads','0000-01-01',b),DB.fetchRange('returns','0000-01-01',b)]);
+    const it=r.item,sel=x=>(x.qty||{})[it]||0,before=(l)=>l.filter(x=>x.date<a).reduce((s,x)=>s+sel(x),0);
+    let bal=before(Rc)-before(L)+before(Rt);const open=bal;
+    const rows=daysIn(a,b).map(d=>{const rc=Rc.filter(x=>x.date===d).reduce((s,x)=>s+sel(x),0),ld=L.filter(x=>x.date===d).reduce((s,x)=>s+sel(x),0),rt=Rt.filter(x=>x.date===d).reduce((s,x)=>s+sel(x),0);
+      if(!(rc||ld||rt))return null;bal+=rc-ld+rt;return[d,rc,ld,rt,bal]}).filter(Boolean);
+    const foot=['الإجمالي',rows.reduce((s,x)=>s+x[1],0),rows.reduce((s,x)=>s+x[2],0),rows.reduce((s,x)=>s+x[3],0),bal];
+    return{title:'حركة مخزون '+((ITEMS.find(i=>i.id===it)||{}).name||''),sub:`من ${a} إلى ${b}`,heads:['التاريخ','توريد','تحميل','مرتجع','الرصيد'],rows,foot,note:`رصيد أول الفترة: ${fmtN(open)} • رصيد آخر الفترة: ${fmtN(bal)}. الرصيد = التوريد − التحميل + المرتجع.`};
+  }
+  if(r.type==='lines'){
+    const [L,Rt,Pm]=await Promise.all([DB.fetchRange('loads',a,b),DB.fetchRange('returns',a,b),DB.fetchRange('permits',a,b)]);
+    const Pz=Pm.filter(p=>!p.void);
+    const rows=S.lines.slice().sort((x,y)=>x.name.localeCompare(y.name,'ar',{numeric:true})).map(l=>{
+      const sch=S.schools.filter(s=>s.lineId===l.id),ids=new Set(sch.map(s=>s.id)),p=Pz.filter(x=>ids.has(x.schoolId)),served=new Set(p.map(x=>x.schoolId)).size;
+      const ld=L.filter(x=>x.lineId===l.id),rt=Rt.filter(x=>x.lineId===l.id);
+      const m=p.reduce((s,x)=>s+mealsOf(x.qty),0),dist=qOf(p,'i1')+(RI.includes('i108')?qOf(p,'i108'):0),lo=qOf(ld,'i1')+(RI.includes('i108')?qOf(ld,'i108'):0),re=qOf(rt,'i1')+(RI.includes('i108')?qOf(rt,'i108'):0);
+      return[l.name,driverName(l.driverId),sch.length,served,p.length,lo,dist,re,lo-dist-re,m]});
+    const foot=['الإجمالي','',...[2,3,4,5,6,7,8,9].map(i=>rows.reduce((s,x)=>s+x[i],0))];
+    return{title:'ملخص الخطوط',sub:`من ${a} إلى ${b}`,heads:['الخط','السواق','مدارس','اتخدمت','أذونات','محمّل','موزع','مرتجع','الفرق','وجبات'],rows,foot,note:'الأرقام بالكراتين (سادة 40 وسادة 108). الفرق الموجب = عجز على الخط.'};
+  }
+  if(r.type==='school'){
+    if(!r.school)throw new Error('اختر المدرسة');
+    const Pm=(await DB.fetchBy('permits','schoolId',r.school)).filter(p=>!p.void).sort((x,y)=>x.date.localeCompare(y.date)||(x.no||0)-(y.no||0));
+    const sc=schoolById(r.school)||{};
+    const rows=Pm.map(p=>[p.date,p.no||'بدون رقم',driverName(p.driverId),...RI.map(i=>(p.qty||{})[i]||0),mealsOf(p.qty)]);
+    const foot=['الإجمالي',Pm.length+' إذن','',...RI.map((i,k)=>rows.reduce((s,x)=>s+x[3+k],0)),rows.reduce((s,x)=>s+x[3+RI.length],0)];
+    return{title:'كشف مدرسة: '+(sc.name||''),sub:`${sc.stage||''} • ${lineName(sc.lineId)} • كل الموسم`,heads:['التاريخ','رقم الإذن','السواق',...RI.map(RI_N),'وجبات'],rows,foot,note:''};
+  }
+}
+function exportReport(R){if(typeof XLSX==='undefined')return toast('مكتبة Excel مش متحملة، اتأكد من النت');
+  const ws=XLSX.utils.aoa_to_sheet([[R.title],[R.sub],[],R.heads,...R.rows,R.foot]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'تقرير');XLSX.writeFile(wb,R.title.replace(/[\\/:*?"<>|]/g,' ')+'.xlsx')}
+async function runReport(){const r=ctx.rp;r.busy=true;r.rep=null;viewReports();
+  try{r.rep=await buildReport()}catch(e){if(e&&e.message&&!e.code)toast(e.message);else reportErr(e);r.rep=null}
+  r.busy=false;viewReports()}
+function viewReports(){
+  const r=ctx.rp,R=r.rep;
+  const schools=S.schools.slice().sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  app.innerHTML=`<div class="card noprint"><h2>التقارير</h2><div class="tabs">${REPORTS.map(t=>`<button data-rt="${t[0]}" class="${r.type===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+  <div class="row">${r.type==='school'?`<div style="flex:1;min-width:230px"><label>المدرسة</label><select id="rsch">${opts(schools,r.school,x=>x.id,x=>schoolLabel(x),'اختر المدرسة')}</select></div>`:`<div><label>من</label><input type="date" id="rfm" value="${r.from}"></div><div><label>إلى</label><input type="date" id="rto" value="${r.to}"></div>`}
+  ${r.type==='driver'?`<div><label>السواق</label><select id="rdr">${opts(S.drivers,r.driver,x=>x.id,x=>x.name,'كل السواقين')}</select></div>`:''}
+  ${r.type==='stock'?`<div><label>الصنف</label><select id="rit">${opts(ITEMS,r.item,x=>x.id,x=>x.name)}</select></div>`:''}
+  <button class="btn" id="rrun">عرض التقرير</button></div>
+  <p class="muted" style="margin:8px 0 0">بتقرا من السيرفر مرة واحدة عند الضغط.${r.type==='school'?'':' الفترات الطويلة بتقرا حركة كتير.'}</p></div>
+  ${r.busy?'<div class="card"><p class="muted" style="margin:0">جاري إعداد التقرير...</p></div>':''}
+  ${R?`<div class="card rep"><div class="rep-h"><div><b style="font-size:19px;color:var(--p)">${esc(R.title)}</b><div class="muted">${esc(P.title)} — ${esc(R.sub)}</div></div><div class="muted">طُبع: ${esc(new Date().toLocaleString('ar-EG'))}</div></div>
+  ${R.rows.length?`<div class="wrap"><table class="t"><tr>${R.heads.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${R.rows.map(x=>`<tr>${x.map(c=>`<td>${typeof c==='number'?fmtN(c):esc(c)}</td>`).join('')}</tr>`).join('')}<tr style="font-weight:800;background:#f7f4ec">${R.foot.map(c=>`<td style="background:#f7f4ec">${typeof c==='number'?fmtN(c):esc(c)}</td>`).join('')}</tr></table></div>`:'<p class="muted">مفيش حركة في الفترة دي.</p>'}
+  ${R.note?`<p class="muted">${esc(R.note)}</p>`:''}
+  <div class="sig"><div>إعداد: ${esc((DB.user&&DB.user.name)||'')}<span></span></div><div>أمين المخزن<span></span></div><div>المراجعة<span></span></div></div>
+  <div class="row noprint" style="margin-top:12px"><button class="btn sec" id="rpx">تصدير Excel</button><button class="btn sec" onclick="window.print()">طباعة</button></div></div>`:''}`;
+  $$('[data-rt]').forEach(b=>b.onclick=()=>{r.type=b.dataset.rt;r.rep=null;viewReports()});
+  const g=(id,f)=>{const e=$('#'+id);if(e)e.onchange=()=>f(e.value)};
+  g('rfm',v=>r.from=v);g('rto',v=>r.to=v);g('rdr',v=>r.driver=v);g('rit',v=>r.item=v);g('rsch',v=>r.school=v);
+  $('#rrun').onclick=runReport;const x=$('#rpx');if(x)x.onclick=()=>exportReport(R);
+}
+
 /* ---------- البيانات ---------- */
 function viewData(){
   const all=[['schools','المدارس'],['lines','الخطوط والسواقين'],['booklets','الدفاتر'],['pos','الماكينات'],['backup','استيراد ونسخ']];
@@ -828,7 +913,7 @@ function viewStock(){
 
 /* ---------- الدخول والتشغيل ---------- */
 const app=document.getElementById('app');
-const routes={match:viewMatch,stock:viewStock,home:viewHome,load:viewLoad,permits:viewPermits,close:viewClose,review:viewReview,data:viewData};
+const routes={reports:viewReports,match:viewMatch,stock:viewStock,home:viewHome,load:viewLoad,permits:viewPermits,close:viewClose,review:viewReview,data:viewData};
 function go(){if(!started)return;const r=(location.hash.replace('#/','')||'home');$$('nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r));const mo=$('#more');mo.classList.remove('open');$('#morebtn').classList.toggle('on',!!$('#more a.on'));const m=$('main');m.style.animation='none';void m.offsetWidth;m.style.animation='';(routes[r]||viewHome)()}
 let started=false;
 function renderWho(){const w=$('#who');if(DB.mode==='firebase'){w.innerHTML=`<span>${esc(DB.user.name)}${DB.user.owner?' (مالك)':''}</span><button class="btn sm sec" id="so">خروج</button>`;$('#so').onclick=async()=>{await DB.signOut();location.reload()}}else w.innerHTML='<span>وضع تجريبي محلي</span>'}
