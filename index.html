@@ -285,6 +285,7 @@ async function makeFirebase(){
     signOut(){return Au.signOut(auth)},
     async authorize(u){const email=(u.email||'').toLowerCase(),cfgOwner=email===String(CFG.ownerEmail||'').toLowerCase();let s=null;
       try{const sn=await F.getDoc(R('staff',email));if(sn.exists())s=sn.data()}catch(e){if(!cfgOwner)return{ok:false,err:e}}
+      if(cfgOwner&&!(s&&s.role==='owner'&&s.active===true)){try{const o={name:u.displayName||email,role:'owner',active:true};await F.setDoc(R('staff',email),o);s=o}catch(e){console.warn('owner bootstrap',e)}}
       const owner=cfgOwner||!!(s&&s.role==='owner');if(!(owner||(s&&s.active===true)))return{ok:false};
       D.user={email,name:(s&&s.name)||u.displayName||email,owner};return{ok:true}},
     start(h){H=h;
