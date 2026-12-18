@@ -168,6 +168,7 @@ const PROFILES={
   pos:[{k:'posQty',label:'كمية الماكينة (كراتين مقروءة)',short:'الماكينة',items:null}],
   seed:()=>seedMaster()},
  zefta:{title:'مخزن زفتى الفرعي',sub:'إدارة زفتى التعليمية',ls:'warehouse_zefta_v1',mixedKinds:true,
+  azItems:['i1','io'],
   periods:{'تربية وتعليم':[['المطابقة 1','2026-09-27','2026-09-30'],['المطابقة 2','2026-10-01','2026-10-15'],['المطابقة 3','2026-10-16','2026-10-30'],['المطابقة 4','2026-11-01','2026-11-15'],['المطابقة 5','2026-11-16','2026-11-30'],['المطابقة 6','2026-12-01','2026-12-15']],'أزهر':[['المطابقة 1','2026-09-27','2026-10-30'],['المطابقة 2','2026-11-01','2026-11-30']]},
   items:[{id:'i1',name:'سادة 40 جم',short:'سادة 40'},{id:'io',name:'أصناف أخرى',short:'أخرى'},{id:'i108',name:'سادة 108 (مع اللبن)',short:'سادة 108'},{id:'im',name:'لبن (شرنك)',short:'لبن شرنك'}],
   mainQty:q=>sumK(q,['i1','i108']),
@@ -391,11 +392,21 @@ function calcDay(date,dr){
   let missing=0,cartonsWithPos=0,posSum=0;const mism=[];
   ps.forEach(p=>p.imp?0:P.pos.forEach(g=>{const e=posExp(p,g);if(e<=0)return;const v=posVal(p,g);if(v==null){missing++;return}cartonsWithPos+=e;posSum+=v;if(v!==e)mism.push({p,g,exp:e,read:v})}));
   const flags=ps.reduce((a,p)=>a+(flagsOf(p).length?1:0),0);
-  return{loaded,dist,ret,diff,permits:ps.length,missing,posDiff:cartonsWithPos-posSum,cartonsWithPos,posSum,mism,flags,meals:ps.reduce((a,p)=>a+mealsOf(p.qty),0)};
+  let kinds=null;
+  if(AZ){const azL=sumAz(loadsOf(date,dr)),azR=sumAz(returnsOf(date,dr)),dk=k=>sumQty(ps.filter(p=>kindOfPermit(p)===k));
+    kinds=[['تربية وتعليم',subQ(loaded,azL),dk('تربية وتعليم'),subQ(ret,azR)],['أزهر',azL,dk('أزهر'),azR]].map(([k,l,d,r])=>({k,l,d,r,diff:subQ(subQ(l,d),r)}))}
+  return{kinds,loaded,dist,ret,diff,permits:ps.length,missing,posDiff:cartonsWithPos-posSum,cartonsWithPos,posSum,mism,flags,meals:ps.reduce((a,p)=>a+mealsOf(p.qty),0)};
 }
 function qtyStr(q){return ITEMS.filter(i=>q&&q[i.id]).map(i=>`${i.short}: ${q[i.id]}`).join(' ، ')||'—'}
 function readQty(root){const q={};$$('[data-item]',root).forEach(i=>{const n=n0(i.value);if(n>0)q[i.dataset.item]=n});return q}
 function qtyInputs(q){return ITEMS.map(i=>`<div><label>${esc(i.name)}</label><input data-item="${i.id}" inputmode="numeric" value="${q&&q[i.id]?q[i.id]:''}"></div>`).join('')}
+const AZ=P.azItems||null;
+const sumAz=list=>{const o={};list.forEach(x=>{const q=x.az||{};for(const k in q)o[k]=(o[k]||0)+(Number(q[k])||0)});return o};
+const subQ=(a,b)=>{const o={};ITEMS.forEach(i=>{const v=(a[i.id]||0)-(b[i.id]||0);if(v)o[i.id]=v});return o};
+const kindOfPermit=p=>{const s=schoolById(p.schoolId);return s?schoolKind(s):'تربية وتعليم'};
+function splitInputs(q,az,idE,idA){const edu=subQ(q||{},az||{});
+  return`<h2 style="margin-top:12px">تربية وتعليم (كراتين)</h2><div class="grid" id="${idE}">${qtyInputs(edu)}</div><h2 style="margin-top:12px">أزهر (كراتين)</h2><div class="grid" id="${idA}">${AZ.map(k=>{const it=ITEMS.find(i=>i.id===k);return`<div><label>${esc(it.name)}</label><input data-az="${k}" inputmode="numeric" value="${az&&az[k]?az[k]:''}"></div>`}).join('')}</div>`}
+function readSplit(rE,rA){const q=readQty(rE),az={};$$('[data-az]',rA).forEach(i=>{const n=n0(i.value);if(n>0){az[i.dataset.az]=n;q[i.dataset.az]=(q[i.dataset.az]||0)+n}});return{q,az}}
 const delBtn=(attr,id)=>canDel()?` <button class="btn sm bad" ${attr}="${esc(id)}">حذف</button>`:'';
 
 /* ---------- الصفحة الرئيسية ---------- */
@@ -425,21 +436,21 @@ function viewLoad(){
   const ls=dr?S.lines.filter(l=>l.driverId===dr):S.lines;
   const lineId=lf.lineId||(editing&&editing.lineId)||(ls[0]&&ls[0].id)||'';
   const posId=lf.posId!=null?lf.posId:(editing?editing.posId:((S.pos.find(p=>p.lineId===lineId)||{}).id||''));
-  const list=loadsOf(d).map(l=>`<tr><td>${esc(driverName(l.driverId))}</td><td>${esc(lineName(l.lineId))}</td><td>${esc((S.pos.find(p=>p.id===l.posId)||{}).code||'—')}</td><td>${esc(qtyStr(l.qty))}</td><td><button class="btn sm sec" data-ed="${esc(l.id)}">تعديل</button>${delBtn('data-del',l.id)}</td></tr>`).join('');
+  const list=loadsOf(d).map(l=>`<tr><td>${esc(driverName(l.driverId))}</td><td>${esc(lineName(l.lineId))}</td><td>${esc((S.pos.find(p=>p.id===l.posId)||{}).code||'—')}</td><td>${esc(qtyStr(l.qty))}${l.az&&cart(l.az)?` <span class="chip">منها أزهر ${cart(l.az)}</span>`:''}</td><td><button class="btn sm sec" data-ed="${esc(l.id)}">تعديل</button>${delBtn('data-del',l.id)}</td></tr>`).join('');
   app.innerHTML=`<div class="card"><h2>${editing?'تعديل تحميل':'تحميل الصبح'} - ${esc(d)}</h2>
   <div class="grid"><div><label>السواق</label><select id="ld">${opts(S.drivers,dr,x=>x.id,x=>x.name,'اختر السواق')}</select></div>
   <div><label>الخط</label><select id="ll">${opts(ls,lineId,x=>x.id,x=>x.name+' ('+x.dept+')')}</select></div>
   <div><label>الماكينة (POS)</label><select id="lp">${opts(S.pos,posId,x=>x.id,x=>x.code+(x.lineId?' - '+lineName(x.lineId):''),'بدون')}</select></div></div>
-  <h2 style="margin-top:12px">الكميات (كراتين)</h2><div class="grid" id="lq">${qtyInputs(editing&&editing.qty)}</div>
+  ${AZ?splitInputs(editing&&editing.qty,editing&&editing.az,'lq','lqa'):`<h2 style="margin-top:12px">الكميات (كراتين)</h2><div class="grid" id="lq">${qtyInputs(editing&&editing.qty)}</div>`}
   <div class="row" style="margin-top:12px"><button class="btn" id="lsave">${editing?'حفظ التعديل':'حفظ التحميل'}</button>${editing?'<button class="btn sec" id="lcancel">إلغاء</button>':''}</div></div>
   <div class="card"><h2>تحميلات اليوم</h2>${list?`<div class="wrap"><table class="t"><tr><th>السواق</th><th>الخط</th><th>الماكينة</th><th>الكميات</th><th></th></tr>${list}</table></div>`:'<p class="muted">لسه مفيش تحميل.</p>'}</div>`;
   $('#ld').onchange=e=>{lf.driverId=e.target.value;lf.lineId='';lf.posId=null;viewLoad()};
   $('#ll').onchange=e=>{lf.lineId=e.target.value;lf.posId=(S.pos.find(p=>p.lineId===e.target.value)||{}).id||'';viewLoad()};
   $('#lp').onchange=e=>{lf.posId=e.target.value};
   $('#lsave').onclick=()=>{
-    const driverId=$('#ld').value,lId=$('#ll').value,q=readQty($('#lq'));
+    const driverId=$('#ld').value,lId=$('#ll').value,{q,az}=AZ?readSplit($('#lq'),$('#lqa')):{q:readQty($('#lq')),az:{}};
     if(!driverId)return toast('اختر السواق');if(!lId)return toast('اختر الخط');if(!cart(q))return toast('اكتب الكميات');
-    const rec={id:editing?editing.id:uid(),date:d,driverId,lineId:lId,posId:$('#lp').value,qty:q};
+    const rec={id:editing?editing.id:uid(),date:d,driverId,lineId:lId,posId:$('#lp').value,qty:q,az};
     put('loads',rec);ctx.driverId=driverId;ctx.lf={};toast('اتحفظ التحميل');viewLoad();
   };
   const c=$('#lcancel');if(c)c.onclick=()=>{ctx.lf={};viewLoad()};
@@ -536,12 +547,13 @@ function viewClose(){
     const c=calcDay(d,dr),cl=closingOf(d,dr),rets=returnsOf(d,dr);
     const rows=ITEMS.filter(i=>c.diff[i.id]!==undefined).map(i=>{const v=c.diff[i.id];return`<tr><td>${esc(i.name)}</td><td>${c.loaded[i.id]||0}</td><td>${c.dist[i.id]||0}</td><td>${c.ret[i.id]||0}</td><td class="${v!==0?'red':'grn'}">${v>0?'عجز '+v:v<0?'زيادة '+(-v):'سليم'}</td></tr>`}).join('');
     const posIssue=c.posDiff!==0||c.missing>0;
-    const retRows=rets.map(r=>`<tr><td>${esc(qtyStr(r.qty))}</td><td>${r.ok?'<span class="pill ok">مبرر</span>':'<span class="pill bad">غير مبرر</span>'}</td><td>${esc(r.reason||'')}</td><td>${cl?'':`<button class="btn sm bad" data-rdel="${esc(r.id)}">حذف</button>`}</td></tr>`).join('');
+    const retRows=rets.map(r=>`<tr><td>${esc(qtyStr(r.qty))}${r.az&&cart(r.az)?` <span class="chip">منها أزهر ${cart(r.az)}</span>`:''}</td><td>${r.ok?'<span class="pill ok">مبرر</span>':'<span class="pill bad">غير مبرر</span>'}</td><td>${esc(r.reason||'')}</td><td>${cl?'':`<button class="btn sm bad" data-rdel="${esc(r.id)}">حذف</button>`}</td></tr>`).join('');
     body=`${cl?`<div class="msg ok">مقفول ${esc(new Date(cl.closedAt).toLocaleString('ar-EG'))} بواسطة ${esc(cl.by||'')}${cl.posStatus?' | الماكينة: '+(cl.posStatus==='excused'?'فرق مبرر ('+esc(cl.reason)+')':'فرق غير مبرر'):''}${Object.keys(cl.shortage||{}).length?' | <b>عجز بانتظار التسعير: '+esc(qtyStr(cl.shortage))+'</b>':''} <button class="btn sm sec noprint" id="reopen">فتح التقفيل</button></div>`:''}
     <div class="card"><h2>١) المحمّل = الموزع + المرتجع</h2>${rows?`<div class="wrap"><table class="t"><tr><th>الصنف</th><th>محمّل</th><th>موزع (أذونات)</th><th>مرتجع</th><th>الرصيد</th></tr>${rows}</table></div>`:'<p class="muted">مفيش تحميل ولا أذونات للسواق في اليوم ده.</p>'}
     <p class="muted">وجبات موزعة: ${c.meals.toLocaleString('en')} | أذونات: ${c.permits}</p></div>
+    ${c.kinds&&c.kinds.some(x=>Object.keys(x.l).length||Object.keys(x.d).length)?`<div class="card"><h2>حسب الجهة (تربية وتعليم / أزهر)</h2><div class="wrap"><table class="t"><tr><th>الجهة</th><th>الصنف</th><th>محمّل</th><th>موزع (أذونات)</th><th>مرتجع</th><th>الرصيد</th></tr>${c.kinds.flatMap(x=>ITEMS.filter(i=>x.l[i.id]||x.d[i.id]||x.r[i.id]).map(i=>{const v=x.diff[i.id]||0;return`<tr><td>${esc(x.k)}</td><td>${esc(i.short)}</td><td>${x.l[i.id]||0}</td><td>${x.d[i.id]||0}</td><td>${x.r[i.id]||0}</td><td class="${v?'red':'grn'}">${v>0?'عجز '+v:v<0?'زيادة '+(-v):'سليم'}</td></tr>`})).join('')}</table></div><p class="muted">الرصيد الكلي فوق هو المرجع للتقفيل. الفصل بالجهة بيعتمد على اللي اتسجل كأزهر في التحميل والمرتجع.</p></div>`:''}
     <div class="card"><h2>المرتجع</h2>${retRows?`<div class="wrap"><table class="t"><tr><th>الكميات</th><th>الحالة</th><th>السبب</th><th></th></tr>${retRows}</table></div>`:'<p class="muted">لا يوجد مرتجع.</p>'}
-    ${cl?'':`<div class="noprint"><div class="grid" id="rq" style="margin-top:10px">${qtyInputs()}<div><label>الحالة</label><select id="rok"><option value="1">مبرر</option><option value="0">غير مبرر</option></select></div><div><label>السبب</label><input id="rreason"></div></div><button class="btn sec" id="radd" style="margin-top:8px">إضافة مرتجع</button></div>`}</div>
+    ${cl?'':`<div class="noprint"><div class="grid" id="rq" style="margin-top:10px">${qtyInputs()}${AZ?AZ.map(k=>`<div><label>أزهر - ${esc(ITEMS.find(i=>i.id===k).name)}</label><input data-az="${k}" inputmode="numeric"></div>`).join(''):''}<div><label>الحالة</label><select id="rok"><option value="1">مبرر</option><option value="0">غير مبرر</option></select></div><div><label>السبب</label><input id="rreason"></div></div><button class="btn sec" id="radd" style="margin-top:8px">إضافة مرتجع</button></div>`}</div>
     <div class="card"><h2>٢) الأذونات الورقية مقابل الماكينة</h2>
     <p>كراتين الأذونات اللي ليها قراءة ماكينة: <b>${c.cartonsWithPos}</b> | المقروء على الماكينة: <b>${c.posSum}</b> | الفرق: <b class="${c.posDiff!==0?'red':'grn'}">${c.posDiff}</b>${c.missing?` | <span class="red">${c.missing} إذن بدون قراءة ماكينة</span>`:''}</p>
     ${c.mism.length?`<div class="wrap"><table class="t"><tr><th>رقم الإذن</th><th>المدرسة</th><th>التطبيق</th><th>الإذن</th><th>الماكينة</th></tr>${c.mism.map(m=>`<tr><td>${m.p.no}</td><td>${esc(schoolLabel(schoolById(m.p.schoolId)))}</td><td>${esc(m.g.short)}</td><td>${m.exp}</td><td>${m.read}</td></tr>`).join('')}</table></div>`:''}
@@ -552,7 +564,7 @@ function viewClose(){
   app.innerHTML=`<div class="card noprint"><div class="grid"><div><label>السواق</label><select id="cd">${opts(drs,dr,x=>x.id,x=>(ld.includes(x.id)?'✓ ':'')+x.name,'اختر السواق')}</select></div></div></div>${body}`;
   $('#cd').onchange=e=>{ctx.driverId=e.target.value;viewClose()};
   if(!dr)return;
-  const ra=$('#radd');if(ra)ra.onclick=()=>{const q=readQty($('#rq'));if(!cart(q))return toast('اكتب الكميات');put('returns',{id:uid(),date:d,driverId:dr,qty:q,ok:$('#rok').value==='1',reason:$('#rreason').value.trim()});viewClose()};
+  const ra=$('#radd');if(ra)ra.onclick=()=>{const {q,az}=AZ?readSplit($('#rq'),$('#rq')):{q:readQty($('#rq')),az:{}};if(!cart(q))return toast('اكتب الكميات');put('returns',{id:uid(),date:d,driverId:dr,qty:q,az,ok:$('#rok').value==='1',reason:$('#rreason').value.trim()});viewClose()};
   $$('[data-rdel]').forEach(b=>b.onclick=()=>{del('returns',b.dataset.rdel);viewClose()});
   const ro=$('#reopen');if(ro)ro.onclick=()=>{const cl=closingOf(d,dr);put('closings',{...cl,status:'open'});viewClose()};
   const dc=$('#doclose');if(dc)dc.onclick=()=>{
@@ -600,7 +612,7 @@ async function importHistory(H,prog){
   const st=()=>({by:DB.user.name,byId:DB.user.email,at:Date.now(),createdBy:DB.user.name,imp:true});
   const out={loads:[],returns:[],permits:[],receipts:[]},skip={school:0,line:0};
   (H.loads||[]).forEach(x=>{const l=lineBy(x.line);if(!l){skip.line++;return}out.loads.push({id:x.id,date:x.date,driverId:drv((H.lineDrivers||{})[x.line]),lineId:l.id,posId:'',qty:x.qty,az:x.az||{},...(x.drvNote?{drvNote:x.drvNote}:{}),...st()})});
-  (H.returns||[]).forEach(x=>{const l=lineBy(x.line);if(!l){skip.line++;return}out.returns.push({id:x.id,date:x.date,driverId:drv((H.lineDrivers||{})[x.line]),lineId:l.id,qty:x.qty,ok:true,reason:'مرتجع مستورد من الشيت',...st()})});
+  (H.returns||[]).forEach(x=>{const l=lineBy(x.line);if(!l){skip.line++;return}out.returns.push({id:x.id,date:x.date,driverId:drv((H.lineDrivers||{})[x.line]),lineId:l.id,qty:x.qty,az:x.az||{},ok:true,reason:'مرتجع مستورد من الشيت',...st()})});
   const hist={};
   (H.permits||[]).forEach(x=>{const s=sMap.get(x.school[0]+'|'+x.school[1]);if(!s){skip.school++;return}
     const q={...x.qty};if(q.i1)q.io=q.i1;
