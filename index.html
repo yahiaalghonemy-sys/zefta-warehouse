@@ -17,6 +17,7 @@ header{position:sticky;top:0;z-index:30;display:flex;gap:12px;align-items:center
 .brand{display:flex;align-items:center;gap:11px}
 .logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,var(--acc),#f7c555);display:grid;place-items:center;color:#4a2f00;box-shadow:0 6px 14px -6px rgba(242,165,22,.8),inset 0 -2px 0 rgba(0,0,0,.08)}
 .logo svg{width:22px;height:22px}
+header .bk{display:inline-flex;align-items:center;gap:2px;min-height:38px;padding:0 12px 0 8px;border-radius:12px;border:1px solid var(--bd);background:#fff;color:var(--p);font:inherit;font-size:13px;font-weight:800;cursor:pointer;flex:none}header .bk svg{width:18px;height:18px}
 header h1{font-size:17px;font-weight:800;margin:0;line-height:1.15;color:var(--p)}
 header h1 small{display:block;font-size:11.5px;font-weight:600;color:var(--mu)}
 .hr{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
@@ -131,6 +132,7 @@ details.dd div{font-size:12.5px;color:var(--mu);padding-top:4px}
 </head>
 <body>
 <header>
+<button id="back" class="bk" aria-label="رجوع" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></button>
 <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h1>مخزن البسكوت<small>توزيع مدارس الغربية</small></h1></div>
 <div class="hr"><input type="date" id="gdate" title="تاريخ اليوم"><span id="sync" class="pill" style="display:none"></span><span id="who"></span></div>
 <nav id="nav">
@@ -914,7 +916,7 @@ function viewStock(){
 /* ---------- الدخول والتشغيل ---------- */
 const app=document.getElementById('app');
 const routes={reports:viewReports,match:viewMatch,stock:viewStock,home:viewHome,load:viewLoad,permits:viewPermits,close:viewClose,review:viewReview,data:viewData};
-function go(){if(!started)return;const r=(location.hash.replace('#/','')||'home');$$('nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r));const mo=$('#more');mo.classList.remove('open');$('#morebtn').classList.toggle('on',!!$('#more a.on'));const m=$('main');m.style.animation='none';void m.offsetWidth;m.style.animation='';(routes[r]||viewHome)()}
+function go(){if(!started)return;const r=(location.hash.replace('#/','')||'home');$$('nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r));const mo=$('#more');mo.classList.remove('open');$('#morebtn').classList.toggle('on',!!$('#more a.on'));const bk=$('#back');if(bk){bk.style.display=r==='home'?'none':'inline-flex';bk.onclick=()=>{if(history.length>1)history.back();else location.hash='#/home'}};const m=$('main');m.style.animation='none';void m.offsetWidth;m.style.animation='';(routes[r]||viewHome)()}
 let started=false;
 function renderWho(){const w=$('#who');if(DB.mode==='firebase'){w.innerHTML=`<span>${esc(DB.user.name)}${DB.user.owner?' (مالك)':''}</span><button class="btn sm sec" id="so">خروج</button>`;$('#so').onclick=async()=>{await DB.signOut();location.reload()}}else w.innerHTML='<span>وضع تجريبي محلي</span>'}
 function startApp(){
