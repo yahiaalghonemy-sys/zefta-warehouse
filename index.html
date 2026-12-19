@@ -144,6 +144,7 @@ details.dd div{font-size:12.5px;color:var(--mu);padding-top:4px}
 <div id="more">
 <a href="#/load" data-r="load" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>التحميل</a>
 <a href="#/stock" data-r="stock" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21v-8h6v8"/></svg>المخزون</a>
+<a href="#/drafts" data-r="drafts" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg>المسودات</a>
 <a href="#/reports" data-r="reports" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التقارير</a>
 <a href="#/review" data-r="review" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>المراجعة</a>
 <a href="#/data" data-r="data" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>البيانات</a>
@@ -269,8 +270,8 @@ function makeLocal(){
     bookletNums(bid,set,unset){const b=L.booklets[bid];if(!b)return;b.nums=b.nums||{};Object.entries(set||{}).forEach(([k,v])=>b.nums[k]=v);(unset||[]).forEach(k=>delete b.nums[k]);persist()},
     stat(deptId,sid,arr){L.stats[deptId]=L.stats[deptId]||{r:{}};L.stats[deptId].r[sid]=arr;persist()},
     log(e){L.log.push(e);if(L.log.length>500)L.log.shift();persist()},
-    async fetchRange(c,a,b){return cl(Object.values(L.days[c]).filter(x=>x.date>=a&&x.date<=b))},
-    async fetchBy(c,f,v){return cl(Object.values(L.days[c]).filter(x=>x[f]===v))},
+    async fetchRange(c,a,b){return cl(Object.values(L.days[c]).filter(x=>x.date>=a&&x.date<=b&&!x.draft))},
+    async fetchBy(c,f,v){return cl(Object.values(L.days[c]).filter(x=>x[f]===v&&!x.draft))},
     async fetchLog(){return cl(L.log.slice().reverse().slice(0,100))},
     async exportAll(){return cl(L)},
     async restore(j){L=j;persist()},
@@ -310,8 +311,8 @@ async function makeFirebase(){
     bookletNums(bid,set,unset){const u={};Object.entries(set||{}).forEach(([k,v])=>u['nums.'+k]=v);(unset||[]).forEach(k=>u['nums.'+k]=F.deleteField());fire(F.updateDoc(R('booklets',bid),u))},
     stat(deptId,sid,arr){fire(F.setDoc(R('stats',deptId),{r:{[sid]:arr}},{merge:true}))},
     log(e){fire(F.addDoc(C('log'),e))},
-    async fetchRange(c,a,b){const sn=await F.getDocs(F.query(C(c),F.where('date','>=',a),F.where('date','<=',b)));return sn.docs.map(d=>({...d.data(),id:d.id}))},
-    async fetchBy(c,f,v){const sn=await F.getDocs(F.query(C(c),F.where(f,'==',v)));return sn.docs.map(d=>({...d.data(),id:d.id}))},
+    async fetchRange(c,a,b){const sn=await F.getDocs(F.query(C(c),F.where('date','>=',a),F.where('date','<=',b)));return sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.draft)},
+    async fetchBy(c,f,v){const sn=await F.getDocs(F.query(C(c),F.where(f,'==',v)));return sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.draft)},
     async fetchLog(){const sn=await F.getDocs(F.query(C('log'),F.orderBy('at','desc'),F.limit(100)));return sn.docs.map(d=>d.data())},
     async exportAll(){const o={};for(const c of ['master','schools','stats','booklets','loads','permits','returns','closings','receipts','staff']){const sn=await F.getDocs(C(c));o[c]=sn.docs.map(d=>({id:d.id,...d.data()}))}return o},
     async listStaff(){const sn=await F.getDocs(C('staff'));return sn.docs.map(d=>({email:d.id,...d.data()}))},
@@ -337,7 +338,7 @@ const handlers={
   schools(rows){if(setIfChanged('schools',rows,true))scheduleRender()},
   stats(m){if(setIfChanged('stats',m,false))scheduleRender()},
   booklets(rows){if(setIfChanged('booklets',rows,true))scheduleRender()},
-  day(k,rows){if(setIfChanged(k,rows,true))scheduleRender()},
+  day(k,rows){if(k==='permits'){const c1=setIfChanged('permits',rows.filter(r=>!r.draft),true),c2=setIfChanged('drafts',rows.filter(r=>r.draft),true);if(c1||c2)scheduleRender();return}if(setIfChanged(k,rows,true))scheduleRender()},
   sync(p){syncPending=p;updSync()}
 };
 
@@ -380,6 +381,7 @@ function flagsOf(p){
   const f=[];if(p.void)return f;
   const q=p.qty||{};
   if(!p.no)f.push('بدون رقم إذن');
+  if(p.dnow){const a=p.dnow,q=p.qty||{};if(['i1','io','i108'].some(k=>(a[k]||0)!==(q[k]||0)))f.push('الداشبورد اتغير بعد التأكيد')}
   if(!p.imp)P.checks(q).forEach(x=>f.push(x));
   P.pos.forEach(g=>{const e=posExp(p,g),v=posVal(p,g);if(e>0&&v!=null&&v!==e)f.push(`${g.short} ${v} ≠ الإذن ${e}`)});
   const sc=schoolById(p.schoolId);
@@ -789,6 +791,78 @@ function viewReports(){
   $('#rrun').onclick=runReport;const x=$('#rpx');if(x)x.onclick=()=>exportReport(R);
 }
 
+/* ---------- مسودات الداشبورد (قراءات الماكينات) ---------- */
+S.drafts=S.drafts||[];
+const dN=s=>{s=String(s||'').replace(/[\u064B-\u0652]/g,'');[['أ','ا'],['إ','ا'],['آ','ا'],['ى','ي'],['ة','ه'],['ؤ','و'],['ئ','ي'],['ـ','']].forEach(([a,b])=>s=s.split(a).join(b));
+  s=s.replace(/ت\s*\.?\s*ا(?=\s|$)/g,' ').replace(/[.\-()]/g,' ');
+  const drop=new Set(['الابتدايه','ابتدايه','المشتركه','ش','بزفتي','ب','ال','رقم','الابتدائيه','النموزجيه','النموذجيه']);
+  return s.split(/\s+/).filter(w=>w&&!drop.has(w)).map(w=>w.replace(/^ال/,'')).join('')};
+const dBig=t=>{const m=new Map();for(let i=0;i<t.length-1;i++){const g=t.slice(i,i+2);m.set(g,(m.get(g)||0)+1)}return m};
+const dScore=(d,a)=>{if(!a||!d)return 0;if(a===d)return 2;if(a.length>=4&&d.length>=4&&(a.includes(d)||d.includes(a)))return 1+Math.min(a.length,d.length)/Math.max(a.length,d.length)*0.5;
+  const x=dBig(d),y=dBig(a);let c=0;x.forEach((v,k)=>{if(y.has(k))c+=Math.min(v,y.get(k))});const n=(d.length-1)+(a.length-1);return n>0?2*c/n:0};
+function dSuggest(name,used,q,date){const n=dN(name);
+  const qs=id=>{const t=S.permits.filter(p=>!p.void&&p.schoolId===id&&p.date===date).reduce((x,p)=>x+((p.qty||{}).i1||0),0);return t};
+  const c=S.schools.filter(s=>!s.dcode&&!used.has(s.id)).map(s=>{let sc=dScore(n,dN(s.name)),eq=false;if(q&&q.i1&&qs(s.id)===q.i1){eq=true;sc+=0.35}return{s,sc,eq}}).sort((a,b)=>b.sc-a.sc);
+  if(!c.length)return null;const th=c[0].eq?0.5:0.62;if(c[0].sc<th)return null;if(c[1]&&c[1].sc>c[0].sc-0.05)return null;return c[0].s}
+const dDriverOf=s=>{const l=S.lines.find(x=>x.id===s.lineId);return l?l.driverId||'':''};
+const dQty=r=>{const [,, ,s40,oth,s108]=r,m=S.settings.mainPacks||120,k=S.settings.milkPacks||108;
+  const q={};const a=Math.round(s40/m*100)/100,b=Math.round(oth/m*100)/100,c=Math.round(s108/k*100)/100;if(a)q.i1=a;if(b)q.io=b;if(c)q.i108=c;return q};
+function putDraft(o){const i=S.drafts.findIndex(x=>x.id===o.id);stamp(o);if(i>=0)S.drafts[i]=o;else S.drafts.push(o);DB.putDoc('permits',o.id,o)}
+function dashProcess(){
+  const pay=ctx.dpay;if(!pay)return{made:0,upd:0,unm:0};
+  const date=pay.date,byCode=new Map(S.schools.filter(s=>s.dcode).map(s=>[s.dcode,s]));
+  const used=new Set([...byCode.values()].map(s=>s.id));ctx.dunm=[];let made=0,upd=0;
+  pay.rows.forEach(r=>{const [pos,name,code]=r,q=dQty(r),sc=byCode.get(code);
+    if(!sc){const sg=dSuggest(name,used,q,date);ctx.dunm.push({pos,name,code,q,sug:sg&&sg.id});if(sg)used.add(sg.id);return}
+    const id='dr-'+date+'-'+code,conf=S.permits.find(p=>p.id===id);
+    if(conf){if(JSON.stringify(conf.dq||{})!==JSON.stringify(q)&&JSON.stringify(conf.dnow||{})!==JSON.stringify(q)){conf.dnow=q;put('permits',conf);upd++}return}
+    const old=S.drafts.find(p=>p.id===id);if(old&&old.dismissed)return;
+    if(old&&old.edited){if(JSON.stringify(old.dq||{})!==JSON.stringify(q)){old.dq=q;putDraft(old);upd++}return}
+    if(old&&JSON.stringify(old.dq||{})===JSON.stringify(q))return;
+    const rec={id,date,draft:true,no:0,void:false,bookletId:'',driverId:dDriverOf(sc),schoolId:sc.id,qty:q,dq:q,dpos:pos,dcode:code,split:{},src:'dash'};
+    if(P.pos&&P.pos.length>1){const m=S.settings.mainPacks||120;rec.posB=Math.round(((r[3]+r[4])/m)*100)/100;rec.posM=r[5]?Math.round(r[5]/(S.settings.milkPacks||108)*100)/100:null}
+    putDraft(rec);old?upd++:made++});
+  return{made,upd,unm:ctx.dunm.length}}
+window.importDash=async(date,rows)=>{
+  if(!S.depts.length)return'no';
+  if(date!==ctx.date){const g=$('#gdate');g.value=date;g.dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,2500))}
+  ctx.dpay={date,rows,at:Date.now()};const r=dashProcess();if((location.hash||'').startsWith('#/drafts'))viewDrafts();return JSON.stringify(r)};
+function viewDrafts(){
+  const d=ctx.date,pay=ctx.dpay&&ctx.dpay.date===d?ctx.dpay:null;
+  const open=S.drafts.filter(x=>!x.dismissed&&x.date===d),done=S.permits.filter(p=>p.src==='dash'&&p.date===d);
+  const cs=(l,k)=>l.reduce((a,x)=>a+((x.qty||{})[k]||0),0);
+  const by={};open.forEach(x=>(by[x.driverId||'']=by[x.driverId||'']||[]).push(x));
+  const drs=Object.keys(by).sort((a,b)=>driverName(a).localeCompare(driverName(b),'ar'));
+  const card=drs.map(dr=>`<div class="card"><h2>${esc(dr?driverName(dr):'بدون سواق')}</h2><div class="muted" style="margin:-6px 0 8px">${dr?esc([...new Set(by[dr].map(x=>lineName((schoolById(x.schoolId)||{}).lineId)))].join('، ')):'المدرسة من غير خط'}</div>
+  <div class="wrap"><table class="t"><tr><th>المدرسة</th><th>ماكينة</th><th>40</th><th>أخرى</th><th>108</th><th>رقم الإذن</th><th></th></tr>${by[dr].sort((a,b)=>a.id.localeCompare(b.id)).map(x=>{const q=x.qty||{};return`<tr data-id="${esc(x.id)}"><td>${esc(schoolLabel(schoolById(x.schoolId)))}</td><td>${esc(x.dpos||'')}</td>
+  ${['i1','io','i108'].map(k=>`<td><input class="qn" data-q="${k}" type="number" min="0" step="any" inputmode="decimal" value="${q[k]||''}" style="width:62px;min-height:36px;padding:2px 6px"></td>`).join('')}
+  <td><input class="pn" type="number" inputmode="numeric" placeholder="رقم" style="width:92px;min-height:36px;padding:2px 6px"></td>
+  <td style="white-space:nowrap"><button class="btn sm cf">تأكيد</button> <button class="btn sec sm sp" title="إذن تاني لنفس المدرسة">+</button> <button class="btn sec sm dx" title="مش اتصرف">×</button></td></tr>`}).join('')}</table></div></div>`).join('');
+  const unm=(ctx.dunm||[]).length?`<div class="card"><h2>مدارس لسه مش مربوطة (${ctx.dunm.length})</h2><p class="muted">أول مرة بس: اختر المدرسة المناسبة لكل اسم من الداشبورد واحفظ الربط. بعد كده بتتعرف تلقائي بكود المدرسة.</p>
+  ${ctx.dunm.map((u,i)=>`<div class="row" style="align-items:center;margin:6px 0"><div style="flex:1;min-width:210px"><b>${esc(u.name)}</b><div class="muted">${esc(u.code)} • ماكينة ${esc(u.pos)} • ${esc(Object.entries(u.q).map(([k,v])=>v+' '+((ITEMS.find(z=>z.id===k)||{}).short||k)).join('، '))}</div></div>
+  <select data-um="${i}" style="flex:1;min-width:200px">${opts(S.schools.filter(s=>!s.dcode).sort((a,b)=>a.name.localeCompare(b.name,'ar')),u.sug||'',x=>x.id,x=>schoolLabel(x),'— اختر —')}</select></div>`).join('')}
+  <button class="btn" id="umsave">حفظ الربط</button></div>`:'';
+  app.innerHTML=`<div class="card"><h2>مسودات الداشبورد</h2><p class="muted" style="margin:0 0 8px">الكميات اللي اتقرت على الماكينات النهارده، جاهزة بالمدرسة والسواق. اكتب رقم الإذن الورقي واضغط تأكيد.</p>
+  <div class="tiles"><div class="tile"><b>${open.length}</b><span>مسودة</span></div><div class="tile"><b>${done.length}</b><span>اتأكدت</span></div><div class="tile"><b>${fmtN(cs(open,'i1'))}</b><span>سادة 40 (كرتونة)</span></div><div class="tile"><b>${fmtN(cs(open,'i108'))}</b><span>سادة 108 (كرتونة)</span></div></div>
+  <p class="muted" style="margin:10px 0 0">${pay?'آخر قراءة للداشبورد: '+new Date(pay.at).toLocaleTimeString('ar-EG'):'مفيش قراءة لليوم ده لسه. اطلب من Claude «حدّث الداشبورد».'}</p></div>${unm}${card||(pay?'<div class="card"><p class="muted" style="margin:0">مفيش مسودات مفتوحة.</p></div>':'')}`;
+  $$('tr[data-id]').forEach(tr=>{const x=S.drafts.find(z=>z.id===tr.dataset.id);if(!x)return;
+    const rd=()=>{const q={};$$('[data-q]',tr).forEach(i=>{const n=Number(i.value);if(n>0)q[i.dataset.q]=n});return q};
+    $$('[data-q]',tr).forEach(i=>i.onchange=()=>{x.qty=rd();x.edited=true;if(P.pos.length>1){const m=S.settings.mainPacks||120;x.posB=null;x.posM=null}putDraft(x)});
+    $('.cf',tr).onclick=()=>{const no=toN($('.pn',tr).value);if(!isFinite(no)||no<=0||Math.floor(no)!==no)return toast('اكتب رقم الإذن');
+      const q=rd();if(!P.hasMain(q))return toast(P.mainMsg);
+      if(!x.driverId)return toast('المدرسة دي من غير سواق — اربط الخط بسواق الأول');
+      const dup=S.permits.find(p=>p.id!==x.id&&!p.bookletId&&p.driverId===x.driverId&&p.no===no);if(dup)return toast('الرقم '+no+' متسجل قبل كده لنفس السواق');
+      const rec={...x,qty:q,no,draft:false,edited:undefined};delete rec.draft;delete rec.edited;delete rec.dismissed;
+      S.drafts=S.drafts.filter(z=>z.id!==x.id);put('permits',rec);
+      const sc=schoolById(rec.schoolId),dd=sc&&S.depts.find(z=>z.name===sc.dept);if(dd){const arr=((S.stats[sc.id]||[]).concat(P.mainQty(rec.qty))).slice(-12);S.stats[sc.id]=arr;DB.stat(dd.id,sc.id,arr)}
+      toast('اتأكد الإذن '+no);viewDrafts()};
+    $('.sp',tr).onclick=()=>{let n=2;while(S.drafts.some(z=>z.id===x.id.replace(/-\d+$/,'')+'-'+n))n++;const base=x.id.replace(/-\d+$/,'');putDraft({...x,id:base+'-'+n,qty:{},dq:{},edited:true,dpos:x.dpos});viewDrafts()};
+    $('.dx',tr).onclick=()=>{if(!confirm('المدرسة دي ما اتصرفلهاش؟ هتتشال من المسودات.'))return;x.dismissed=true;putDraft(x);viewDrafts()}});
+  const sv=$('#umsave');if(sv)sv.onclick=()=>{let n=0;$$('[data-um]').forEach(sel=>{if(!sel.value)return;const u=ctx.dunm[Number(sel.dataset.um)],s=schoolById(sel.value);if(!u||!s||s.dcode)return;
+      if(S.schools.some(z=>z.dcode===u.code))return;s.dcode=u.code;saveSchools(s.dept);n++});
+    toast('اتربط '+n+' مدرسة');const r=dashProcess();viewDrafts();if(r.made)toast('اتعملت '+r.made+' مسودة')};
+}
+
 /* ---------- البيانات ---------- */
 function viewData(){
   const all=[['schools','المدارس'],['lines','الخطوط والسواقين'],['booklets','الدفاتر'],['pos','الماكينات'],['backup','استيراد ونسخ']];
@@ -915,7 +989,7 @@ function viewStock(){
 
 /* ---------- الدخول والتشغيل ---------- */
 const app=document.getElementById('app');
-const routes={reports:viewReports,match:viewMatch,stock:viewStock,home:viewHome,load:viewLoad,permits:viewPermits,close:viewClose,review:viewReview,data:viewData};
+const routes={drafts:viewDrafts,reports:viewReports,match:viewMatch,stock:viewStock,home:viewHome,load:viewLoad,permits:viewPermits,close:viewClose,review:viewReview,data:viewData};
 function go(){if(!started)return;const r=(location.hash.replace('#/','')||'home');$$('nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r));const mo=$('#more');mo.classList.remove('open');$('#morebtn').classList.toggle('on',!!$('#more a.on'));const bk=$('#back');if(bk){bk.style.display=r==='home'?'none':'inline-flex';bk.onclick=()=>{if(history.length>1)history.back();else location.hash='#/home'}};const m=$('main');m.style.animation='none';void m.offsetWidth;m.style.animation='';(routes[r]||viewHome)()}
 let started=false;
 function renderWho(){const w=$('#who');if(DB.mode==='firebase'){w.innerHTML=`<span>${esc(DB.user.name)}${DB.user.owner?' (مالك)':''}</span><button class="btn sm sec" id="so">خروج</button>`;$('#so').onclick=async()=>{await DB.signOut();location.reload()}}else w.innerHTML='<span>وضع تجريبي محلي</span>'}
@@ -931,7 +1005,7 @@ async function boot(){
   document.title=P.title;{const h=$('.brand h1');if(h)h.innerHTML=esc(P.title)+'<small>'+esc(P.sub)+'</small>'}
   $('#morebtn').onclick=e=>{e.preventDefault();$('#more').classList.toggle('open')};document.addEventListener('click',e=>{if(!e.target.closest('#nav'))$('#more').classList.remove('open')});
   window.addEventListener('hashchange',()=>{ctx.pf={};ctx.lf={};go()});
-  $('#gdate').value=ctx.date;$('#gdate').onchange=e=>{ctx.date=e.target.value||todayStr();ctx.pf={};ctx.rev=null;COLS.forEach(k=>S[k]=[]);if(started)DB.setDay(ctx.date);go()};
+  $('#gdate').value=ctx.date;$('#gdate').onchange=e=>{ctx.date=e.target.value||todayStr();ctx.pf={};ctx.rev=null;COLS.forEach(k=>S[k]=[]);S.drafts=[];if(started)DB.setDay(ctx.date);go()};
   if(!FB_ON){DB=makeLocal();startApp();return}
   msgCard('جاري التحميل...');
   try{DB=await makeFirebase()}catch(e){console.error(e);msgCard('تعذر تحميل Firebase. اتأكد من النت وإعدادات config.js.');return}
