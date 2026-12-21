@@ -807,6 +807,20 @@ function dSuggest(name,used,q,date){const n=dN(name);
 const dDriverOf=s=>{const l=S.lines.find(x=>x.id===s.lineId);return l?l.driverId||'':''};
 const dQty=r=>{const [,, ,s40,oth,s108]=r,m=S.settings.mainPacks||120,k=S.settings.milkPacks||108;
   const q={};const a=Math.round(s40/m*100)/100,b=Math.round(oth/m*100)/100,c=Math.round(s108/k*100)/100;if(a)q.i1=a;if(b)q.io=b;if(c)q.i108=c;return q};
+
+// قراءة رقم الإذن (الأحمر المطبوع) من صورة بالكاميرا — Tesseract.js بيتحمل مرة ويتخزن في المتصفح
+function loadTess(){return window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('تعذر تحميل مكتبة القراءة'));document.head.appendChild(sc)})}
+async function readPermitNo(file){
+  const bmp=await createImageBitmap(file),W=1400,k=Math.min(1,W/bmp.width),w=Math.round(bmp.width*k),h=Math.round(bmp.height*k);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.drawImage(bmp,0,0,w,h);
+  const x0=Math.round(w*.2),y0=Math.round(h*.1),cw=Math.round(w*.75),ch=Math.round(h*.5),d=cx.getImageData(x0,y0,cw,ch),a=d.data;
+  for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2],red=r-Math.max(g,b)>60;const v=red?0:255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}
+  const o=document.createElement('canvas');o.width=cw;o.height=ch;o.getContext('2d').putImageData(d,0,0);
+  await loadTess();
+  if(!ctx.tw){ctx.tw=await Tesseract.createWorker('eng');await ctx.tw.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'6'})}
+  const r=await ctx.tw.recognize(o),m=(r.data.text||'').match(/\d{4,8}/g);
+  if(!m)return null;m.sort((x,y)=>y.length-x.length);return String(Number(m[0]));
+}
 function putDraft(o){const i=S.drafts.findIndex(x=>x.id===o.id);stamp(o);if(i>=0)S.drafts[i]=o;else S.drafts.push(o);DB.putDoc('permits',o.id,o)}
 function dashProcess(){
   const pay=ctx.dpay;if(!pay)return{made:0,upd:0,unm:0};
@@ -836,7 +850,7 @@ function viewDrafts(){
   const card=drs.map(dr=>`<div class="card"><h2>${esc(dr?driverName(dr):'بدون سواق')}</h2><div class="muted" style="margin:-6px 0 8px">${dr?esc([...new Set(by[dr].map(x=>lineName((schoolById(x.schoolId)||{}).lineId)))].join('، ')):'المدرسة من غير خط'}</div>
   <div class="wrap"><table class="t"><tr><th>المدرسة</th><th>ماكينة</th><th>40</th><th>أخرى</th><th>108</th><th>رقم الإذن</th><th></th></tr>${by[dr].sort((a,b)=>a.id.localeCompare(b.id)).map(x=>{const q=x.qty||{};return`<tr data-id="${esc(x.id)}"><td>${esc(schoolLabel(schoolById(x.schoolId)))}</td><td>${esc(x.dpos||'')}</td>
   ${['i1','io','i108'].map(k=>`<td><input class="qn" data-q="${k}" type="number" min="0" step="any" inputmode="decimal" value="${q[k]||''}" style="width:62px;min-height:36px;padding:2px 6px"></td>`).join('')}
-  <td><input class="pn" type="number" inputmode="numeric" placeholder="رقم" style="width:92px;min-height:36px;padding:2px 6px"></td>
+  <td style="white-space:nowrap"><input class="pn" type="number" inputmode="numeric" placeholder="رقم" style="width:92px;min-height:36px;padding:2px 6px"> <button class="btn sec sm cm" title="صوّر الإذن">📷</button><input class="cam" type="file" accept="image/*" capture="environment" hidden></td>
   <td style="white-space:nowrap"><button class="btn sm cf">تأكيد</button> <button class="btn sec sm sp" title="إذن تاني لنفس المدرسة">+</button> <button class="btn sec sm dx" title="مش اتصرف">×</button></td></tr>`}).join('')}</table></div></div>`).join('');
   const unm=(ctx.dunm||[]).length?`<div class="card"><h2>مدارس لسه مش مربوطة (${ctx.dunm.length})</h2><p class="muted">أول مرة بس: اختر المدرسة المناسبة لكل اسم من الداشبورد واحفظ الربط. بعد كده بتتعرف تلقائي بكود المدرسة.</p>
   ${ctx.dunm.map((u,i)=>`<div class="row" style="align-items:center;margin:6px 0"><div style="flex:1;min-width:210px"><b>${esc(u.name)}</b><div class="muted">${esc(u.code)} • ماكينة ${esc(u.pos)} • ${esc(Object.entries(u.q).map(([k,v])=>v+' '+((ITEMS.find(z=>z.id===k)||{}).short||k)).join('، '))}</div></div>
@@ -856,6 +870,10 @@ function viewDrafts(){
       S.drafts=S.drafts.filter(z=>z.id!==x.id);put('permits',rec);
       const sc=schoolById(rec.schoolId),dd=sc&&S.depts.find(z=>z.name===sc.dept);if(dd){const arr=((S.stats[sc.id]||[]).concat(P.mainQty(rec.qty))).slice(-12);S.stats[sc.id]=arr;DB.stat(dd.id,sc.id,arr)}
       toast('اتأكد الإذن '+no);viewDrafts()};
+    const cam=$('.cam',tr),cb=$('.cm',tr);cb.onclick=()=>cam.click();
+    cam.onchange=async()=>{const f=cam.files&&cam.files[0];cam.value='';if(!f)return;cb.disabled=true;cb.textContent='⏳';
+      try{const no=await readPermitNo(f);if(no){$('.pn',tr).value=no;toast('اتقرا الرقم '+no+' — راجعه على الورقة');$('.pn',tr).focus()}else toast('مقدرتش أقرا الرقم، صوّر تاني والرقم الأحمر واضح')}
+      catch(e){toast('القراءة محتاجة نت أول مرة: '+(e&&e.message||e))}finally{cb.disabled=false;cb.textContent='📷'}};
     $('.sp',tr).onclick=()=>{let n=2;while(S.drafts.some(z=>z.id===x.id.replace(/-\d+$/,'')+'-'+n))n++;const base=x.id.replace(/-\d+$/,'');putDraft({...x,id:base+'-'+n,qty:{},dq:{},edited:true,dpos:x.dpos});viewDrafts()};
     $('.dx',tr).onclick=()=>{if(!confirm('المدرسة دي ما اتصرفلهاش؟ هتتشال من المسودات.'))return;x.dismissed=true;putDraft(x);viewDrafts()}});
   const sv=$('#umsave');if(sv)sv.onclick=()=>{let n=0;$$('[data-um]').forEach(sel=>{if(!sel.value)return;const u=ctx.dunm[Number(sel.dataset.um)],s=schoolById(sel.value);if(!u||!s||s.dcode)return;
