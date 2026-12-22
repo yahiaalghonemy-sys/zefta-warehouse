@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3b3a">
+<title>مخزن البسكوت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201f;--p:#0b3b3a;--p2:#0f766e;--p3:#e3f1ef;--acc:#f2a516;--acc2:#fff2d4;--bg:#f4f1ea;--card:#fff;--bd:#e7e2d7;--ok:#13795b;--okbg:#e2f4ec;--warn:#9a5b00;--warnbg:#fff1d6;--bad:#c0392b;--badbg:#fde7e3;--tx:#1b2928;--mu:#6b7876;--r:20px;--sh:0 1px 0 rgba(16,32,31,.04),0 10px 30px -12px rgba(16,32,31,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);background-image:radial-gradient(900px 380px at 100% -80px,#fbe3b0 0,transparent 60%),radial-gradient(700px 360px at 0 0,#cfe7e3 0,transparent 55%);background-repeat:no-repeat;color:var(--tx);font-size:15px;line-height:1.6;padding-bottom:104px;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:var(--p2)}
+header{position:sticky;top:0;z-index:30;display:flex;gap:12px;align-items:center;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(244,241,234,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(231,226,215,.8)}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,var(--acc),#f7c555);display:grid;place-items:center;color:#4a2f00;box-shadow:0 6px 14px -6px rgba(242,165,22,.8),inset 0 -2px 0 rgba(0,0,0,.08)}
+.logo svg{width:22px;height:22px}
+header .bk{display:inline-flex;align-items:center;gap:2px;min-height:38px;padding:0 12px 0 8px;border-radius:12px;border:1px solid var(--bd);background:#fff;color:var(--p);font:inherit;font-size:13px;font-weight:800;cursor:pointer;flex:none}header .bk svg{width:18px;height:18px}
+header h1{font-size:17px;font-weight:800;margin:0;line-height:1.15;color:var(--p)}
+header h1 small{display:block;font-size:11.5px;font-weight:600;color:var(--mu)}
+.hr{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+header input[type=date]{width:auto;min-height:38px;padding:4px 12px;border-radius:12px;border:1px solid var(--bd);background:#fff;color:var(--p);font:inherit;font-size:13px;font-weight:700}
+nav{display:flex;gap:4px}
+nav a{color:var(--mu);text-decoration:none;padding:9px 13px;border-radius:14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;transition:.18s;cursor:pointer;white-space:nowrap}
+nav a svg{width:20px;height:20px;flex:none}
+nav a:hover{background:rgba(15,118,110,.08);color:var(--p)}
+nav a.on{background:var(--p);color:#fff;box-shadow:0 8px 18px -8px rgba(11,59,58,.7)}
+#more{display:contents}#morebtn{display:none}
+@media (min-width:861px){
+ body{padding-bottom:30px}
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;flex-wrap:wrap}
+}
+main{padding:18px 16px;max-width:1180px;margin:0 auto;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
+.card h2{font-size:16px;font-weight:800;margin:0 0 14px;color:var(--p);display:flex;align-items:center;gap:9px}
+.card h2:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mu);margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px 13px;border:1.5px solid var(--bd);border-radius:14px;font:inherit;background:#faf8f3;color:var(--tx);transition:.15s;min-height:46px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p2);background:#fff;box-shadow:0 0 0 4px rgba(15,118,110,.14)}
+input[type=checkbox]{width:19px;height:19px;min-height:0;accent-color:var(--p2)}
+input:disabled{background:#efece4;color:var(--mu)}
+.btn{background:linear-gradient(180deg,#14877d,var(--p2));color:#fff;border:0;border-radius:14px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer;min-height:46px;box-shadow:0 8px 16px -8px rgba(15,118,110,.7);transition:.15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--p3);color:var(--p);box-shadow:none}.btn.sec:hover{background:#d3e9e6}
+.btn.bad{background:var(--bad);box-shadow:none}
+.btn.sm{padding:4px 13px;font-size:13px;min-height:34px;border-radius:11px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;background:#fff}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+table.t th{background:#f7f4ec;color:var(--mu);text-align:right;padding:10px 12px;font-weight:800;font-size:12.5px;white-space:nowrap;border-bottom:1px solid var(--bd);position:sticky;top:0}
+table.t td{padding:10px 12px;border-bottom:1px solid #f0ece2;vertical-align:middle}
+table.t tr:last-child td{border-bottom:0}
+table.t tr:hover td{background:#fbf9f4}
+table.t td input,table.t td select{padding:5px 8px;font-size:13px;min-height:36px;border-radius:10px}
+.pill{display:inline-block;padding:2px 11px;border-radius:20px;font-size:12px;font-weight:800;color:#fff;background:#8a9694}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+header .pill{background:#ece8dd;color:var(--mu)}header .pill.ok{background:var(--okbg);color:var(--ok)}header .pill.warn{background:var(--warnbg);color:var(--warn)}header .pill.bad{background:var(--badbg);color:var(--bad)}
+/* شاشة المسودات */
+.dc{padding:0;overflow:hidden}
+.dc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 10px;background:linear-gradient(180deg,var(--p3),transparent)}
+.dc-h h2{margin:0 0 2px;font-size:19px}.dc-b{text-align:center;background:var(--p);color:#fff;border-radius:14px;padding:6px 14px;min-width:62px}.dc-b b{display:block;font-size:22px;line-height:1.1}.dc-b span{font-size:11px;opacity:.8}
+.dc-n{margin:0 18px 10px;padding:8px 12px;border-radius:12px;background:var(--acc2);color:var(--warn);font-size:13px;font-weight:700}.dc-n b{font-size:15px;color:var(--p)}.dc-n.dim{background:var(--p3);color:var(--mu)}
+.dr{margin:0 12px 12px;padding:12px;border:1px solid var(--bd);border-right:5px solid var(--acc);border-radius:16px;background:#fff;box-shadow:0 6px 16px -12px rgba(16,32,31,.35)}
+.dr-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}.dr-n{flex:1;font-weight:800;color:var(--ink);line-height:1.4}
+.chip{background:var(--p3);color:var(--p);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.ib{border:1px solid var(--bd);background:#fff;color:var(--mu);border-radius:12px;min-width:42px;min-height:42px;font-size:18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.ib:hover{background:var(--p3);color:var(--p)}.ib.dx:hover{background:var(--badbg);color:var(--bad);border-color:#f2c4bc}
+.dr-q{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.qf{display:flex;flex-direction:column;gap:3px;background:var(--p3);border-radius:12px;padding:6px 10px}.qf span{font-size:11px;font-weight:800;color:var(--p2)}
+.qf input{border:0;background:transparent;font:inherit;font-size:19px;font-weight:800;color:var(--p);width:100%;padding:0;min-height:28px;outline:none;text-align:right}
+.qf.z{background:#f4f4f1}.qf.z span{color:var(--mu)}.qf.z input{color:#a3acaa}
+.dr-a{display:flex;gap:8px;align-items:center}
+.pnw{flex:1;display:flex;align-items:center;gap:6px;border:2px solid var(--bd);border-radius:14px;padding:3px 4px 3px 10px;background:#fff;transition:.15s}.pnw:focus-within{border-color:var(--p2);box-shadow:0 0 0 4px rgba(15,118,110,.15)}
+.pn{flex:1;min-width:90px;width:100%;border:0;outline:none;background:transparent;font:inherit;font-size:22px;font-weight:800;letter-spacing:1px;color:var(--ink);padding:6px 4px;direction:ltr;text-align:right}
+.pn.sg{color:var(--p2);font-style:italic;opacity:.75}.pn.sg::selection{background:var(--acc2)}
+.pnw .ib{border:0;background:var(--p3);min-height:38px;min-width:38px}
+.dr-a .btn{white-space:nowrap;padding:8px 16px}.pnw{min-width:0}.dr-a .ib.sp{flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;box-shadow:var(--sh);color:var(--mu);font-size:13px;font-weight:700}
+.tile b{display:block;font-size:28px;line-height:1.15;color:var(--p);font-weight:800}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#0b3b3a 0,#0f6a63 60%,#16897c 100%);box-shadow:0 22px 40px -22px rgba(11,59,58,.9);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero:before{content:"";position:absolute;inset-inline-end:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(242,165,22,.55),transparent 68%)}
+.hero .big2{font-size:44px;font-weight:800;line-height:1}
+.hero small{display:block;opacity:.8;font-weight:600;font-size:13px;margin-bottom:6px}
+.hero .hs{display:flex;gap:10px;flex-wrap:wrap;margin-inline-start:auto;position:relative}
+.hero .hs div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:8px 14px;min-width:92px;font-size:12px;font-weight:700}
+.hero .hs b{display:block;font-size:21px}
+.ring{position:relative;width:86px;height:86px;flex:none}
+.ring svg{width:86px;height:86px;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:17px}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+.dc{background:#fff;border:1px solid var(--bd);border-radius:22px;padding:15px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:11px;transition:.18s}
+.dc:hover{transform:translateY(-2px)}
+.dc .top{display:flex;gap:11px;align-items:center}
+.av{width:44px;height:44px;border-radius:15px;background:var(--p3);color:var(--p);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.dc.ok .av{background:var(--okbg);color:var(--ok)}.dc.bad .av{background:var(--badbg);color:var(--bad)}
+.dc h3{margin:0;font-size:15.5px;font-weight:800;line-height:1.25}.dc h3 small{display:block;font-size:12px;color:var(--mu);font-weight:600}
+.dc .st{margin-inline-start:auto}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.kv div{background:#f7f4ec;border-radius:13px;padding:7px 2px;font-size:11px;color:var(--mu);font-weight:700}
+.kv b{display:block;font-size:17px;color:var(--p);line-height:1.2}
+.kv .r b{color:var(--bad)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#f0ece2;color:var(--mu)}
+.chip.bad{background:var(--badbg);color:var(--bad)}.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}
+.bar{height:7px;border-radius:7px;background:#eee9dd;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p2),#35b3a5);border-radius:7px}
+.red{color:var(--bad);font-weight:800}.grn{color:var(--ok);font-weight:800}
+.muted{color:var(--mu);font-size:13px}
+.msg{padding:11px 15px;border-radius:16px;margin:8px 0;font-size:14px;border:1px solid}
+.msg.warn{background:var(--warnbg);border-color:#f0d49a}.msg.bad{background:var(--badbg);border-color:#f1b5ad}.msg.ok{background:var(--okbg);border-color:#a5dbbf}.msg.info{background:#e6f2f1;border-color:#b6d9d5}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;overflow-x:auto;padding:5px;background:#ebe6da;border-radius:18px;width:fit-content;max-width:100%}
+.tabs button{border:0;background:transparent;padding:8px 15px;border-radius:14px;font:inherit;font-size:14px;font-weight:700;color:var(--mu);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(16,32,31,.12)}
+details.dd{margin-top:4px}details.dd summary{cursor:pointer;color:var(--p2);font-weight:700;font-size:13px}
+details.dd div{font-size:12.5px;color:var(--mu);padding-top:4px}
+.sec-h{margin:18px 0 8px;font-weight:800;color:var(--p);display:flex;align-items:center;gap:8px}
+.sec-h span{font-weight:600;color:var(--mu);font-size:13px}
+#toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:16px;display:none;z-index:60;box-shadow:0 16px 36px rgba(0,0,0,.28);max-width:90vw;text-align:center;font-weight:700}
+.big{font-size:22px;text-align:center;letter-spacing:1px;font-weight:800}
+.login{max-width:430px;margin:9vh auto;text-align:center;padding:34px 26px}
+.login .logo{width:68px;height:68px;border-radius:22px;margin:0 auto 16px}.login .logo svg{width:38px;height:38px}
+.login h2{justify-content:center;font-size:21px}.login h2:before{display:none}
+#who{font-size:13px;display:flex;gap:8px;align-items:center;font-weight:700;color:var(--p)}
+.rep-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:2px solid var(--p)}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;text-align:center;font-size:13px;font-weight:700;color:var(--mu)}.sig span{display:block;border-bottom:1px solid #999;height:34px}
+.prog{height:10px;background:#eee9dd;border-radius:10px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#f7c555);transition:width .2s}
+@media (max-width:860px){
+ header{padding:9px 12px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ header h1 small{display:none}
+ header h1{font-size:15px}
+ .brand{min-width:0}
+ #who span{display:none}
+ header input[type=date]{max-width:138px;padding:4px 8px}
+ nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:10px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:26px;padding:7px;gap:2px;justify-content:space-around;box-shadow:0 18px 40px -12px rgba(16,32,31,.35);z-index:40}
+ nav a{flex-direction:column;gap:2px;font-size:10.5px;padding:7px 2px;flex:1;justify-content:center;border-radius:19px}
+ nav a.hid{display:none}
+ #more{display:none;position:absolute;bottom:calc(100% + 10px);inset-inline:0;background:#fff;border:1px solid var(--bd);border-radius:22px;padding:8px;box-shadow:0 18px 40px -12px rgba(16,32,31,.4);grid-template-columns:repeat(2,1fr);gap:4px}
+ #more.open{display:grid}
+ #more a{flex-direction:row;font-size:14px;gap:9px;padding:11px 12px;justify-content:flex-start;background:#f7f4ec}
+ #more a.hid{display:flex}
+ #morebtn{display:flex}
+ main{padding:12px}.card{padding:14px;border-radius:18px}
+ .hero{padding:18px;border-radius:22px}.hero .big2{font-size:38px}.hero .hs{margin-inline-start:0;width:100%}.hero .hs div{flex:1 1 40%}
+}
+@media print{.rep-h{border-bottom:2px solid #000}header,nav,.noprint,#toast{display:none!important}body{background:#fff;padding:0}.card{border:0;box-shadow:none}.hero{display:none}}
+</style>
+</head>
+<body>
+<header>
+<button id="back" class="bk" aria-label="رجوع" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></button>
+<div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h1>مخزن البسكوت<small>توزيع مدارس الغربية</small></h1></div>
+<div class="hr"><input type="date" id="gdate" title="تاريخ اليوم"><span id="sync" class="pill" style="display:none"></span><span id="who"></span></div>
+<nav id="nav">
+<a href="#/home" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>اليوم</a>
+<a href="#/permits" data-r="permits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>الأذونات</a>
+<a href="#/close" data-r="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>التقفيل</a>
+<a href="#/match" data-r="match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/></svg>المطابقة</a>
+<a href="#" id="morebtn"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>المزيد</a>
+<div id="more">
+<a href="#/load" data-r="load" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>التحميل</a>
+<a href="#/stock" data-r="stock" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21v-8h6v8"/></svg>المخزون</a>
+<a href="#/drafts" data-r="drafts" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg>المسودات</a>
+<a href="#/reports" data-r="reports" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التقارير</a>
+<a href="#/review" data-r="review" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>المراجعة</a>
+<a href="#/data" data-r="data" class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>البيانات</a>
+</div>
+</nav>
+</header>
+<main id="app"></main>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+'use strict';
+const SEED={"schools":[["شرق طنطا","ابراهيم القصراوى الابتدائية","ابتدائى","دفره",1],["شرق طنطا","احمد سعيد القدح الابتدائية","ابتدائى","خرسيت",1],["شرق طنطا","احمد مصطفى قنديل الابتدائية بكفر عصام","ابتدائى","سيربباى",1],["شرق طنطا","اخناواى الابتدائية رقم 1","ابتدائى","محلة منوف",1],["شرق طنطا","الاتحاد الابتدائية","ابتدائى","محلة منوف",2],["شرق طنطا","الاصلاح الابتدائية الجديدة","ابتدائى","محلة روح",1],["شرق طنطا","الاصلاح الابتدائية المشتركة","ابتدائى","شبشير",1],["شرق طنطا","التعليم الأساسي الابتدائية","ابتدائى","محلة روح",2],["شرق طنطا","الجهاد الابتدائية","ابتدائى","نواج",1],["شرق طنطا","الحاجة بثينة احمد النجار ت أ الابتدائية","ابتدائى","طرنة",1],["شرق طنطا","الحسين بن على الابتدائيه بسبرباى","ابتدائى","سيربباى",2],["شرق طنطا","الشهيدين جابر والبحيرى ت أ الابتدائية","ابتدائى","الاصلاح",1],["شرق طنطا","الشيخ محمد أبو العلا البنا الابتدائيه","ابتدائى","سيربباى",3],["شرق طنطا","الفصل الواحد اخناواي","تعليم مجتمعى","دفره",2],["شرق طنطا","الفصل الواحد الرجدية","تعليم مجتمعى","محلة منوف",3],["شرق طنطا","الفصل الواحد خرسيت","تعليم مجتمعى","شبشير",2],["شرق طنطا","الفصل الواحد دفرة","تعليم مجتمعى","محلة روح",3],["شرق طنطا","الفصل الواحد دمشيت","تعليم مجتمعى","محلة روح",4],["شرق طنطا","الفصل الواحد شوبر","تعليم مجتمعى","محلة روح",5],["شرق طنطا","القومية العربية الابتدائية","ابتدائى","شبشير",3],["شرق طنطا","النصر الابتدائية بسبرباى","ابتدائى","الجهاد",1],["شرق طنطا","الوحدة المجمعة الابتدائيه بدفرة","ابتدائى","شبشير",4],["شرق طنطا","بوريك الحجر الابتدائية","ابتدائى","محلة روح",6],["شرق طنطا","حامد مرسي فرج ت أ الابتدائية بالرملية","ابتدائى","خرسيت",2],["شرق طنطا","داكودة الابتدائية","ابتدائى","شبشير",5],["شرق طنطا","دفرة الابتدائية الجديدة","ابتدائى","خرسيت",3],["شرق طنطا","دفرة الابتدائية بنات","ابتدائى","اخناوى",1],["شرق طنطا","دفرة ت أ الابتدائية بنين","ابتدائى","اخناوى",2],["شرق طنطا","رياض أطفال احمد سعيد القدح","رياض اطفال","الاصلاح",2],["شرق طنطا","رياض أطفال احمد مصطفى قنديل بكفر عصام","رياض اطفال","اخناوى",3],["شرق طنطا","رياض أطفال الإصلاح الابتدائية المشتركة","رياض اطفال","الجهاد",2],["شرق طنطا","رياض أطفال الاصلاح الجديدة","رياض اطفال","محلة منوف",4],["شرق طنطا","رياض أطفال الجهاد الابتدائيه","رياض اطفال","الجهاد",3],["شرق طنطا","رياض أطفال الحسين بن على بسبرباى","رياض اطفال","طرنة",2],["شرق طنطا","رياض أطفال الشهيدين جابر والبحيرى","رياض اطفال","خرسيت",4],["شرق طنطا","رياض أطفال الشيخ محمد أبوالعلا البنا","رياض اطفال","سيربباى",4],["شرق طنطا","رياض أطفال القومية العربية","رياض اطفال","سيربباى",5],["شرق طنطا","رياض أطفال النصر بسبرباى","رياض اطفال","اخناوى",4],["شرق طنطا","رياض أطفال الوحدة المجمعة بدفره رقم 1","رياض اطفال","محلة منوف",5],["شرق طنطا","رياض أطفال بوريك الحجر","رياض اطفال","الاصلاح",3],["شرق طنطا","رياض أطفال حامد مرسى فرج","رياض اطفال","شبشير",6],["شرق طنطا","رياض أطفال دفرة الابتدائية الجديدة","رياض اطفال","دفره",3],["شرق طنطا","رياض أطفال سبطاس ت أ","رياض اطفال","محلة روح",7],["شرق طنطا","رياض أطفال سعد زغلول ت أ","رياض اطفال","الجهاد",4],["شرق طنطا","رياض أطفال سعيد القدح بنواج","رياض اطفال","الاصلاح",4],["شرق طنطا","رياض أطفال سيدى مرزوق","رياض اطفال","خرسيت",5],["شرق طنطا","رياض أطفال ش رضا محمد الحويحى بمحلة منوف","رياض اطفال","سيربباى",6],["شرق طنطا","رياض أطفال ش طيار محمد ابراهيم الصباغ","رياض اطفال","اخناوى",5],["شرق طنطا","رياض أطفال ش على عفت","رياض اطفال","سيربباى",7],["شرق طنطا","رياض أطفال ش فتحى عبدالله الموافى","رياض اطفال","نواج",2],["شرق طنطا","رياض أطفال ش محمد احمد جعيصه","رياض اطفال","دفره",4],["شرق طنطا","رياض أطفال ش محمد البلتاجى ت أ بدمشيت","رياض اطفال","طرنة",3],["شرق طنطا","رياض أطفال ش محمد عبدالله غنيم م بشوبر","رياض اطفال","دفره",5],["شرق طنطا","رياض أطفال ش محمود مرسى الحلوانى بكنيسة دمشيت","رياض اطفال","دفره",6],["شرق طنطا","رياض أطفال ش مصطفى ابوعيدة رقم 2 بالرجدية","رياض اطفال","محلة روح",8],["شرق طنطا","رياض أطفال ش مصطفى حشمت الجديدة","رياض اطفال","محلة منوف",6],["شرق طنطا","رياض أطفال شبشير الحصة","رياض اطفال","نواج",3],["شرق طنطا","رياض أطفال شبشير الحصة ت أ","رياض اطفال","سيربباى",8],["شرق طنطا","رياض أطفال شهداء حصة شبشير ت أ","رياض اطفال","نواج",4],["شرق طنطا","رياض أطفال عبدالحميد جاب الله ت أ","رياض اطفال","نواج",5],["شرق طنطا","رياض أطفال عبدالحى عبدالجواد ت أ","رياض اطفال","الاصلاح",5],["شرق طنطا","رياض أطفال عبدالعظيم فرج القاضى","رياض اطفال","طرنة",4],["شرق طنطا","رياض أطفال عبدالله بن الزبير","رياض اطفال","نواج",6],["شرق طنطا","رياض أطفال عزبة الداعور ت أ","رياض اطفال","الاصلاح",6],["شرق طنطا","رياض أطفال عزبة الشوربجى","رياض اطفال","اخناوى",6],["شرق طنطا","رياض أطفال عزبة العمارة ت أ","رياض اطفال","محلة روح",9],["شرق طنطا","رياض أطفال عزبة المدرسه ت أ","رياض اطفال","خرسيت",6],["شرق طنطا","رياض أطفال عزبة بكير ت أ","رياض اطفال","شبشير",7],["شرق طنطا","رياض أطفال غنيم الشاذلى ت أ بدمشيت","رياض اطفال","خرسيت",7],["شرق طنطا","رياض أطفال كفر ابو داود","رياض اطفال","خرسيت",8],["شرق طنطا","رياض أطفال كفر طرنة ت أ","رياض اطفال","الجهاد",5],["شرق طنطا","رياض أطفال محلة روح الجديدة","رياض اطفال","محلة منوف",7],["شرق طنطا","رياض أطفال محله روح البلد","رياض اطفال","الجهاد",6],["شرق طنطا","رياض أطفال محمد أمين الخولى","رياض اطفال","محلة منوف",8],["شرق طنطا","رياض أطفال محمد الخولى بسبرباى","رياض اطفال","دفره",7],["شرق طنطا","رياض أطفال محمد خفاجى ت أ","رياض اطفال","طرنة",5],["شرق طنطا","رياض أطفال ملحق المعلمين الابتدائية","رياض اطفال","سيربباى",9],["شرق طنطا","رياض أطفال منشأة الأوقاف ت.أ","رياض اطفال","خرسيت",9],["شرق طنطا","رياض أطفال ميت السودان الحديثة رقم 2","رياض اطفال","الاصلاح",7],["شرق طنطا","رياض أطفال ناصر بحى السلام","رياض اطفال","اخناوى",7],["شرق طنطا","رياض أطفال نفيا الابتدائية رقم 2","رياض اطفال","الاصلاح",8],["شرق طنطا","رياض أطفال وحدة شوبر رقم 1","رياض اطفال","الاصلاح",9],["شرق طنطا","رياض أطفال وحدة شوبر رقم 2","رياض اطفال","شبشير",8],["شرق طنطا","رياض اطفال ابراهيم القصراوى","رياض اطفال","دفره",8],["شرق طنطا","سبطاس ت أ الابتدائية المشتركة","ابتدائى","نواج",7],["شرق طنطا","سعد زغلول الابتدائية","ابتدائى","سيربباى",10],["شرق طنطا","سعد زغلول ت أ الابتدائيه","ابتدائى","محلة روح",10],["شرق طنطا","سعيد القدح الابتدائية بنواج","ابتدائى","طرنة",6],["شرق طنطا","سيدى مرزوق الابتدائية","ابتدائى","دفره",9],["شرق طنطا","سيدي البابلي الابتدائية","ابتدائى","سيربباى",11],["شرق طنطا","سيف الدولة الابتدائية","ابتدائى","طرنة",7],["شرق طنطا","ش النجار الابتدائيه بقحافة","ابتدائى","دفره",10],["شرق طنطا","ش حامد الصفتى الابتدائيه","ابتدائى","دفره",11],["شرق طنطا","ش رضا محمد الحويحى رقم 1 بمحلة منوف الابتدائية","ابتدائى","خرسيت",10],["شرق طنطا","ش طيار محمد ابراهيم الصباغ الابتدائية","ابتدائى","الجهاد",7],["شرق طنطا","ش عكيه عبدالمحسن الابتدائية","ابتدائى","نواج",8],["شرق طنطا","ش على عفت الابتدائيه","ابتدائى","اخناوى",8],["شرق طنطا","ش فتحى عبدالله الموافى الابتدائيه","ابتدائى","محلة روح",11],["شرق طنطا","ش محمد احمد جعيصه ت أ الابتدائية","ابتدائى","اخناوى",9],["شرق طنطا","ش محمد احمد خلاف الابتدائية 1 بميت حبيش البحرية","ابتدائى","الاصلاح",10],["شرق طنطا","ش محمد احمد خلاف الابتدائية 2 بميت حبيش البحرية","ابتدائى","سيربباى",12],["شرق طنطا","ش محمد البلتاجى ت أ الابتدائية بدمشيت","ابتدائى","طرنة",8],["شرق طنطا","ش محمد عبد الله غنيم الابتدائيه م بشوبر","ابتدائى","خرسيت",11],["شرق طنطا","ش محمود مرسى الحلوانى الابتدائيه","ابتدائى","اخناوى",10],["شرق طنطا","ش مصطفى ابو عيدة الابتدائية رقم 1 بالرجدية","ابتدائى","محلة منوف",9],["شرق طنطا","ش مصطفى ابو عيدة رقم 2 الابتدائية بالرجدية","ابتدائى","الاصلاح",11],["شرق طنطا","ش مصطفى حشمت الجديدة الابتدائيه","ابتدائى","اخناوى",11],["شرق طنطا","شبشير الحصة الابتدائية بنين","ابتدائى","نواج",9],["شرق طنطا","شبشير الحصة الابتدائية ت أ","ابتدائى","الاصلاح",12],["شرق طنطا","شمس المعارف الابتدائية","ابتدائى","اخناوى",12],["شرق طنطا","شهداء حصة شبشير ت أ الابتدائية","ابتدائى","شبشير",9],["شرق طنطا","صلاح سالم الابتدائية بطنطا","ابتدائى","الجهاد",8],["شرق طنطا","عبد العظيم فرج القاضى الابتدائيه","ابتدائى","شبشير",10],["شرق طنطا","عبد الله بن الزبير الابتدائيه","ابتدائى","دفره",12],["شرق طنطا","عبدالحميد جاب الله ت أ الابتدائية","ابتدائى","سيربباى",13],["شرق طنطا","عبدالحى عبدالجواد ت أ الابتدائية","ابتدائى","اخناوى",13],["شرق طنطا","عزبة الداعور ت أ الابتدائية","ابتدائى","دفره",13],["شرق طنطا","عزبة الشوربجى الابتدائية","ابتدائى","نواج",10],["شرق طنطا","عزبة العمارة ت أ الابتدائيه","ابتدائى","محلة منوف",10],["شرق طنطا","عزبة المدرسة ت أ الابتدائية","ابتدائى","محلة منوف",11],["شرق طنطا","عزبة المنسى ت أ الابتدائية","ابتدائى","خرسيت",12],["شرق طنطا","عزبة بكير ت أ الابتدائية","ابتدائى","طرنة",9],["شرق طنطا","غنيم الشاذلى ت أ الابتدائيه بدمشيت","ابتدائى","الجهاد",9],["شرق طنطا","كفر ابو داود الابتدائية","ابتدائى","محلة روح",12],["شرق طنطا","كفر العراقى ت أ الابتدائية","ابتدائى","الجهاد",10],["شرق طنطا","كفر طرنة الابتدائية","ابتدائى","محلة روح",13],["شرق طنطا","كفر طرنة ت أ الابتدائية","ابتدائى","الجهاد",11],["شرق طنطا","كفر علوان الابتدائية","ابتدائى","شبشير",11],["شرق طنطا","محلة روح الابتدائية الجديدة","ابتدائى","محلة منوف",12],["شرق طنطا","محلة روح البلد الابتدائيه","ابتدائى","محلة منوف",13],["شرق طنطا","محلة روح سكة حديد الابتدائية","ابتدائى","نواج",11],["شرق طنطا","محمد الخولى الابتدائيه بسبرباى","ابتدائى","خرسيت",13],["شرق طنطا","محمد امين الخولى الابتدائية","ابتدائى","نواج",12],["شرق طنطا","محمد خفاجى ت أ الابتدائية","ابتدائى","الجهاد",12],["شرق طنطا","ملحق المعلمين الابتدائية","ابتدائى","شبشير",12],["شرق طنطا","منشأة الأوقاف ت.أ الابتدائية","ابتدائى","الاصلاح",13],["شرق طنطا","ميت السودان الابتدائية الحديثة رقم 2","ابتدائى","طرنة",10],["شرق طنطا","ميت السودان الابتدائية رقم 1","ابتدائى","نواج",13],["شرق طنطا","ميت حبيش القبلية الابتدائية","ابتدائى","طرنة",11],["شرق طنطا","ناصر بحى السلام الابتدائية بطنطا","ابتدائى","الجهاد",13],["شرق طنطا","نفيا الابتدائية الجديدة رقم 2","ابتدائى","طرنة",12],["شرق طنطا","نفيا الابتدائية رقم 1","ابتدائى","الجهاد",14],["شرق طنطا","نواج الابتدائية المشتركة","ابتدائى","طرنة",13],["شرق طنطا","وحدة شوبر الابتدائية رقم 1","ابتدائى","شبشير",13],["شرق طنطا","وحدة شوبر الابتدائية رقم 2","ابتدائى","الاصلاح",14],["غرب طنطا","ابو بكر الصديق الابتدائيه بتلبنت قيصر","ابتدائى","السيدة خديجة",1],["غرب طنطا","ابو جاعور ت أ الابتدائية","ابتدائى","شونى",1],["غرب طنطا","ابو جاعور ت أ الابتدائية","رياض اطفال","شونى",1],["غرب طنطا","احمد أغا الابتدائيه المشتركة","ابتدائى","شبر النملة",1],["غرب طنطا","احمد أغا الابتدائيه المشتركة","رياض اطفال","شبر النملة",1],["غرب طنطا","ارينا العبد الابتدائيه بشبرا النمله","ابتدائى","شبر النملة",2],["غرب طنطا","ارينا العبد الابتدائيه بشبرا النمله","رياض اطفال","شبر النملة",2],["غرب طنطا","الإعلامى المرحوم حمدى الكنيسى الابتدائية","ابتدائى","كفر مسعود",1],["غرب طنطا","الجوهرية الابتدائيه للبنات بمحلة مرحوم","ابتدائى","يحيا الوطن",1],["غرب طنطا","السلام الابتدائيه بكفر خضر","ابتدائى","يحيا الوطن",2],["غرب طنطا","السلام الابتدائيه بكفر خضر","رياض اطفال","يحيا الوطن",2],["غرب طنطا","السيد أحمد الشرقاوى الابتدائيه المشتركه","ابتدائى","محلة مرحوم",1],["غرب طنطا","السيد أحمد الشرقاوى الابتدائيه المشتركه","رياض اطفال","محلة مرحوم",1],["غرب طنطا","السيد محمد عبدالرحيم الابتدائية","ابتدائى","برما",1],["غرب طنطا","السيده خديجه الابتدائيه","ابتدائى","صناديد",1],["غرب طنطا","السيده خديجه الابتدائيه","رياض اطفال","صناديد",1],["غرب طنطا","السيده مباركه الابتدائيه","ابتدائى","السيدة خديجة",2],["غرب طنطا","الشيخ السيد الغياتى الابتدائية","ابتدائى","صناديد",2],["غرب طنطا","الفاتح الابتدائيه","ابتدائى","محلة مرحوم",2],["غرب طنطا","الفاتح الابتدائيه","رياض اطفال","محلة مرحوم",2],["غرب طنطا","الفردوس ت أ الابتدائية _ كفر الحما سابقا","ابتدائى","السيدة خديجة",3],["غرب طنطا","الفردوس ت أ الابتدائية _ كفر الحما سابقا","رياض اطفال","السيدة خديجة",3],["غرب طنطا","الفصل الواحد ببرما","تعليم مجتمعى","صناديد",3],["غرب طنطا","الفصل الواحد بشونى","تعليم مجتمعى","يحيا الوطن",3],["غرب طنطا","الفصل الواحد بفيشا سليم","تعليم مجتمعى","برما",2],["غرب طنطا","الفصل الواحد بكفر مسعود","تعليم مجتمعى","صناديد",4],["غرب طنطا","الفصل الواحد بمنيل الهويشات","تعليم مجتمعى","شبر النملة",3],["غرب طنطا","المنشأة الجديدة الابتدائيه","ابتدائى","محلة مرحوم",3],["غرب طنطا","المهندس منير عطيه الابتدائية _ نبيل الوقاد سابقا","ابتدائى","كفر مسعود",2],["غرب طنطا","المهندس منير عطيه الابتدائية _ نبيل الوقاد سابقا","رياض اطفال","كفر مسعود",2],["غرب طنطا","برما بنات الابتدائيه","ابتدائى","يحيا الوطن",4],["غرب طنطا","برما بنين الابتدائيه","ابتدائى","السيدة خديجة",4],["غرب طنطا","د السيد الجزار ت أ الابتدائية","ابتدائى","شونى",2],["غرب طنطا","د السيد الجزار ت أ الابتدائية","رياض اطفال","شونى",2],["غرب طنطا","رياض أطفال المنشأة الجديدة","رياض اطفال","محلة مرحوم",4],["غرب طنطا","رياض أطفال سيدى عتمان","رياض اطفال","برما",3],["غرب طنطا","رياض أطفال مكة المكرمة","رياض اطفال","برما",4],["غرب طنطا","سيدى عتمان ت أ الابتدائية بشوني","ابتدائى","برما",5],["غرب طنطا","ش احمد شلبى ابوالخير ت أ الابتدائية ببرما","ابتدائى","شونى",3],["غرب طنطا","ش احمد شلبى ابوالخير ت أ الابتدائية ببرما","رياض اطفال","شونى",3],["غرب طنطا","ش سعيد السيد عبدالمجيد أبوعزام ت أ الابتدائية","ابتدائى","يحيا الوطن",5],["غرب طنطا","ش سعيد السيد عبدالمجيد أبوعزام ت أ الابتدائية","رياض اطفال","يحيا الوطن",5],["غرب طنطا","ش سعيد محمد عبدالعزيز الشيشينى الابتدائيه","ابتدائى","شونى",4],["غرب طنطا","ش سعيد محمد عبدالعزيز الشيشينى الابتدائيه","رياض اطفال","شونى",4],["غرب طنطا","ش محمد انور السادات الابتدائيه ببرما","ابتدائى","شبر النملة",4],["غرب طنطا","ش محمد بكر الابتدائيه بالكرسة","ابتدائى","يحيا الوطن",6],["غرب طنطا","ش محمد بكر الابتدائيه بالكرسة","رياض اطفال","يحيا الوطن",6],["غرب طنطا","ش محمد مصطفى الشرقاوى الابتدائيه","ابتدائى","شونى",5],["غرب طنطا","ش محمد مصطفى الشرقاوى الابتدائيه","رياض اطفال","شونى",5],["غرب طنطا","ش محمود محمد حسن ابوهبل الابتدائية","ابتدائى","برما",6],["غرب طنطا","ش مصطفى على محمد عبدالمجيد عبدالرحمن الابتدائية","ابتدائى","كفر مسعود",3],["غرب طنطا","ش مصطفى على محمد عبدالمجيد عبدالرحمن الابتدائية","رياض اطفال","كفر مسعود",3],["غرب طنطا","شقرف الابتدائيه","ابتدائى","شبر النملة",5],["غرب طنطا","شقرف الابتدائيه","رياض اطفال","شبر النملة",5],["غرب طنطا","شونى الابتدائيه المشتركه","ابتدائى","شبر النملة",6],["غرب طنطا","شونى الابتدائيه المشتركه","رياض اطفال","شبر النملة",6],["غرب طنطا","صبحية التهامى الوكيل الابتدائيه بتلبنت قيصر","ابتدائى","صناديد",5],["غرب طنطا","صبحية التهامى الوكيل الابتدائيه بتلبنت قيصر","رياض اطفال","صناديد",5],["غرب طنطا","صناديد الحديثه ت أ الابتدائية","ابتدائى","شونى",6],["غرب طنطا","صناديد الحديثه ت أ الابتدائية","رياض اطفال","شونى",6],["غرب طنطا","صناديد الرسميه الابتدائيه","ابتدائى","شونى",7],["غرب طنطا","صناديد الرسميه الابتدائيه","رياض اطفال","شونى",7],["غرب طنطا","طه حسين الابتدائيه بمحله مرحوم","ابتدائى","كفر مسعود",4],["غرب طنطا","عادل العبد ت أ الابتدائية","ابتدائى","السيدة خديجة",5],["غرب طنطا","عادل العبد ت أ الابتدائية","رياض اطفال","السيدة خديجة",5],["غرب طنطا","عبد العزيز جاويش الابتدائيه بمحلة مرحوم","ابتدائى","شونى",8],["غرب طنطا","عبد العزيز جاويش الابتدائيه بمحلة مرحوم","رياض اطفال","شونى",8],["غرب طنطا","على بن ابى طالب الابتدائيه","ابتدائى","شبر النملة",7],["غرب طنطا","على بن ابى طالب الابتدائيه","رياض اطفال","شبر النملة",7],["غرب طنطا","على مبارك الابتدائيه","ابتدائى","محلة مرحوم",5],["غرب طنطا","على مبارك الابتدائيه","رياض اطفال","محلة مرحوم",5],["غرب طنطا","عمر بن الخطاب الابتدائية بطنطا","ابتدائى","يحيا الوطن",7],["غرب طنطا","عمر بن الخطاب الابتدائية بطنطا","رياض اطفال","يحيا الوطن",7],["غرب طنطا","عمرو بن العاص الابتدائيه","ابتدائى","السيدة خديجة",6],["غرب طنطا","عمرو بن العاص الابتدائيه","رياض اطفال","السيدة خديجة",6],["غرب طنطا","فاطمة الزهراء الابتدائيه","ابتدائى","كفر مسعود",5],["غرب طنطا","كفر الحما الابتدائيه رقم 1","ابتدائى","محلة مرحوم",6],["غرب طنطا","كفر الشرفا الشرقى الابتدائيه","ابتدائى","برما",7],["غرب طنطا","كفر الشرفا الشرقى الابتدائيه","رياض اطفال","برما",7],["غرب طنطا","كفر الشيخ سليم الابتدائية المشتركة","ابتدائى","صناديد",6],["غرب طنطا","كفر الشيخ سليم الابتدائية المشتركة","رياض اطفال","صناديد",6],["غرب طنطا","كفر الشيخ سليم الابتدائيه رقم 2","ابتدائى","كفر مسعود",6],["غرب طنطا","كفر الشيخ سليم الابتدائيه رقم 2","رياض اطفال","كفر مسعود",6],["غرب طنطا","كفر العرب الابتدائيه","ابتدائى","محلة مرحوم",7],["غرب طنطا","كفر العرب الابتدائيه","رياض اطفال","محلة مرحوم",7],["غرب طنطا","كفر المنشى القبلى ت أ الابتدائية","ابتدائى","شبر النملة",8],["غرب طنطا","كفر المنشى القبلى ت أ الابتدائية","رياض اطفال","شبر النملة",8],["غرب طنطا","كفر المنصورة الابتدائيه","ابتدائى","محلة مرحوم",8],["غرب طنطا","كفر المنصورة الابتدائيه","رياض اطفال","محلة مرحوم",8],["غرب طنطا","كفر خضر الابتدائيه","ابتدائى","كفر مسعود",7],["غرب طنطا","كفر خضر الابتدائيه","رياض اطفال","كفر مسعود",7],["غرب طنطا","كفر مسعود الابتدائية","ابتدائى","يحيا الوطن",8],["غرب طنطا","كفر مسعود الابتدائية","رياض اطفال","يحيا الوطن",8],["غرب طنطا","مؤسسه العجيزى الابتدائيه المشتركة","ابتدائى","صناديد",7],["غرب طنطا","مؤسسه العجيزى الابتدائيه المشتركة","رياض اطفال","صناديد",7],["غرب طنطا","محلة مرحوم بنات الابتدائية","ابتدائى","صناديد",8],["غرب طنطا","مكة المكرمة الابتدائيه بكفر الساحل","ابتدائى","السيدة خديجة",7],["غرب طنطا","منيل الهويشات ت أ الابتدائية","ابتدائى","السيدة خديجة",8],["غرب طنطا","منيل الهويشات ت أ الابتدائية","رياض اطفال","السيدة خديجة",8],["غرب طنطا","ناصر الابتدائية بمحله مرحوم","ابتدائى","برما",8],["غرب طنطا","نهضة الفتاة الابتدائيه ببرما","ابتدائى","شونى",9],["غرب طنطا","يحيا الوطن الابتدائيه","ابتدائى","كفر مسعود",8],["غرب طنطا","يحيا الوطن الابتدائيه","رياض اطفال","كفر مسعود",8],["قطور","أميوط الابتدائية الجديدة","ابتدائى","نشيل",1],["قطور","أميوط ت أ الابتدائية","ابتدائى","احمد شلبى",1],["قطور","ابراهيم السيد احمد الفرت ت أ الابتدائية","ابتدائى","قطور",1],["قطور","الحاج صبحي أبو جليل ت أ الابتدائية","ابتدائى","نشيل",2],["قطور","الرياينة الابتدائية المشتركة","ابتدائى","نشيل",3],["قطور","السادات الابتدائية بقطور","ابتدائى","حوين",1],["قطور","الشيخ محمد على نجلا ت أ الابتدائية","ابتدائى","احمد شلبى",2],["قطور","الشين الابتدائية المشتركة","ابتدائى","العتابية",1],["قطور","الشين ت أ الابتدائية","ابتدائى","شيربلولة",1],["قطور","العتوة ت أ الابتدائية بالعتوة البحرية","ابتدائى","احمد شلبى",3],["قطور","العجيزى ت أ الابتدائية","ابتدائى","احمد شلبى",4],["قطور","الفصل الواحد بنشيل","تعليم مجتمعى","العتابية",2],["قطور","المرحومة السيدة هلال على الابتدائية بأبو شنب","ابتدائى","ابشوي",1],["قطور","المستشار شفيق الجنك ت أ الابتدائية","ابتدائى","احمد شلبى",5],["قطور","المشد الابتدائية المشتركة","ابتدائى","ابشوي",2],["قطور","الهمشرى ت أ الابتدائية","ابتدائى","حوين",2],["قطور","بوريج الجديدة ت أ الابتدائية","ابتدائى","ابو جندى",1],["قطور","بوريج ت أ الابتدائية","ابتدائى","ابشوي",3],["قطور","حوين الابتدائية رقم 1","ابتدائى","قطور",2],["قطور","حوين ت أ الابتدائية","ابتدائى","قطور",3],["قطور","خالد بن الوليد الابتدائية بدماط","ابتدائى","نشيل",4],["قطور","رياض أطفال أبو عيانة بكفر بلضم","رياض اطفال","العتابية",3],["قطور","رياض أطفال أميوط الجديدة","رياض اطفال","ابو جندى",2],["قطور","رياض أطفال السادات بقطور","رياض اطفال","العتابية",4],["قطور","رياض أطفال الشين الابتدائية المشتركة","رياض اطفال","نشيل",5],["قطور","رياض أطفال الشين ت أ","رياض اطفال","العتابية",5],["قطور","رياض أطفال العتوه البحرية","رياض اطفال","شيربلولة",2],["قطور","رياض أطفال العمة","رياض اطفال","شيربلولة",3],["قطور","رياض أطفال المستشار شفيق الجنك","رياض اطفال","نشيل",6],["قطور","رياض أطفال المشد","رياض اطفال","ابو جندى",3],["قطور","رياض أطفال الهمشرى ت أ","رياض اطفال","ابشوي",4],["قطور","رياض أطفال حوين ت أ","رياض اطفال","احمد شلبى",6],["قطور","رياض أطفال حوين رقم 1","رياض اطفال","ابو جندى",4],["قطور","رياض أطفال خالد بن الوليد بدماط","رياض اطفال","احمد شلبى",7],["قطور","رياض أطفال خباطة","رياض اطفال","ابو جندى",5],["قطور","رياض أطفال سجين الجديدة","رياض اطفال","حوين",3],["قطور","رياض أطفال سجين الحديثة","رياض اطفال","العتابية",6],["قطور","رياض أطفال سجين الكوم المشتركة","رياض اطفال","العتابية",7],["قطور","رياض أطفال سملا الجديدة","رياض اطفال","العتابية",8],["قطور","رياض أطفال ش السيد منتصر بصرد","رياض اطفال","شيربلولة",4],["قطور","رياض أطفال ش اللواء أحمد سعد أبو رية ببلتاج","رياض اطفال","قطور",4],["قطور","رياض أطفال ش ربيع البربرى بسجين","رياض اطفال","ابشوي",5],["قطور","رياض أطفال ش سعد الله سويلم","رياض اطفال","ابو جندى",6],["قطور","رياض أطفال ش صبحي عبدالحميد محمد","رياض اطفال","نشيل",7],["قطور","رياض أطفال ش عبد المعطي محمد حسن حمدان","رياض اطفال","ابو جندى",7],["قطور","رياض أطفال ش محمد فؤاد مهنا بسجين","رياض اطفال","ابو جندى",8],["قطور","رياض أطفال ش وائل منجد عوض رمضان ت أ بمحلة مسير","رياض اطفال","شيربلولة",5],["قطور","رياض أطفال شبرا بلولة الابتدائية","رياض اطفال","احمد شلبى",8],["قطور","رياض أطفال شهداء ثورة 25 يناير بالشين","رياض اطفال","قطور",5],["قطور","رياض أطفال عزبة الفار ت أ","رياض اطفال","قطور",6],["قطور","رياض أطفال عزبة جاد","رياض اطفال","شيربلولة",6],["قطور","رياض أطفال عزبة ماهر","رياض اطفال","ابشوي",6],["قطور","رياض أطفال عزبة مجاهد","رياض اطفال","نشيل",8],["قطور","رياض أطفال قطور المشتركة","رياض اطفال","شيربلولة",7],["قطور","رياض أطفال كفر ابوجندى ت أ","رياض اطفال","حوين",4],["قطور","رياض أطفال كفر النعناعى","رياض اطفال","احمد شلبى",9],["قطور","رياض أطفال كفر سعدون","رياض اطفال","حوين",5],["قطور","رياض أطفال مؤسسة قطور","رياض اطفال","قطور",7],["قطور","رياض أطفال ميت الشيخ","رياض اطفال","العتابية",9],["قطور","رياض أطفال نشيل الجديدة","رياض اطفال","احمد شلبى",10],["قطور","رياض أطفال نشيل الحديثة","رياض اطفال","احمد شلبى",11],["قطور","رياض أطفال يوسف حسن أبورية بالعتابية","رياض اطفال","العتابية",10],["قطور","سجين الإبتدائية المشتركة","ابتدائى","العتابية",11],["قطور","سجين الابتدائية الجديدة","ابتدائى","شيربلولة",8],["قطور","سجين الابتدائية الحديثة","ابتدائى","نشيل",9],["قطور","سملا الابتدائية الجديدة","ابتدائى","شيربلولة",9],["قطور","سملا الابتدائية رقم 1","ابتدائى","حوين",6],["قطور","سملا الابتدائية رقم 2","ابتدائى","حوين",7],["قطور","ش احمد ممدوح رزق الابتدائية بالعتوة القبلية","ابتدائى","ابشوي",7],["قطور","ش اسامه ابوالفتوح عبدالرازق الابتدائية بخباطه","ابتدائى","شيربلولة",10],["قطور","ش اسماعيل ابو عيانة ت أ الابتدائية بالابراهمية","ابتدائى","احمد شلبى",12],["قطور","ش الرقيب محمد عبدالحميد نصر بلال الابتدائية","ابتدائى","حوين",8],["قطور","ش السيد منتصر الابتدائية بصرد","ابتدائى","شيربلولة",11],["قطور","ش اللواء احمد سعد ابورية الابتدائية ببلتاج","ابتدائى","ابشوي",8],["قطور","ش حسن طه رسلان الابتدائية بابشواى","ابتدائى","احمد شلبى",13],["قطور","ش ربيع البربرى ت أ الابتدائية بسجين","ابتدائى","ابو جندى",9],["قطور","ش سعدالله عبدالستار سويلم الابتدائية بابشواى","ابتدائى","قطور",8],["قطور","ش صبحى عبدالحميد محمد الابتدائية بدماط","ابتدائى","ابو جندى",10],["قطور","ش عبدالمعطى محمد حسن حمدان الابتدائية بسمتاى","ابتدائى","ابو جندى",11],["قطور","ش مجدى شعبان عبدالعزيز ت أ الابتدائية بابشواي","ابتدائى","نشيل",10],["قطور","ش محمد بكر الابتدائية","ابتدائى","شيربلولة",12],["قطور","ش محمد عبد الفتاح كيلاني ت أ الابتدائية بالعمة","ابتدائى","شيربلولة",13],["قطور","ش محمد فؤاد مهنا الابتدائية بسجين","ابتدائى","قطور",9],["قطور","ش هيثم ميمي عبده الهواري الابتدائية بنشيل","ابتدائى","قطور",10],["قطور","ش وائل منجد عوض رمضان الابتدائية بمحلة مسير","ابتدائى","العتابية",12],["قطور","شبرا بلولة الابتدائية","ابتدائى","حوين",9],["قطور","شبرا نباص الابتدائية الجديدة","ابتدائى","حوين",10],["قطور","شبرا نباص الابتدائية رقم 1","ابتدائى","نشيل",11],["قطور","شهداء ثورة 25 يناير الابتدائية بالشين","ابتدائى","شيربلولة",14],["قطور","عزبة السرايا الابتدائية","ابتدائى","قطور",11],["قطور","عزبة العرب ت أ الابتدائية","ابتدائى","حوين",11],["قطور","عزبة الفار ت أ الابتدائية","ابتدائى","شيربلولة",15],["قطور","عزبة النمكية ت أ الابتدائية","ابتدائى","قطور",12],["قطور","عزبة جاد ت/ا","ابتدائى","احمد شلبى",14],["قطور","عزبة خليل ت أ الابتدائية","ابتدائى","قطور",13],["قطور","عزبة غربى ت أ الابتدائية","ابتدائى","ابو جندى",12],["قطور","عزبة ماهر الابتدائية","ابتدائى","ابشوي",9],["قطور","عزبة مجاهد ت أ الابتدائية","ابتدائى","العتابية",13],["قطور","عطف ابو جندى ت أ الابتدائية","ابتدائى","احمد شلبى",15],["قطور","علي العياري ت أ الابتدائية المشتركة","ابتدائى","حوين",12],["قطور","عمر بن الخطاب الابتدائية بدماط","ابتدائى","نشيل",12],["قطور","فتحي إسماعيل بعزبة امين الخولي","ابتدائى","ابو جندى",13],["قطور","قطور الابتدائية المشتركة","ابتدائى","ابشوي",10],["قطور","كفر أبو جندي ت/ا","ابتدائى","نشيل",13],["قطور","كفر ابو عيانة ت أ الابتدائية","ابتدائى","حوين",13],["قطور","كفر احمد شلبى الابتدائية","ابتدائى","ابشوي",11],["قطور","كفر النعناعى ت أ الابتدائية","ابتدائى","العتابية",14],["قطور","كفر سعدون ت أ الابتدائية","ابتدائى","ابشوي",12],["قطور","كوم على الابتدائية","ابتدائى","ابشوي",13],["قطور","مؤسسة قطور الابتدائية","ابتدائى","نشيل",14],["قطور","ميت الشيخ ت أ الابتدائية","ابتدائى","قطور",14],["قطور","نشيل الابتدائية الجديدة","ابتدائى","ابو جندى",14],["قطور","نشيل الابتدائية الجديدة","ابتدائى","ابو جندى",14],["قطور","نشيل الابتدائية الحديثة","ابتدائى","ابشوي",14],["قطور","يوسف حسن أبو رية ت أ الابتدائية","ابتدائى","حوين",14],["كفر الزيات","ابو الغر","ابتدائى","ديما",1],["كفر الزيات","ابو الغر","رياض اطفال","ديما",1],["كفر الزيات","ابو بكر الصديق","ابتدائى","ديما",2],["كفر الزيات","ابو بكر الصديق","رياض اطفال","ديما",2],["كفر الزيات","ابيار الجديدة","ابتدائى","بنوفر",1],["كفر الزيات","ابيار الجديدة","رياض اطفال","بنوفر",1],["كفر الزيات","ابيار ت.ا","ابتدائى","كفر الباجة",1],["كفر الزيات","ابيج","ابتدائى","بلال بن رباح",1],["كفر الزيات","احمد فكري","ابتدائى","كفر الباجة",2],["كفر الزيات","احمد فكري","رياض اطفال","كفر الباجة",2],["كفر الزيات","ادشاي الابتدائية","ابتدائى","دلبشان",1],["كفر الزيات","ادشاي ت.أ","ابتدائى","كفور بلشاي",1],["كفر الزيات","ادشاي ت.أ","رياض اطفال","كفور بلشاي",1],["كفر الزيات","اسحق يعقوب","ابتدائى","شبرايس",1],["كفر الزيات","اسحق يعقوب","رياض اطفال","شبرايس",1],["كفر الزيات","البراجة","ابتدائى","الدلجمون",1],["كفر الزيات","البراجة","رياض اطفال","الدلجمون",1],["كفر الزيات","الحديثة","ابتدائى","بنوفر",2],["كفر الزيات","الحرية ببيار","ابتدائى","ابيار",1],["كفر الزيات","الحرية ببيار","رياض اطفال","ابيار",1],["كفر الزيات","الطالبية","ابتدائى","شبرايس",2],["كفر الزيات","الطالبية","رياض اطفال","شبرايس",2],["كفر الزيات","الفتح الابتدائية","ابتدائى","بلال بن رباح",2],["كفر الزيات","الفتح الابتدائية","رياض اطفال","بلال بن رباح",2],["كفر الزيات","الفصل الواحد بادشاي","تعليم مجتمعى","بنوفر",3],["كفر الزيات","الفصل الواحد بقليب","تعليم مجتمعى","بلال بن رباح",3],["كفر الزيات","الفصل الواحد بمشلة","تعليم مجتمعى","كفر الباجة",3],["كفر الزيات","النصر","ابتدائى","الدلجمون",2],["كفر الزيات","النصر","رياض اطفال","الدلجمون",2],["كفر الزيات","بلال بن رباح","ابتدائى","الدلجمون",3],["كفر الزيات","بلال بن رباح","رياض اطفال","الدلجمون",3],["كفر الزيات","بنوفر","ابتدائى","بنوفر",4],["كفر الزيات","بنوفر","رياض اطفال","بنوفر",4],["كفر الزيات","حسن الشيخ","ابتدائى","مشله",1],["كفر الزيات","حسن شمس الدين الحمراوي","ابتدائى","بنوفر",5],["كفر الزيات","حسن شمس الدين الحمراوي","رياض اطفال","بنوفر",5],["كفر الزيات","خيري الفقي","ابتدائى","كفر الباجة",4],["كفر الزيات","خيري الفقي","رياض اطفال","كفر الباجة",4],["كفر الزيات","دلبشان","ابتدائى","دلبشان",2],["كفر الزيات","دلبشان","رياض اطفال","دلبشان",2],["كفر الزيات","سعد الخبيرى","ابتدائى","ابيار",2],["كفر الزيات","سعد الخبيرى","رياض اطفال","ابيار",2],["كفر الزيات","سعد اين ابي وقاص","ابتدائى","كفور بلشاي",2],["كفر الزيات","سعد اين ابي وقاص","رياض اطفال","كفور بلشاي",2],["كفر الزيات","سعيد عبد الرازق","ابتدائى","بنوفر",6],["كفر الزيات","سعيد عبد الرازق","رياض اطفال","بنوفر",6],["كفر الزيات","ش الشاذلي","ابتدائى","مشله",2],["كفر الزيات","ش الشاذلي","رياض اطفال","مشله",2],["كفر الزيات","ش عارف","ابتدائى","دلبشان",3],["كفر الزيات","ش عارف","رياض اطفال","دلبشان",3],["كفر الزيات","ش محمد إسماعيل الدرشاوي","ابتدائى","بلال بن رباح",4],["كفر الزيات","شبراريس","ابتدائى","ديما",3],["كفر الزيات","شبراريس","رياض اطفال","ديما",3],["كفر الزيات","شهداء الكردي","ابتدائى","مشله",3],["كفر الزيات","شهداء الكردي","رياض اطفال","مشله",3],["كفر الزيات","شهيد مبروك","ابتدائى","بلال بن رباح",5],["كفر الزيات","شهيد مبروك","رياض اطفال","بلال بن رباح",5],["كفر الزيات","صلاح الدين","ابتدائى","بلال بن رباح",6],["كفر الزيات","صلاح الدين","رياض اطفال","بلال بن رباح",6],["كفر الزيات","عبد الحميد عبد اللطيف","ابتدائى","كفور بلشاي",3],["كفر الزيات","عبد الحميد عمارة","ابتدائى","كفور بلشاي",4],["كفر الزيات","عبد الحميد عمارة","رياض اطفال","كفور بلشاي",4],["كفر الزيات","عبد الحميد يحي","ابتدائى","مشله",4],["كفر الزيات","عبد الحميد يحي","رياض اطفال","مشله",4],["كفر الزيات","عزبة الصادق","ابتدائى","الدلجمون",4],["كفر الزيات","عزبة الصادق","رياض اطفال","الدلجمون",4],["كفر الزيات","على بن  ابي طالب","ابتدائى","ديما",4],["كفر الزيات","على بن  ابي طالب","رياض اطفال","ديما",4],["كفر الزيات","على زين العابدين","ابتدائى","كفر الباجة",5],["كفر الزيات","على زين العابدين","رياض اطفال","كفر الباجة",5],["كفر الزيات","علي عبد القوى بدر","ابتدائى","بنوفر",7],["كفر الزيات","علي عبد القوى بدر","رياض اطفال","بنوفر",7],["كفر الزيات","قصر نصر الدين","ابتدائى","شبرايس",3],["كفر الزيات","قصر نصر الدين","رياض اطفال","شبرايس",3],["كفر الزيات","قطب واصل","ابتدائى","كفر الباجة",6],["كفر الزيات","كفر اخشا","ابتدائى","الدلجمون",5],["كفر الزيات","كفر اخشا ت. ا","ابتدائى","دلبشان",4],["كفر الزيات","كفر الباجة","ابتدائى","بلال بن رباح",7],["كفر الزيات","كفر الباجة","رياض اطفال","بلال بن رباح",7],["كفر الزيات","كفر الزيات بنين","ابتدائى","مشله",5],["كفر الزيات","كفر الزيات بنين","رياض اطفال","مشله",5],["كفر الزيات","كفر الشوربجي","ابتدائى","كفر الباجة",7],["كفر الزيات","كفر الشوربجي","رياض اطفال","كفر الباجة",7],["كفر الزيات","كفر الشوربجي بنات","ابتدائى","كفور بلشاي",5],["كفر الزيات","كفر الشيخ على","ابتدائى","شبرايس",4],["كفر الزيات","كفر القصار","ابتدائى","دلبشان",5],["كفر الزيات","كفر القصار","رياض اطفال","دلبشان",5],["كفر الزيات","كفر المحروق","ابتدائى","شبرايس",5],["كفر الزيات","كفر المحروق","رياض اطفال","شبرايس",5],["كفر الزيات","كفر الهلاوي","ابتدائى","شبرايس",6],["كفر الزيات","كفر الهواشم","ابتدائى","بلال بن رباح",8],["كفر الزيات","كفر الهواشم","رياض اطفال","بلال بن رباح",8],["كفر الزيات","كفر حشاد ت.ا","ابتدائى","ابيار",3],["كفر الزيات","كفر حشاد ت.ا","رياض اطفال","ابيار",3],["كفر الزيات","كفر شماخ","ابتدائى","كفور بلشاي",6],["كفر الزيات","كفر مشله","ابتدائى","مشله",6],["كفر الزيات","كفر مشله","رياض اطفال","مشله",6],["كفر الزيات","كفور بلشاي","ابتدائى","ديما",5],["كفر الزيات","كفور بلشاي","رياض اطفال","ديما",5],["كفر الزيات","كفور بلشاي الابتدائية","ابتدائى","ابيار",4],["كفر الزيات","كوم مهنا","ابتدائى","مشله",7],["كفر الزيات","كوم مهنا","رياض اطفال","مشله",7],["كفر الزيات","مؤسسة ابيار","ابتدائى","شبرايس",7],["كفر الزيات","مؤسسة ابيار","رياض اطفال","شبرايس",7],["كفر الزيات","محمد السيد رمضان","ابتدائى","الدلجمون",6],["كفر الزيات","محمد السيد رمضان","رياض اطفال","الدلجمون",6],["كفر الزيات","محمود حسن الشناوي","ابتدائى","دلبشان",6],["كفر الزيات","مرسى محمد مرسى العباسي","ابتدائى","دلبشان",7],["كفر الزيات","مشلة الابتدائية","ابتدائى","ديما",6],["كفر الزيات","مشلة الابتدائية","رياض اطفال","ديما",6],["كفر الزيات","مشلة الابتدائية  الجديدة","ابتدائى","ديما",7],["كفر الزيات","مشلة الابتدائية  الجديدة","رياض اطفال","ديما",7],["كفر الزيات","منشاة سليمان","ابتدائى","كفور بلشاي",7],["كفر الزيات","منشاة سليمان","رياض اطفال","كفور بلشاي",7],["كفر الزيات","نبيل القيعي","ابتدائى","ابيار",5],["كفر الزيات","نبيل القيعي","رياض اطفال","ابيار",5],["كفر الزيات","وحدة ابو الغر","ابتدائى","ابيار",6],["كفر الزيات","وحدة ابو الغر","رياض اطفال","ابيار",6],["كفر الزيات","يسري عثمان","ابتدائى","ابيار",7],["كفر الزيات","يوسف البديوي","ابتدائى","الدلجمون",7],["كفر الزيات","يوسف البديوي","رياض اطفال","الدلجمون",7]],"lines":[["كفر الزيات","بلال بن رباح","تربية وتعليم","حسين عيسى",""],["كفر الزيات","دلبشان","تربية وتعليم","حماده جعفر",""],["كفر الزيات","كفر الباجة","تربية وتعليم","محمد نبيه","قراءة غير مؤكدة"],["كفر الزيات","مشله","تربية وتعليم","(غير واضح)","قراءة غير مؤكدة"],["كفر الزيات","ابيار","تربية وتعليم","رفعت حمزه",""],["كفر الزيات","الدلجمون","تربية وتعليم","محمد نظمى",""],["كفر الزيات","شبرايس","تربية وتعليم","عطيه الكلاف",""],["كفر الزيات","كفور بلشاي","تربية وتعليم","احمد درويش",""],["كفر الزيات","ازهر كفور بلشاي","أزهر","حاتم بدر","قراءة غير مؤكدة"],["كفر الزيات","بنوفر","تربية وتعليم","سامح البطل","نفس السواق على خطين"],["كفر الزيات","ديما","تربية وتعليم","سامح البطل","نفس السواق على خطين"],["قطور","احمد شلبى","تربية وتعليم","(بخط اليد غير واضح)","قراءة غير مؤكدة"],["قطور","شيربلولة","تربية وتعليم","حماده غازى","قراءة غير مؤكدة"],["قطور","حوين","تربية وتعليم","علاء","قراءة غير مؤكدة"],["قطور","ابو جندى","تربية وتعليم","ابو السيد طلبه","قراءة غير مؤكدة"],["قطور","قطور","تربية وتعليم","يوسف","قراءة غير مؤكدة"],["قطور","العتابية","تربية وتعليم","عبد الله شعبان","قراءة غير مؤكدة"],["قطور","نشيل","تربية وتعليم","(فاضي في الكشف)","قراءة غير مؤكدة"],["قطور","ابشوي","تربية وتعليم","محمد الرفاعى","قراءة غير مؤكدة"],["غرب طنطا","شونى","تربية وتعليم","حسام",""],["غرب طنطا","صناديد","تربية وتعليم","كستاله",""],["غرب طنطا","برما","تربية وتعليم","حماه ابو زهره",""],["غرب طنطا","شبر النملة","تربية وتعليم","ابراهيم شاهين",""],["غرب طنطا","كفر مسعود","تربية وتعليم","السيد الاشطوخى",""],["غرب طنطا","محلة مرحوم","تربية وتعليم","عبد الرحمن",""],["غرب طنطا","يحيا الوطن","تربية وتعليم","عزت الجنايني",""],["غرب طنطا","السيدة خديجة","تربية وتعليم","الشيخ هشام",""],["شرق طنطا","الاصلاح","تربية وتعليم","عبد العاطى",""],["شرق طنطا","الجهاد","تربية وتعليم","محمد عاشور",""],["شرق طنطا","دفره","تربية وتعليم","محمد شحاتة",""],["شرق طنطا","طرنة","تربية وتعليم","كمال ... (غير واضح)","قراءة غير مؤكدة"],["شرق طنطا","شبشير","تربية وتعليم","ابراهيم فكرى",""],["شرق طنطا","محلة روح","تربية وتعليم","احمد عصفور",""],["شرق طنطا","نواج","تربية وتعليم","تبع هشام",""],["شرق طنطا","نواج ازهر","أزهر","تبع هشام","قراءة غير مؤكدة"],["شرق طنطا","سيربباى","تربية وتعليم","محمد المنشاوى",""],["شرق طنطا","اخناوى","تربية وتعليم","محمد حسن العربى",""],["شرق طنطا","خرسيت","تربية وتعليم","احمد ... (غير واضح)","قراءة غير مؤكدة"],["شرق طنطا","محلة منوف","تربية وتعليم","احمد ابو منا",""],["شرق طنطا","ازهر 1","أزهر","طاهر","قراءة غير مؤكدة"],["شرق طنطا","ازهر 2","أزهر","ابراهيم ... (غير واضح)","قراءة غير مؤكدة"]]};const SEEDZ={"schools":[["زفتى","ش كمال غنيم","ابتدائى","خط 5",1,"تربية وتعليم"],["زفتى","ش صفوت علام","ابتدائى","خط 1",1,"تربية وتعليم"],["زفتى","ش شمس الدين عبد ربه","ابتدائى","خط 1",2,"تربية وتعليم"],["زفتى","على محمد العزب","ابتدائى","خط 1",3,"تربية وتعليم"],["زفتى","ش عبد القادر موسى","ابتدائى","خط 4",1,"تربية وتعليم"],["زفتى","الحسينى عجاج","ابتدائى","خط 5",2,"تربية وتعليم"],["زفتى","احمد حامد ابو الحسايب","ابتدائى","خط 1",4,"تربية وتعليم"],["زفتى","ابراهيم النجار","ابتدائى","خط 1",5,"تربية وتعليم"],["زفتى","السعيد عوض","ابتدائى","خط 1",6,"تربية وتعليم"],["زفتى","كفر فرسيس","ابتدائى","خط 9",1,"تربية وتعليم"],["زفتى","اللواء الكفافى","ابتدائى","خط 9",2,"تربية وتعليم"],["زفتى","ميت الرخا 2","ابتدائى","خط 14",1,"تربية وتعليم"],["زفتى","كامل سرور","ابتدائى","خط 4",2,"تربية وتعليم"],["زفتى","كفر الصارم","ابتدائى","خط 4",3,"تربية وتعليم"],["زفتى","ميت الرخا 1","ابتدائى","خط 14",2,"تربية وتعليم"],["زفتى","كفر ميت الحارون","ابتدائى","خط 14",3,"تربية وتعليم"],["زفتى","سراج الدين","ابتدائى","خط 14",4,"تربية وتعليم"],["زفتى","تفهنا العزب الجديدة","ابتدائى","خط 14",5,"تربية وتعليم"],["زفتى","تفهنا العزب المشتركة","ابتدائى","خط 14",6,"تربية وتعليم"],["زفتى","وحدة تفهنا العزب","ابتدائى","خط 14",7,"تربية وتعليم"],["زفتى","عبد الواحد غالب","ابتدائى","خط 9",3,"تربية وتعليم"],["زفتى","اولاد ابو مسلم","ابتدائى","خط 9",4,"تربية وتعليم"],["زفتى","متولى الشدودى","ابتدائى","خط 10",1,"تربية وتعليم"],["زفتى","توفيق ذهنى","ابتدائى","خط 10",2,"تربية وتعليم"],["زفتى","اشرف الشناوى","ابتدائى","خط 10",3,"تربية وتعليم"],["زفتى","عبد الله حجاب","ابتدائى","خط 9",5,"تربية وتعليم"],["زفتى","كفر اسماعيل","ابتدائى","خط 9",6,"تربية وتعليم"],["زفتى","وحدة سنبوا","ابتدائى","خط 9",7,"تربية وتعليم"],["زفتى","سنبوا المشتركة","ابتدائى","خط 9",8,"تربية وتعليم"],["زفتى","ماجد يوسف","ابتدائى","خط 10",4,"تربية وتعليم"],["زفتى","عبد الحميد الشهابى","ابتدائى","خط 10",5,"تربية وتعليم"],["زفتى","عبد الحميد غيط","ابتدائى","خط 3",1,"تربية وتعليم"],["زفتى","السملاوية","ابتدائى","خط 3",2,"تربية وتعليم"],["زفتى","عبد الرحمن الجمل","ابتدائى","خط 3",3,"تربية وتعليم"],["زفتى","الحفناوى 1","ابتدائى","خط 3",4,"تربية وتعليم"],["زفتى","احمد عبد الحميد عماشة","ابتدائى","خط 3",5,"تربية وتعليم"],["زفتى","مصطفى كامل","ابتدائى","خط 6",1,"تربية وتعليم"],["زفتى","عبد المولى طعيمية","ابتدائى","خط 5",3,"تربية وتعليم"],["زفتى","كفر شمارة","ابتدائى","خط 10",6,"تربية وتعليم"],["زفتى","حنون المشتركة","ابتدائى","خط 10",7,"تربية وتعليم"],["زفتى","نزيه خلف","ابتدائى","خط 10",8,"تربية وتعليم"],["زفتى","طلبه السايح","ابتدائى","خط 3",6,"تربية وتعليم"],["زفتى","رمزى الشاعر","ابتدائى","خط 2",1,"تربية وتعليم"],["زفتى","عبد الحميد الجمال","ابتدائى","خط 2",2,"تربية وتعليم"],["زفتى","محمد المدنى خليل","ابتدائى","خط 2",3,"تربية وتعليم"],["زفتى","حسن سالم شكر","ابتدائى","خط 2",4,"تربية وتعليم"],["زفتى","ابراهيم دراز","ابتدائى","خط 2",5,"تربية وتعليم"],["زفتى","السلام التجريبية","ابتدائى","خط 6",2,"تربية وتعليم"],["زفتى","البنات القديمة","ابتدائى","خط 6",3,"تربية وتعليم"],["زفتى","النهضة","ابتدائى","خط 6",4,"تربية وتعليم"],["زفتى","كفر عنان بنين","ابتدائى","خط 5",4,"تربية وتعليم"],["زفتى","احمد سيف الإسلام","ابتدائى","خط 5",5,"تربية وتعليم"],["زفتى","ابراهيم سالم","ابتدائى","خط 13",1,"تربية وتعليم"],["زفتى","توفيق الجوهرى","ابتدائى","خط 13",2,"تربية وتعليم"],["زفتى","ممدوح الجوهرى","ابتدائى","خط 13",3,"تربية وتعليم"],["زفتى","حانوت الجديدة","ابتدائى","خط 13",4,"تربية وتعليم"],["زفتى","حانوت رقم 2","ابتدائى","خط 13",5,"تربية وتعليم"],["زفتى","عبد الغفار جادالله","ابتدائى","خط 13",6,"تربية وتعليم"],["زفتى","قاسم امين","ابتدائى","خط 6",5,"تربية وتعليم"],["زفتى","كفرشبرا قلوج الجديدة","ابتدائى","خط 8",1,"تربية وتعليم"],["زفتى","كفر شبرا قلوج المشتركة","ابتدائى","خط 8",2,"تربية وتعليم"],["زفتى","عزبة مشرف","ابتدائى","خط 2",6,"تربية وتعليم"],["زفتى","عزبة ابو على","ابتدائى","خط 2",7,"تربية وتعليم"],["زفتى","محمد رضا فهيم","ابتدائى","خط 7",1,"تربية وتعليم"],["زفتى","شبرا ملس النموزجية","ابتدائى","خط 7",2,"تربية وتعليم"],["زفتى","عمرو خالد","ابتدائى","خط 7",3,"تربية وتعليم"],["زفتى","صلاح توفيق","ابتدائى","خط 7",4,"تربية وتعليم"],["زفتى","زينب مرسى","ابتدائى","خط 7",5,"تربية وتعليم"],["زفتى","رشاد توفيق","ابتدائى","خط 7",6,"تربية وتعليم"],["زفتى","هانى رشدى","ابتدائى","خط 13",7,"تربية وتعليم"],["زفتى","عبد العظيم السعدنى","ابتدائى","خط 8",3,"تربية وتعليم"],["زفتى","انور زكريا ابراهيم","ابتدائى","خط 8",4,"تربية وتعليم"],["زفتى","كفر سنباط","ابتدائى","خط 8",5,"تربية وتعليم"],["زفتى","سنباط الاميرية","ابتدائى","خط 12",1,"تربية وتعليم"],["زفتى","سنباط الحديثة","ابتدائى","خط 12",2,"تربية وتعليم"],["زفتى","وحدة سنباط","ابتدائى","خط 12",3,"تربية وتعليم"],["زفتى","منية المباشرين","ابتدائى","خط 12",4,"تربية وتعليم"],["زفتى","جلال حجاب","ابتدائى","خط 12",5,"تربية وتعليم"],["زفتى","احسان عبد القدوس","ابتدائى","خط 12",6,"تربية وتعليم"],["زفتى","مؤسسة شبرا اليمن","ابتدائى","خط 12",7,"تربية وتعليم"],["زفتى","السيد العطيوى","ابتدائى","خط 11",1,"تربية وتعليم"],["زفتى","شرشابة المشتركة","ابتدائى","خط 11",2,"تربية وتعليم"],["زفتى","محمد سلامة المداح","ابتدائى","خط 11",3,"تربية وتعليم"],["زفتى","محمد بك الشافعى","ابتدائى","خط 11",4,"تربية وتعليم"],["زفتى","كفر الجزيرة المشتركة","ابتدائى","خط 11",5,"تربية وتعليم"],["زفتى","اقباط سنباط","ابتدائى","خط 8",6,"تربية وتعليم"],["زفتى","كفر العرب","ابتدائى","خط 8",7,"تربية وتعليم"],["زفتى","ميت النور","ابتدائى","خط 8",8,"تربية وتعليم"],["زفتى","حامد حسانين الخواجة","ابتدائى","خط 8",9,"تربية وتعليم"],["زفتى","عماد الدين سليمان","ابتدائى","خط 11",6,"تربية وتعليم"],["زفتى","محسب خطابى","ابتدائى","خط 4",4,"تربية وتعليم"],["زفتى","عبدالله يوسف","ابتدائى","خط 4",5,"تربية وتعليم"],["زفتى","سندبسط الجديدة","ابتدائى","خط 5",6,"تربية وتعليم"],["زفتى","منشأة حاتم","ابتدائى","خط 4",6,"تربية وتعليم"],["زفتى","الرياض الجديدة","ابتدائى","خط 4",7,"تربية وتعليم"],["زفتى","بيومى السيد رجب","ابتدائى","خط 1",7,"تربية وتعليم"],["زفتى","فاطمة الزهراء","ابتدائى","خط 6",6,"تربية وتعليم"],["زفتى","عثمان بن عفان","ابتدائى","خط 6",7,"تربية وتعليم"],["زفتى","السيدة زينب","ابتدائى","خط 6",8,"تربية وتعليم"],["زفتى","احمد عرابى","ابتدائى","خط 6",9,"تربية وتعليم"],["زفتى","ش النبوى","ابتدائى","خط 5",7,"تربية وتعليم"],["زفتى","مؤسسة ناصر","ابتدائى","خط 5",8,"تربية وتعليم"],["زفتى","كفر الجزيرة ت . أ","ابتدائى","خط 11",7,"تربية وتعليم"],["زفتى","شرشابة ت . أ","ابتدائى","خط 11",8,"تربية وتعليم"],["زفتى","نهطاى ت . أ","ابتدائى","خط 3",7,"تربية وتعليم"],["زفتى","ش صفوت علام","ر اطفال","خط 1",8,"تربية وتعليم"],["زفتى","ش شمس الدين عبد ربه","ر اطفال","خط 1",9,"تربية وتعليم"],["زفتى","احمد حامد ابو الحسايب","ر اطفال","خط 1",10,"تربية وتعليم"],["زفتى","ابراهيم النجار","ر اطفال","خط 1",11,"تربية وتعليم"],["زفتى","السعيد عوض","ر اطفال","خط 1",12,"تربية وتعليم"],["زفتى","بيومى السيد رجب","ر اطفال","خط 1",13,"تربية وتعليم"],["زفتى","كفر الصارم","ر اطفال","خط 4",8,"تربية وتعليم"],["زفتى","كامل سرور","ر اطفال","خط 4",9,"تربية وتعليم"],["زفتى","كفر ميت الحارون","ر اطفال","خط 14",8,"تربية وتعليم"],["زفتى","ميت الرخا 1","ر اطفال","خط 14",9,"تربية وتعليم"],["زفتى","سراج الدين","ر اطفال","خط 4",10,"تربية وتعليم"],["زفتى","تفهنا العزب الجديدة","ر اطفال","خط 14",10,"تربية وتعليم"],["زفتى","كفر فرسيس","ر اطفال","خط 9",9,"تربية وتعليم"],["زفتى","عبدالله حجاب","ر اطفال","خط 9",10,"تربية وتعليم"],["زفتى","كفر اسماعيل","ر اطفال","خط 9",11,"تربية وتعليم"],["زفتى","وحدة سنبوا","ر اطفال","خط 9",12,"تربية وتعليم"],["زفتى","السلام التجريبية","ر اطفال","خط 6",10,"تربية وتعليم"],["زفتى","محسب خطابى","ر اطفال","خط 4",11,"تربية وتعليم"],["زفتى","مصطفى كامل","ر اطفال","خط 6",11,"تربية وتعليم"],["زفتى","قاسم أمين","ر اطفال","خط 6",12,"تربية وتعليم"],["زفتى","مؤسسة ناصر","ر اطفال","خط 5",9,"تربية وتعليم"],["زفتى","سندبسط الجديدة","ر اطفال","خط 5",10,"تربية وتعليم"],["زفتى","منشأة حاتم","ر اطفال","خط 4",12,"تربية وتعليم"],["زفتى","الرياض الجديدة","ر اطفال","خط 4",13,"تربية وتعليم"],["زفتى","أولاد ابو مسلم","ر اطفال","خط 9",13,"تربية وتعليم"],["زفتى","اشرف الشناوى","ر اطفال","خط 10",9,"تربية وتعليم"],["زفتى","حنون المشتركة","ر اطفال","خط 10",10,"تربية وتعليم"],["زفتى","نزيه خلف","ر اطفال","خط 10",11,"تربية وتعليم"],["زفتى","ش ماجد حامد يوسف","ر اطفال","خط 10",12,"تربية وتعليم"],["زفتى","ش الجمل","ر اطفال","خط 3",8,"تربية وتعليم"],["زفتى","الحفناوى 1","ر اطفال","خط 3",9,"تربية وتعليم"],["زفتى","السملاوية","ر اطفال","خط 3",10,"تربية وتعليم"],["زفتى","احمد عبد الحميد عماشة","ر اطفال","خط 3",11,"تربية وتعليم"],["زفتى","عبد الحميد غيط","ر اطفال","خط 3",12,"تربية وتعليم"],["زفتى","عبد الحميد الشهابى","ر اطفال","خط 10",13,"تربية وتعليم"],["زفتى","طلبه السايح","ر اطفال","خط 3",13,"تربية وتعليم"],["زفتى","رمزى الشاعر","ر اطفال","خط 2",8,"تربية وتعليم"],["زفتى","محمد المدنى خليل","ر اطفال","خط 2",9,"تربية وتعليم"],["زفتى","حسن سالم شكر","ر اطفال","خط 2",10,"تربية وتعليم"],["زفتى","ابراهيم دراز","ر اطفال","خط 2",11,"تربية وتعليم"],["زفتى","ابوعلى ت . أ","ر اطفال","خط 2",12,"تربية وتعليم"],["زفتى","ابراهيم سالم","ر اطفال","خط 13",8,"تربية وتعليم"],["زفتى","الحاج توفيق الجوهرى","ر اطفال","خط 13",9,"تربية وتعليم"],["زفتى","حانوت الجديدة","ر اطفال","خط 13",10,"تربية وتعليم"],["زفتى","حانوت رقم 2","ر اطفال","خط 13",11,"تربية وتعليم"],["زفتى","عبد الغفار جادالله","ر اطفال","خط 13",12,"تربية وتعليم"],["زفتى","هانى رشدى","ر اطفال","خط 13",13,"تربية وتعليم"],["زفتى","كفر شبرا قلوج الجديدة","ر اطفال","خط 8",10,"تربية وتعليم"],["زفتى","عبد العظيم السعدنى","ر اطفال","خط 8",11,"تربية وتعليم"],["زفتى","حامد حسانين الخواجة","ر اطفال","خط 8",12,"تربية وتعليم"],["زفتى","وحدة سنباط الجديدة","ر اطفال","خط 12",8,"تربية وتعليم"],["زفتى","كفر العرب","ر اطفال","خط 8",13,"تربية وتعليم"],["زفتى","انور زكريا ابراهيم  رياض","ر اطفال","خط 8",14,"تربية وتعليم"],["زفتى","ميت النور","ر اطفال","خط 8",15,"تربية وتعليم"],["زفتى","الحاجة زينب مرسى","ر اطفال","خط 7",7,"تربية وتعليم"],["زفتى","محمد رضا سالمان","ر اطفال","خط 7",8,"تربية وتعليم"],["زفتى","شبراملس","ر اطفال","خط 7",9,"تربية وتعليم"],["زفتى","ش جلال حجاب","ر اطفال","خط 12",9,"تربية وتعليم"],["زفتى","مؤسسة شبرا اليمن","ر اطفال","خط 12",10,"تربية وتعليم"],["زفتى","منية المباشرين","ر اطفال","خط 12",11,"تربية وتعليم"],["زفتى","سنباط الآميرية","ر اطفال","خط 12",12,"تربية وتعليم"],["زفتى","عبد المولى طعيمة","ر اطفال","خط 5",11,"تربية وتعليم"],["زفتى","الحسينى عجاج","ر اطفال","خط 5",12,"تربية وتعليم"],["زفتى","احمد سيف الإسلام","ر اطفال","خط 5",13,"تربية وتعليم"],["زفتى","احمد عرابى","ر اطفال","خط 6",13,"تربية وتعليم"],["زفتى","فاطمة الزهراء","ر اطفال","خط 6",14,"تربية وتعليم"],["زفتى","عثمان بن عفان","ر اطفال","خط 6",15,"تربية وتعليم"],["زفتى","كفر الجزيرة ت . أ","ر اطفال","خط 11",9,"تربية وتعليم"],["زفتى","كفر الجزيرة الابتدائية","ر اطفال","خط 11",10,"تربية وتعليم"],["زفتى","محمد بك الشافعى","ر اطفال","خط 11",11,"تربية وتعليم"],["زفتى","محمد سلامة المداح","ر اطفال","خط 11",12,"تربية وتعليم"],["زفتى","عماد الدين سليمان","ر اطفال","خط 11",13,"تربية وتعليم"],["زفتى","ش السيد عطيوى","ر اطفال","خط 11",14,"تربية وتعليم"],["زفتى","ش عبد القادر موسى","ر اطفال","خط 4",14,"تربية وتعليم"],["زفتى","ش عمرو خالد حسين","ر اطفال","خط 7",10,"تربية وتعليم"],["زفتى","شرشابة ت . أ","ر اطفال","خط 11",15,"تربية وتعليم"],["زفتى","كفر شبرا قلوج م","ر اطفال","خط 8",16,"تربية وتعليم"],["زفتى","نهطاى ت . أ","ر اطفال","خط 3",14,"تربية وتعليم"],["زفتى","احسان عبد القدوس","ر اطفال","خط 12",13,"تربية وتعليم"],["زفتى","الفصل الواحد تفهنا العزب","فصل واحد","خط 14",11,"تربية وتعليم"],["زفتى","الفصل الواحد ميت الرخا","فصل واحد","خط 14",12,"تربية وتعليم"],["زفتى","الفصل الواحد بكفر شبرا قلوج","فصل واحد","خط 8",17,"تربية وتعليم"],["زفتى","الفصل الواحد بكفر العرب","فصل واحد","خط 8",18,"تربية وتعليم"],["زفتى","منية المباشرين الفصل الواحد","فصل واحد","خط 12",14,"تربية وتعليم"],["زفتى","الفصل الواحد بسنبو","فصل واحد","خط 9",14,"تربية وتعليم"],["زفتى","الفصل الواحد بحنون","فصل واحد","خط 10",14,"تربية وتعليم"],["زفتى","الفصل الواحد دمنهور الوحش","فصل واحد","خط 10",15,"تربية وتعليم"],["زفتى","الفصل الواحد بكفر الجنيدى","فصل واحد","خط 9",15,"تربية وتعليم"],["زفتى","الفصل الواحد بشبراملس","فصل واحد","خط 7",11,"تربية وتعليم"],["زفتى","الفصل الواحد بشبرا اليمن","فصل واحد","خط 12",15,"تربية وتعليم"],["زفتى","الفصل الواحد بكفر حسين","فصل واحد","خط 8",19,"تربية وتعليم"],["زفتى","الفصل الواحد بمسجد وصيف","فصل واحد","خط 4",15,"تربية وتعليم"],["زفتى","الفصل الواحد بكفر الديب","فصل واحد","خط 2",13,"تربية وتعليم"],["زفتى","تفهنا العزب الاعدادى فتيات","اعدادى ازهر","خط 14",13,"أزهر"],["زفتى","شبرا ملس الاعدادى بنين","اعدادى ازهر","خط 7",12,"أزهر"],["زفتى","ابراهيم سالم الاعدادى فتيات بدهتورة","اعدادى ازهر","خط 13",14,"أزهر"],["زفتى","السملاوية الاعدادى فتيات","اعدادى ازهر","خط 3",15,"أزهر"],["زفتى","حنون الاعدادى بنين","اعدادى ازهر","خط 10",16,"أزهر"],["زفتى","حنون الاعدادى فتيات","اعدادى ازهر","خط 10",17,"أزهر"],["زفتى","زفتى الاعدادى الثانوى فتيات","اعدادى ازهر","خط 6",16,"أزهر"],["زفتى","فرسيس الاعدادى بنين","اعدادى ازهر","خط 1",14,"أزهر"],["زفتى","كشك الدينى الاعدادى بنين","اعدادى ازهر","خط 6",17,"أزهر"],["زفتى","كفر عنان الاعدادى فتيات","اعدادى ازهر","خط 5",14,"أزهر"],["زفتى","كفر نواى الاعدادى الثانوى فتيات","اعدادى ازهر","خط 2",14,"أزهر"],["زفتى","السملاوية الاعدادى بنين","اعدادى ازهر","خط 3",16,"أزهر"],["زفتى","العايشة الاعدادى بنين","اعدادى ازهر","خط 2",15,"أزهر"],["زفتى","اللواء عزيز يونس الاعدادى بنين","اعدادى ازهر","خط 1",15,"أزهر"],["زفتى","تفهنا العزب الاعدادى بنين العادى","اعدادى ازهر","خط 14",14,"أزهر"],["زفتى","حانوت الاعدادى بنين","اعدادى ازهر","خط 13",15,"أزهر"],["زفتى","حلمى حمد الابتدائى بكفر سنباط","ابتدائى ازهر","خط 8",20,"أزهر"],["زفتى","كفر سنباط","ر اطفال ازهر","خط 8",21,"أزهر"],["زفتى","سنباط الاعدادى بنين","اعدادى ازهر","خط 12",16,"أزهر"],["زفتى","سنباط الاعدادى فتيات","اعدادى ازهر","خط 12",17,"أزهر"],["زفتى","شرشابة الاعدادى بنين","اعدادى ازهر","خط 11",16,"أزهر"],["زفتى","كفر شبرا اليمن الاعدادى بنين","اعدادى ازهر","خط 12",18,"أزهر"],["زفتى","مسجد وصيف الاعدادى بنين","اعدادى ازهر","خط 4",16,"أزهر"],["زفتى","نهطاى الاعدادى فتيات","اعدادى ازهر","خط 3",17,"أزهر"],["زفتى","الغريب الاعدادى فتيات","اعدادى ازهر","خط 1",16,"أزهر"],["زفتى","المستشار منصور شاهين الإعدادى بميت الرخا","اعدادى ازهر","خط 14",15,"أزهر"],["زفتى","المسشتشار منصور شاهين الاعدادى فتيات بميت الرخا","اعدادى ازهر","خط 14",16,"أزهر"],["زفتى","المعهد الدينى الاعدادى بسنبو الكبرى","اعدادى ازهر","خط 9",16,"أزهر"],["زفتى","شبرا ملس الاعدادى فتيات","اعدادى ازهر","خط 7",13,"أزهر"],["زفتى","الشيخ محمد عبد الله الصاوى الاعدادى فتيات بفرسيس","اعدادى ازهر","خط 1",17,"أزهر"],["زفتى","مسجد وصيف الاعدادى فتيات","اعدادى ازهر","خط 4",17,"أزهر"],["زفتى","عبد الفتاح على الشافعى الأزهرى الابتدائى بشرشابة","ابتدائى ازهر","خط 11",17,"أزهر"],["زفتى","ابراهيم سالم الابتدائى بدهتورة","ابتدائى ازهر","خط 13",16,"أزهر"],["زفتى","ابو شرف الدين الابتدائى","ابتدائى ازهر","خط 6",18,"أزهر"],["زفتى","الخليفة  الابتدائى بسندبسط","ابتدائى ازهر","خط 5",15,"أزهر"],["زفتى","السملاوية الابتدائى","ابتدائى ازهر","خط 3",18,"أزهر"],["زفتى","الشهيد السيد عبد الحميد الابتدائى بكفر عنان","ابتدائى ازهر","خط 5",16,"أزهر"],["زفتى","الضبابشة الابتدائى","ابتدائى ازهر","خط 3",19,"أزهر"],["زفتى","العايشة الابتدائى","ابتدائى ازهر","خط 2",16,"أزهر"],["زفتى","اللواء عزيز يونس الابتدائى","ابتدائى ازهر","خط 1",18,"أزهر"],["زفتى","تفهنا العزب الابتدائى","ابتدائى ازهر","خط 14",17,"أزهر"],["زفتى","حانوت الابتدائى","ابتدائى ازهر","خط 13",17,"أزهر"],["زفتى","حمد الدينى الاعدادي","اعدادى ازهر","خط 8",22,"أزهر"],["زفتى","حنون الابتدائى","ابتدائى ازهر","خط 10",18,"أزهر"],["زفتى","دمنهور الوحش","ابتدائى ازهر","خط 10",19,"أزهر"],["زفتى","سنباط الابتدائى","ابتدائى ازهر","خط 12",19,"أزهر"],["زفتى","شبرا ملس الابتدائى","ابتدائى ازهر","خط 7",14,"أزهر"],["زفتى","ششتا الابتدائى","ابتدائى ازهر","خط 7",15,"أزهر"],["زفتى","فرسيس الابتدائى","ابتدائى ازهر","خط 1",19,"أزهر"],["زفتى","كفر شبرا اليمن الابتدائى","ابتدائى ازهر","خط 12",20,"أزهر"],["زفتى","كفر ششتا الابتدائى","ابتدائى ازهر","خط 7",16,"أزهر"],["زفتى","كفر نواى الابتدائى","ابتدائى ازهر","خط 2",17,"أزهر"],["زفتى","مسجد وصيف الابتدائى","ابتدائى ازهر","خط 4",18,"أزهر"],["زفتى","معهد سنبو الكبرى الابتدائى","ابتدائى ازهر","خط 9",17,"أزهر"],["زفتى","معهد كشك الابتدائى","ابتدائى ازهر","خط 6",19,"أزهر"],["زفتى","ميت الرخا الابتدائى","ابتدائى ازهر","خط 14",18,"أزهر"],["زفتى","نهطاى الابتدائى","ابتدائى ازهر","خط 3",20,"أزهر"],["زفتى","كفر ابري ابتدائي","ابتدائى ازهر","خط 3",21,"أزهر"],["زفتى","كفر ابرى رياض اطفال","ر اطفال ازهر","خط 3",22,"أزهر"],["زفتى","الحاج ابراهيم سالم  رياض الاطفال بدهتورة","ر اطفال ازهر","خط 13",18,"أزهر"],["زفتى","الخليفة  رياض الاطفال بسندبسط","ر اطفال ازهر","خط 5",17,"أزهر"],["زفتى","الشهيد السيد عبد الحميد رياض الاطفال بكفر عنان","ر اطفال ازهر","خط 5",18,"أزهر"],["زفتى","اللواء عزيز يونس رياض الاطفال بالغريب","ر اطفال ازهر","خط 1",20,"أزهر"],["زفتى","ف محمود راشد","اعدادى ازهر","خط 13",19,"أزهر"],["زفتى","حانوت رياض اطفال","ر اطفال ازهر","خط 13",20,"أزهر"],["زفتى","دمنهور الوحش ض","ر اطفال ازهر","خط 10",20,"أزهر"],["زفتى","سنباط رياض اطفال","ر اطفال ازهر","خط 12",21,"أزهر"],["زفتى","شبراملس رياض اطفال","ر اطفال ازهر","خط 7",17,"أزهر"],["زفتى","عبدالفتاح على الشافعى رياض الاطفال بشرشابة","ر اطفال ازهر","خط 11",18,"أزهر"],["زفتى","كشك رياض اطفال","ر اطفال ازهر","خط 6",20,"أزهر"],["زفتى","كفر ششتا رياض الاطفال","ر اطفال ازهر","خط 7",18,"أزهر"],["زفتى","مسجد وصيف رياض اطفال","ر اطفال ازهر","خط 4",19,"أزهر"],["زفتى","نهطاى رياض الاطفال","ر اطفال ازهر","خط 3",23,"أزهر"]],"lines":[["زفتى","خط 1","تربية وتعليم","",""],["زفتى","خط 2","تربية وتعليم","",""],["زفتى","خط 3","تربية وتعليم","",""],["زفتى","خط 4","تربية وتعليم","",""],["زفتى","خط 5","تربية وتعليم","",""],["زفتى","خط 6","تربية وتعليم","",""],["زفتى","خط 7","تربية وتعليم","",""],["زفتى","خط 8","تربية وتعليم","",""],["زفتى","خط 9","تربية وتعليم","",""],["زفتى","خط 10","تربية وتعليم","",""],["زفتى","خط 11","تربية وتعليم","",""],["زفتى","خط 12","تربية وتعليم","",""],["زفتى","خط 13","تربية وتعليم","",""],["زفتى","خط 14","تربية وتعليم","",""]]};
+const CFG=window.APP_CONFIG||{};
+const FB_ON=!!(CFG.firebase&&CFG.firebase.apiKey&&CFG.firebase.projectId&&!/PUT_|…/.test(CFG.firebase.apiKey));
+const WH=CFG.warehouse||'main';
+const sumK=(q,ks)=>ks.reduce((a,k)=>a+((q&&q[k])||0),0);
+const PROFILES={
+ main:{title:'مخزن البسكوت',sub:'توزيع مدارس الغربية',ls:'warehouse_local_v2',mixedKinds:false,periods:{},
+  items:[{id:'i1',name:'سادة 40 جم (رئيسي)',short:'سادة 40'},{id:'i2',name:'سادة 80 جم',short:'سادة 80'},{id:'i3',name:'عجوة 80 جم',short:'عجوة 80'},{id:'i4',name:'ويفر 45 جم',short:'ويفر 45'},{id:'i5',name:'لبن بالفواكه',short:'لبن'}],
+  mainQty:q=>(q&&q.i1)||0,
+  hasMain:q=>(q.i1||0)>0,mainMsg:'اكتب كمية السادة 40',
+  packs:(q,st)=>q&&q.i5>0?st.milkPacks:st.mainPacks,
+  meals:(q,st)=>((q&&q.i1)||0)*((q&&q.i5>0)?st.milkPacks:st.mainPacks),
+  checks:q=>{const main=q.i1||0,sub=Object.values(q).reduce((a,b)=>a+(Number(b)||0),0)-main;return sub!==main?[`الفرعي (${sub}) لا يساوي السادة (${main})`]:[]},
+  pos:[{k:'posQty',label:'كمية الماكينة (كراتين مقروءة)',short:'الماكينة',items:null}],
+  seed:()=>seedMaster()},
+ zefta:{title:'مخزن زفتى الفرعي',sub:'إدارة زفتى التعليمية',ls:'warehouse_zefta_v1',mixedKinds:true,
+  azItems:['i1','io'],
+  periods:{'تربية وتعليم':[['المطابقة 1','2026-09-27','2026-09-30'],['المطابقة 2','2026-10-01','2026-10-15'],['المطابقة 3','2026-10-16','2026-10-30'],['المطابقة 4','2026-11-01','2026-11-15'],['المطابقة 5','2026-11-16','2026-11-30'],['المطابقة 6','2026-12-01','2026-12-15']],'أزهر':[['المطابقة 1','2026-09-27','2026-10-30'],['المطابقة 2','2026-11-01','2026-11-30']]},
+  items:[{id:'i1',name:'سادة 40 جم',short:'سادة 40'},{id:'io',name:'أصناف أخرى',short:'أخرى'},{id:'i108',name:'سادة 108 (مع اللبن)',short:'سادة 108'},{id:'im',name:'لبن (شرنك)',short:'لبن شرنك'}],
+  mainQty:q=>sumK(q,['i1','i108']),
+  hasMain:q=>sumK(q,['i1','i108'])>0,mainMsg:'اكتب كمية السادة 40 أو السادة 108',
+  packs:(q,st)=>(q&&q.i108>0&&!(q.i1>0))?st.milkPacks:st.mainPacks,
+  meals:(q,st)=>((q&&q.i1)||0)*st.mainPacks+((q&&q.i108)||0)*st.milkPacks,
+  checks:q=>{const f=[],i1=q.i1||0,io=q.io||0,i108=q.i108||0,im=q.im||0;
+    if(io!==i1)f.push(`أصناف أخرى (${io}) لا تساوي سادة 40 (${i1})`);
+    if(im!==i108*4)f.push(`شرنك اللبن (${im}) لا يساوي سادة 108 × 4 (${i108*4})`);
+    if(i1>0&&i108>0)f.push('إذن مختلط (سادة 40 وسادة 108)');return f},
+  pos:[{k:'posB',label:'قراءة ماكينة البسكوت (سادة 40 + أخرى)',short:'ماكينة البسكوت',items:['i1','io']},{k:'posM',label:'قراءة ماكينة اللبن (سادة 108 + شرنك)',short:'ماكينة اللبن',items:['i108','im']}],
+  seed:()=>seedZefta()}
+};
+const P=PROFILES[WH]||PROFILES.main;
+const LS=P.ls;
+const ITEMS=P.items;
+const MAIN_DEPTS=['شرق طنطا','غرب طنطا','قطور','كفر الزيات'];
+const COLS=['loads','permits','returns','closings','receipts'];
+const AR='٠١٢٣٤٥٦٧٨٩';
+const toN=v=>{const s=String(v==null?'':v).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[^\d.\-]/g,'');return s===''?NaN:Number(s)};
+const n0=v=>{const n=toN(v);return isFinite(n)?n:0};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+function hid(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const stable=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,kk)=>(o[kk]=x[kk],o),{}):x);
+const sameRows=(a,b)=>{const f=l=>[...l].sort((x,y)=>String(x.id).localeCompare(String(y.id)));return stable(f(a))===stable(f(b))};
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+let S={depts:[],lines:[],drivers:[],pos:[],schools:[],booklets:[],stats:{},settings:{mainPacks:120,milkPacks:108,farFactor:1.3},loads:[],permits:[],returns:[],closings:[],receipts:[]};
+let DB=null;
+const ctx={date:todayStr(),driverId:'',pf:{},lf:{},dtab:'schools',sp:0,sq:'',sdept:'',sline:'',snoline:false,rev:null};
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3000)}
+let lastErr=0;function reportErr(e){console.error(e);if(Date.now()-lastErr<4000)return;lastErr=Date.now();toast(e&&e.code==='permission-denied'?'مفيش صلاحية للعملية دي':'فشل الحفظ على السيرفر: '+((e&&(e.code||e.message))||'')) }
+const isOwner=()=>!!(DB&&DB.user&&DB.user.owner);
+
+/* ---------- بيانات أساسية ---------- */
+function buildMaster(T,schools,lines){
+  const dmap=new Map(),drivers=T.drivers||[];
+  const getDriver=(name,wage)=>{name=(name||'').trim();if(!name)return '';let d=drivers.find(x=>x.name===name);if(!d){d={id:'R'+hid(name),name,wage:0};drivers.push(d)}if(wage)d.wage=wage;return d.id};
+  T.drivers=drivers;T.lines=[];T.schools=[];
+  const addDept=(name,kind,wh)=>{if(!name)return;let d=dmap.get(name);if(!d){d={id:'D'+hid(name),name,kind:kind||'تربية وتعليم',wh:wh||(MAIN_DEPTS.includes(name)?'الرئيسي':'')};dmap.set(name,d)}else{if(kind)d.kind=kind;if(wh)d.wh=wh}};
+  lines.forEach(l=>{addDept(l.dept);T.lines.push({id:'L'+hid(l.dept+'|'+l.name),name:l.name,dept:l.dept,kind:l.kind||'تربية وتعليم',driverId:getDriver(l.driver,l.wage),note:l.note||''})});
+  schools.forEach(r=>{
+    addDept(r.dept,P.mixedKinds?null:r.kind,r.wh);
+    let line=null;
+    if(r.line){line=T.lines.find(l=>l.name===r.line&&l.dept===r.dept)||T.lines.find(l=>l.name===r.line);
+      if(!line){line={id:'L'+hid(r.dept+'|'+r.line),name:r.line,dept:r.dept,kind:r.kind||'تربية وتعليم',driverId:'',note:''};T.lines.push(line)}}
+    T.schools.push({id:'S'+hid(r.dept+'|'+r.name+'|'+r.stage),dept:r.dept,name:r.name,stage:r.stage,kind:r.kind||'تربية وتعليم',lineId:line?line.id:'',ord:r.ord||0,via:'',viaName:r.viaName||'',students:r.students||null,phone:r.phone||''});
+  });
+  T.schools.forEach(s=>{if(s.viaName){const p=T.schools.find(x=>x.dept===s.dept&&x.name===s.viaName&&x.id!==s.id);if(p)s.via=p.id}delete s.viaName});
+  T.depts=[...dmap.values()];
+}
+function seedZefta(){
+  const T={drivers:[]};
+  buildMaster(T,SEEDZ.schools.map(r=>({dept:r[0],name:r[1],stage:r[2],line:r[3],ord:r[4],kind:r[5]})),SEEDZ.lines.map(l=>({dept:l[0],name:l[1],kind:l[2],driver:l[3],note:l[4]})));return T;
+}
+function seedMaster(){
+  const T={drivers:[]};
+  const lines=SEED.lines.map(l=>({dept:l[0],name:l[1],kind:l[2]==='أزهر'?'أزهر':'تربية وتعليم',driver:l[3],note:l[4]}));
+  const schools=SEED.schools.map(r=>({dept:r[0],name:r[1],stage:r[2],line:r[3],ord:r[4],kind:'تربية وتعليم'}));
+  buildMaster(T,schools,lines);return T;
+}
+function applyMasterToS(T,pushRemote){
+  const prev=S.depts.map(d=>d.id);
+  S.depts=T.depts;S.lines=T.lines;S.drivers=T.drivers;S.schools=T.schools;
+  if(pushRemote)pushMaster(prev);
+}
+const saveMaster=k=>DB.setMaster(k,S[k]);
+const saveSchools=deptName=>{const d=S.depts.find(x=>x.name===deptName);if(d)DB.setSchools(d.id,d.name,S.schools.filter(s=>s.dept===d.name))};
+function pushMaster(prevIds){
+  DB.setMaster('depts',S.depts);DB.setMaster('lines',S.lines);DB.setMaster('drivers',S.drivers);DB.setMaster('settings',S.settings);
+  S.depts.forEach(d=>saveSchools(d.name));
+  (prevIds||[]).filter(id=>!S.depts.some(d=>d.id===id)).forEach(id=>DB.delSchools(id));
+}
+
+/* ---------- طبقة التخزين: محلي أو Firebase ---------- */
+function makeLocal(){
+  let L=null;try{L=JSON.parse(localStorage.getItem(LS))}catch(e){}
+  L=L||{master:{},schools:{},stats:{},booklets:{},days:{},log:[],staff:{}};COLS.forEach(k=>{L.days[k]=L.days[k]||{}});
+  const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(L))}catch(e){toast('تعذر الحفظ على الجهاز')}};
+  const cl=x=>JSON.parse(JSON.stringify(x));
+  let H=null;
+  return{mode:'local',user:{email:'local',name:'تجريبي محلي',owner:true},
+    start(h){H=h;H.master(cl(L.master));H.schools(cl(Object.values(L.schools).flatMap(x=>x.rows)));const m={};Object.values(L.stats).forEach(x=>Object.assign(m,x.r));H.stats(cl(m));H.booklets(cl(Object.values(L.booklets)))},
+    setDay(d){COLS.forEach(k=>H.day(k,cl(Object.values(L.days[k]).filter(x=>x.date===d))))},
+    putDoc(c,id,o){const t=c==='booklets'?L.booklets:L.days[c];t[id]=cl(o);persist()},
+    delDoc(c,id){const t=c==='booklets'?L.booklets:L.days[c];delete t[id];persist()},
+    async bulk(c,docs){docs.forEach(o=>{L.days[c][o.id]=cl(o)});persist()},
+    setMaster(k,v){L.master[k]=k==='settings'?cl(v):{rows:cl(v)};persist()},
+    setSchools(id,name,rows){L.schools[id]={dept:name,rows:cl(rows)};persist()},
+    delSchools(id){delete L.schools[id];persist()},
+    bookletNums(bid,set,unset){const b=L.booklets[bid];if(!b)return;b.nums=b.nums||{};Object.entries(set||{}).forEach(([k,v])=>b.nums[k]=v);(unset||[]).forEach(k=>delete b.nums[k]);persist()},
+    stat(deptId,sid,arr){L.stats[deptId]=L.stats[deptId]||{r:{}};L.stats[deptId].r[sid]=arr;persist()},
+    log(e){L.log.push(e);if(L.log.length>500)L.log.shift();persist()},
+    async fetchRange(c,a,b){return cl(Object.values(L.days[c]).filter(x=>x.date>=a&&x.date<=b&&!x.draft))},
+    async fetchBy(c,f,v){return cl(Object.values(L.days[c]).filter(x=>x[f]===v&&!x.draft))},
+    async fetchLog(){return cl(L.log.slice().reverse().slice(0,100))},
+    async exportAll(){return cl(L)},
+    async restore(j){L=j;persist()},
+    async reset(){L=null;localStorage.removeItem(LS)},
+    async listStaff(){return[]},async putStaff(){},
+    signOut(){}};
+}
+async function makeFirebase(){
+  const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  const [A,Au,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  const fapp=A.initializeApp(CFG.firebase),auth=Au.getAuth(fapp);
+  const db=F.initializeFirestore(fapp,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+  const R=(c,i)=>F.doc(db,c,i),C=c=>F.collection(db,c);
+  let H=null,dayUn=[];const pend={};
+  const fire=p=>{p.catch(reportErr)};
+  const D={mode:'firebase',user:null,
+    onAuth(cb){Au.onAuthStateChanged(auth,cb)},
+    async signIn(){const pr=new Au.GoogleAuthProvider();try{await Au.signInWithPopup(auth,pr)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')await Au.signInWithRedirect(auth,pr);else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')throw e}},
+    signOut(){return Au.signOut(auth)},
+    async authorize(u){const email=(u.email||'').toLowerCase(),cfgOwner=email===String(CFG.ownerEmail||'').toLowerCase();let s=null;
+      try{const sn=await F.getDoc(R('staff',email));if(sn.exists())s=sn.data()}catch(e){if(!cfgOwner)return{ok:false,err:e}}
+      if(cfgOwner&&!(s&&s.role==='owner'&&s.active===true)){try{const o={name:u.displayName||email,role:'owner',active:true};await F.setDoc(R('staff',email),o);s=o}catch(e){console.warn('owner bootstrap',e)}}
+      const owner=cfgOwner||!!(s&&s.role==='owner');if(!(owner||(s&&s.active===true)))return{ok:false};
+      D.user={email,name:(s&&s.name)||u.displayName||email,owner};return{ok:true}},
+    start(h){H=h;
+      F.onSnapshot(C('master'),sn=>{const o={};sn.docs.forEach(d=>o[d.id]=d.data());H.master(o)},reportErr);
+      F.onSnapshot(C('schools'),sn=>H.schools(sn.docs.flatMap(d=>d.data().rows||[])),reportErr);
+      F.onSnapshot(C('stats'),sn=>{const m={};sn.docs.forEach(d=>Object.assign(m,d.data().r||{}));H.stats(m)},reportErr);
+      F.onSnapshot(C('booklets'),sn=>H.booklets(sn.docs.map(d=>({...d.data(),id:d.id}))),reportErr)},
+    setDay(date){dayUn.forEach(u=>u());dayUn=COLS.map(k=>F.onSnapshot(F.query(C(k),F.where('date','==',date)),{includeMetadataChanges:true},sn=>{pend[k]=sn.metadata.hasPendingWrites;H.sync(Object.values(pend).some(Boolean));H.day(k,sn.docs.map(d=>({...d.data(),id:d.id})))},reportErr))},
+    putDoc(c,id,o){fire(F.setDoc(R(c,id),o))},
+    delDoc(c,id){fire(F.deleteDoc(R(c,id)))},
+    async bulk(c,docs){const b=F.writeBatch(db);docs.forEach(o=>b.set(R(c,o.id),o));await b.commit()},
+    setMaster(k,v){fire(F.setDoc(R('master',k),k==='settings'?v:{rows:v}))},
+    setSchools(id,name,rows){fire(F.setDoc(R('schools',id),{dept:name,rows}))},
+    delSchools(id){fire(F.deleteDoc(R('schools',id)))},
+    bookletNums(bid,set,unset){const u={};Object.entries(set||{}).forEach(([k,v])=>u['nums.'+k]=v);(unset||[]).forEach(k=>u['nums.'+k]=F.deleteField());fire(F.updateDoc(R('booklets',bid),u))},
+    stat(deptId,sid,arr){fire(F.setDoc(R('stats',deptId),{r:{[sid]:arr}},{merge:true}))},
+    log(e){fire(F.addDoc(C('log'),e))},
+    async fetchRange(c,a,b){const sn=await F.getDocs(F.query(C(c),F.where('date','>=',a),F.where('date','<=',b)));return sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.draft)},
+    async fetchBy(c,f,v){const sn=await F.getDocs(F.query(C(c),F.where(f,'==',v)));return sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.draft)},
+    async fetchLog(){const sn=await F.getDocs(F.query(C('log'),F.orderBy('at','desc'),F.limit(100)));return sn.docs.map(d=>d.data())},
+    async exportAll(){const o={};for(const c of ['master','schools','stats','booklets','loads','permits','returns','closings','receipts','staff']){const sn=await F.getDocs(C(c));o[c]=sn.docs.map(d=>({id:d.id,...d.data()}))}return o},
+    async listStaff(){const sn=await F.getDocs(C('staff'));return sn.docs.map(d=>({email:d.id,...d.data()}))},
+    async putStaff(email,o){await F.setDoc(R('staff',email.toLowerCase()),o)}};
+  window.addEventListener('online',()=>updSync());window.addEventListener('offline',()=>updSync());
+  return D;
+}
+
+/* ---------- تحديث الحالة من التخزين ---------- */
+let syncPending=false;
+function updSync(){const el=$('#sync');if(!el)return;if(DB&&DB.mode==='firebase'){const off=!navigator.onLine;el.style.display='';el.className='pill '+(off?'bad':syncPending?'warn':'ok');el.textContent=off?'أوفلاين':syncPending?'جاري الرفع':'متزامن'}else{el.style.display='';el.className='pill';el.textContent='محلي (تجريبي)'}}
+let rpend=false,mouseDown=false;
+document.addEventListener('pointerdown',()=>mouseDown=true,true);document.addEventListener('pointerup',()=>setTimeout(()=>mouseDown=false,50),true);
+const typing=()=>{const a=document.activeElement;return a&&$('#app').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)};
+function scheduleRender(){if(typing()||mouseDown){rpend=true;return}go()}
+setInterval(()=>{if(rpend&&!typing()&&!mouseDown){rpend=false;go()}},1500);
+function setIfChanged(key,val,asRows){const cur=S[key];const eq=asRows?sameRows(cur,val):stable(cur)===stable(val);if(eq)return false;S[key]=val;return true}
+const handlers={
+  master(o){let ch=false;
+    ['depts','lines','drivers','pos'].forEach(k=>{if(o[k])ch=setIfChanged(k,o[k].rows||[],true)||ch});
+    if(o.settings){const st=Object.assign({mainPacks:120,milkPacks:108,farFactor:1.3},o.settings);ch=setIfChanged('settings',st,false)||ch}
+    if(ch)scheduleRender()},
+  schools(rows){if(setIfChanged('schools',rows,true))scheduleRender()},
+  stats(m){if(setIfChanged('stats',m,false))scheduleRender()},
+  booklets(rows){if(setIfChanged('booklets',rows,true))scheduleRender()},
+  day(k,rows){if(k==='permits'){const c1=setIfChanged('permits',rows.filter(r=>!r.draft),true),c2=setIfChanged('drafts',rows.filter(r=>r.draft),true);if(c1||c2)scheduleRender();return}if(setIfChanged(k,rows,true))scheduleRender()},
+  sync(p){syncPending=p;updSync()}
+};
+
+/* ---------- تسجيل العمليات ---------- */
+function stamp(o){o.by=DB.user.name;o.byId=DB.user.email;o.at=Date.now()}
+function put(col,obj){const arr=S[col],i=arr.findIndex(x=>x.id===obj.id),before=i>=0?arr[i]:null;
+  obj.createdBy=before?before.createdBy:DB.user.name;stamp(obj);if(i>=0)arr[i]=obj;else arr.push(obj);
+  DB.putDoc(col,obj.id,obj);
+  if(before)DB.log({col,id:obj.id,action:'update',before:JSON.stringify(before).slice(0,6000),by:obj.by,byId:obj.byId,at:Date.now()})}
+function del(col,id){const arr=S[col],i=arr.findIndex(x=>x.id===id);if(i<0)return;const before=arr[i];arr.splice(i,1);DB.delDoc(col,id);
+  DB.log({col,id,action:'delete',before:JSON.stringify(before).slice(0,6000),by:DB.user.name,byId:DB.user.email,at:Date.now()})}
+const canDel=()=>isOwner();
+function claimNo(bid,no,val,unset){const b=S.booklets.find(x=>x.id===bid);if(!b)return;b.nums=b.nums||{};b.nums[no]=val;(unset||[]).forEach(k=>delete b.nums[k]);DB.bookletNums(bid,{[no]:val},unset||[])}
+function releaseNo(bid,no){const b=S.booklets.find(x=>x.id===bid);if(!b||!b.nums)return;delete b.nums[no];DB.bookletNums(bid,{},[String(no)])}
+
+/* ---------- مساعدات ---------- */
+const cart=q=>Object.values(q||{}).reduce((a,b)=>a+(Number(b)||0),0);
+const driverName=id=>{const d=S.drivers.find(x=>x.id===id);return d?d.name:'—'};
+const lineName=id=>{const l=S.lines.find(x=>x.id===id);return l?l.name:'—'};
+const schoolById=id=>S.schools.find(x=>x.id===id);
+const schoolLabel=s=>s?(s.name+(s.stage&&s.stage!=='ابتدائى'?' ('+s.stage+')':'')):'—';
+const loadsOf=(d,dr)=>S.loads.filter(l=>l.date===d&&(!dr||l.driverId===dr));
+const permitsOf=(d,dr)=>S.permits.filter(p=>p.date===d&&(!dr||p.driverId===dr));
+const returnsOf=(d,dr)=>S.returns.filter(r=>r.date===d&&(!dr||r.driverId===dr));
+const closingOf=(d,dr)=>S.closings.find(c=>c.date===d&&c.driverId===dr&&c.status!=='open');
+const sumQty=list=>{const o={};list.forEach(x=>{const q=x.qty||{};for(const k in q)o[k]=(o[k]||0)+(Number(q[k])||0)});return o};
+const mealsOf=q=>P.meals(q,S.settings);
+const posExp=(p,g)=>{const q=p.qty||{};return g.items?sumK(q,g.items):cart(q)};
+const posVal=(p,g)=>p[g.k]!=null&&p[g.k]!==''?Number(p[g.k]):null;
+const posStr=p=>P.pos.map(g=>posVal(p,g)==null?'—':posVal(p,g)).join(' / ');
+const opts=(list,sel,v,l,ph)=>(ph!=null?`<option value="">${esc(ph)}</option>`:'')+list.map(x=>`<option value="${esc(v(x))}"${v(x)===sel?' selected':''}>${esc(l(x))}</option>`).join('');
+const driversOfDay=d=>[...new Set([...loadsOf(d).map(l=>l.driverId),...permitsOf(d).map(p=>p.driverId)])];
+function driverLinesOfDay(date,dr){const ids=loadsOf(date,dr).map(l=>l.lineId);return ids.length?[...new Set(ids)]:S.lines.filter(l=>l.driverId===dr).map(l=>l.id)}
+const schoolGroup=sc=>[sc,...S.schools.filter(x=>x.via===sc.id)];
+const usedNumbers=bid=>{const b=S.booklets.find(x=>x.id===bid);return b&&b.nums?Object.keys(b.nums).map(Number):[]};
+function nextNo(bid,dr){const b=S.booklets.find(x=>x.id===bid);if(b){const u=usedNumbers(bid);return u.length?Math.max(...u)+1:b.from}
+  const u=S.permits.filter(p=>!p.bookletId&&p.driverId===dr).map(p=>p.no);return u.length?Math.max(...u)+1:''}
+
+function flagsOf(p){
+  const f=[];if(p.void)return f;
+  const q=p.qty||{};
+  if(!p.no)f.push('بدون رقم إذن');
+  if(p.dnow){const a=p.dnow,q=p.qty||{};if(['i1','io','i108'].some(k=>(a[k]||0)!==(q[k]||0)))f.push('الداشبورد اتغير بعد التأكيد')}
+  if(!p.imp)P.checks(q).forEach(x=>f.push(x));
+  P.pos.forEach(g=>{const e=posExp(p,g),v=posVal(p,g);if(e>0&&v!=null&&v!==e)f.push(`${g.short} ${v} ≠ الإذن ${e}`)});
+  const sc=schoolById(p.schoolId);
+  if(sc){
+    const st=schoolGroup(sc).reduce((a,x)=>a+(x.students||0),0);
+    const packs=P.packs(q,S.settings),main=P.mainQty(q),meals=mealsOf(q);
+    if(st>0&&meals>=st+packs)f.push(`أكبر من احتياج الطلاب (${st} طالب، ${meals} وجبة)`);
+    const hist=(S.stats[sc.id]||[]).filter(n=>n>0).slice().sort((a,b)=>a-b);
+    if(hist.length>=4){const m=hist[Math.floor(hist.length/2)];if(main>m*S.settings.farFactor&&main-m>=2)f.push(`أعلى من المعتاد (المعتاد ${m})`)}
+    if(S.schools.some(x=>x.via===sc.id)){const sp=Object.values(p.split||{}).reduce((a,b)=>a+b,0);if(sp>main)f.push(`تفصيل المراحل (${sp}) أكبر من السادة (${main})`);else if(!sp)f.push('تفصيل رياض الأطفال/المجتمعي غير مسجل')}
+  }
+  return f;
+}
+function calcDay(date,dr){
+  const loaded=sumQty(loadsOf(date,dr)),ps=permitsOf(date,dr).filter(p=>!p.void),dist=sumQty(ps),ret=sumQty(returnsOf(date,dr));
+  const diff={};ITEMS.forEach(i=>{const v=(loaded[i.id]||0)-(dist[i.id]||0)-(ret[i.id]||0);if(v!==0||loaded[i.id]||dist[i.id]||ret[i.id])diff[i.id]=v});
+  let missing=0,cartonsWithPos=0,posSum=0;const mism=[];
+  ps.forEach(p=>p.imp?0:P.pos.forEach(g=>{const e=posExp(p,g);if(e<=0)return;const v=posVal(p,g);if(v==null){missing++;return}cartonsWithPos+=e;posSum+=v;if(v!==e)mism.push({p,g,exp:e,read:v})}));
+  const flags=ps.reduce((a,p)=>a+(flagsOf(p).length?1:0),0);
+  let kinds=null;
+  if(AZ){const azL=sumAz(loadsOf(date,dr)),azR=sumAz(returnsOf(date,dr)),dk=k=>sumQty(ps.filter(p=>kindOfPermit(p)===k));
+    kinds=[['تربية وتعليم',subQ(loaded,azL),dk('تربية وتعليم'),subQ(ret,azR)],['أزهر',azL,dk('أزهر'),azR]].map(([k,l,d,r])=>({k,l,d,r,diff:subQ(subQ(l,d),r)}))}
+  return{kinds,loaded,dist,ret,diff,permits:ps.length,missing,posDiff:cartonsWithPos-posSum,cartonsWithPos,posSum,mism,flags,meals:ps.reduce((a,p)=>a+mealsOf(p.qty),0)};
+}
+function qtyStr(q){return ITEMS.filter(i=>q&&q[i.id]).map(i=>`${i.short}: ${q[i.id]}`).join(' ، ')||'—'}
+function readQty(root){const q={};$$('[data-item]',root).forEach(i=>{const n=n0(i.value);if(n>0)q[i.dataset.item]=n});return q}
+function qtyInputs(q){return ITEMS.map(i=>`<div><label>${esc(i.name)}</label><input data-item="${i.id}" inputmode="numeric" value="${q&&q[i.id]?q[i.id]:''}"></div>`).join('')}
+const AZ=P.azItems||null;
+const sumAz=list=>{const o={};list.forEach(x=>{const q=x.az||{};for(const k in q)o[k]=(o[k]||0)+(Number(q[k])||0)});return o};
+const subQ=(a,b)=>{const o={};ITEMS.forEach(i=>{const v=(a[i.id]||0)-(b[i.id]||0);if(v)o[i.id]=v});return o};
+const kindOfPermit=p=>{const s=schoolById(p.schoolId);return s?schoolKind(s):'تربية وتعليم'};
+function splitInputs(q,az,idE,idA){const edu=subQ(q||{},az||{});
+  return`<h2 style="margin-top:12px">تربية وتعليم (كراتين)</h2><div class="grid" id="${idE}">${qtyInputs(edu)}</div><h2 style="margin-top:12px">أزهر (كراتين)</h2><div class="grid" id="${idA}">${AZ.map(k=>{const it=ITEMS.find(i=>i.id===k);return`<div><label>${esc(it.name)}</label><input data-az="${k}" inputmode="numeric" value="${az&&az[k]?az[k]:''}"></div>`}).join('')}</div>`}
+function readSplit(rE,rA){const q=readQty(rE),az={};$$('[data-az]',rA).forEach(i=>{const n=n0(i.value);if(n>0){az[i.dataset.az]=n;q[i.dataset.az]=(q[i.dataset.az]||0)+n}});return{q,az}}
+const delBtn=(attr,id)=>canDel()?` <button class="btn sm bad" ${attr}="${esc(id)}">حذف</button>`:'';
+
+/* ---------- الصفحة الرئيسية ---------- */
+function ringSvg(p){const r=36,c=2*Math.PI*r;return`<div class="ring"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="${r}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="9"/><circle cx="43" cy="43" r="${r}" fill="none" stroke="#f2a516" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}"/></svg><span>${Math.round(p*100)}%</span></div>`}
+function viewHome(){
+  const d=ctx.date,drs=driversOfDay(d);
+  const all=drs.map(id=>({id,c:calcDay(d,id),cl:closingOf(d,id)}));
+  const closed=all.filter(x=>x.cl).length,meals=all.reduce((a,x)=>a+x.c.meals,0);
+  const cards=all.map(({id,c,cl})=>{const dif=Object.values(c.diff).some(v=>v!==0),pr=c.posDiff!==0;
+    const lines=[...new Set(loadsOf(d,id).map(l=>lineName(l.lineId)))].join('، ');
+    const ld=P.mainQty(c.loaded),ds=P.mainQty(c.dist),pc=ld?Math.min(100,Math.round(ds/ld*100)):0;
+    return`<div class="dc ${cl?'ok':dif?'bad':''}"><div class="top"><div class="av">${esc((driverName(id)||'?').trim().charAt(0))}</div><h3>${esc(driverName(id))}<small>${esc(lines||'بدون تحميل')}</small></h3><span class="st">${cl?'<span class="pill ok">مقفول</span>':'<span class="pill">مفتوح</span>'}</span></div>
+    <div class="kv"><div><b>${ld}</b>محمّل</div><div><b>${ds}</b>موزع</div><div><b>${cart(c.ret)}</b>مرتجع</div><div class="${dif?'r':''}"><b>${c.permits}</b>أذونات</div></div>
+    <div class="bar"><i style="width:${pc}%"></i></div>
+    <div class="chips"><span class="chip ${dif?'bad':'ok'}">${dif?'فرق في الرصيد':'الرصيد سليم'}</span>${pr?`<span class="chip bad">فرق ماكينة ${c.posDiff}</span>`:c.missing?`<span class="chip warn">${c.missing} بدون قراءة</span>`:''}${c.flags?`<span class="chip warn">${c.flags} تنبيه</span>`:''}</div>
+    <button class="btn sm sec" data-go="${esc(id)}">فتح التقفيل</button></div>`}).join('');
+  const empty=!S.schools.length?`<div class="msg warn">لسه مفيش بيانات مدارس وخطوط. ${isOwner()?'ادخل على <a href="#/data">البيانات ← استيراد ونسخ</a> وارفع البيانات التجريبية أو ملف Excel.':'اطلب من المالك يرفع البيانات.'}</div>`:'';
+  app.innerHTML=`${empty}<div class="hero"><div><small>حركة يوم ${esc(d)}</small><div class="big2">${meals.toLocaleString('en')}</div><small style="margin:6px 0 0">وجبة موزعة</small></div>${ringSvg(drs.length?closed/drs.length:0)}<div class="hs"><div><b>${drs.length}</b>سواقين</div><div><b>${all.reduce((a,x)=>a+x.c.permits,0)}</b>أذونات</div><div><b>${all.reduce((a,x)=>a+x.c.flags,0)}</b>للمراجعة</div><div><b>${closed}/${drs.length}</b>مقفول</div></div></div>
+  ${cards?`<div class="dcards">${cards}</div>`:'<div class="card"><p class="muted" style="margin:0">مفيش حركة في اليوم ده. ابدأ بتسجيل <a href="#/load">تحميل</a> سواق.</p></div>'}`;
+  $$('[data-go]').forEach(b=>b.onclick=()=>{ctx.driverId=b.dataset.go;location.hash='#/close'});
+}
+
+/* ---------- التحميل ---------- */
+function viewLoad(){
+  const d=ctx.date,lf=ctx.lf,editing=lf.editId?S.loads.find(x=>x.id===lf.editId):null;
+  const dr=lf.driverId||(editing&&editing.driverId)||'';
+  const ls=dr?S.lines.filter(l=>l.driverId===dr):S.lines;
+  const lineId=lf.lineId||(editing&&editing.lineId)||(ls[0]&&ls[0].id)||'';
+  const posId=lf.posId!=null?lf.posId:(editing?editing.posId:((S.pos.find(p=>p.lineId===lineId)||{}).id||''));
+  const list=loadsOf(d).map(l=>`<tr><td>${esc(driverName(l.driverId))}</td><td>${esc(lineName(l.lineId))}</td><td>${esc((S.pos.find(p=>p.id===l.posId)||{}).code||'—')}</td><td>${esc(qtyStr(l.qty))}${l.az&&cart(l.az)?` <span class="chip">منها أزهر ${cart(l.az)}</span>`:''}</td><td><button class="btn sm sec" data-ed="${esc(l.id)}">تعديل</button>${delBtn('data-del',l.id)}</td></tr>`).join('');
+  app.innerHTML=`<div class="card"><h2>${editing?'تعديل تحميل':'تحميل الصبح'} - ${esc(d)}</h2>
+  <div class="grid"><div><label>السواق</label><select id="ld">${opts(S.drivers,dr,x=>x.id,x=>x.name,'اختر السواق')}</select></div>
+  <div><label>الخط</label><select id="ll">${opts(ls,lineId,x=>x.id,x=>x.name+' ('+x.dept+')')}</select></div>
+  <div><label>الماكينة (POS)</label><select id="lp">${opts(S.pos,posId,x=>x.id,x=>x.code+(x.lineId?' - '+lineName(x.lineId):''),'بدون')}</select></div></div>
+  ${AZ?splitInputs(editing&&editing.qty,editing&&editing.az,'lq','lqa'):`<h2 style="margin-top:12px">الكميات (كراتين)</h2><div class="grid" id="lq">${qtyInputs(editing&&editing.qty)}</div>`}
+  <div class="row" style="margin-top:12px"><button class="btn" id="lsave">${editing?'حفظ التعديل':'حفظ التحميل'}</button>${editing?'<button class="btn sec" id="lcancel">إلغاء</button>':''}</div></div>
+  <div class="card"><h2>تحميلات اليوم</h2>${list?`<div class="wrap"><table class="t"><tr><th>السواق</th><th>الخط</th><th>الماكينة</th><th>الكميات</th><th></th></tr>${list}</table></div>`:'<p class="muted">لسه مفيش تحميل.</p>'}</div>`;
+  $('#ld').onchange=e=>{lf.driverId=e.target.value;lf.lineId='';lf.posId=null;viewLoad()};
+  $('#ll').onchange=e=>{lf.lineId=e.target.value;lf.posId=(S.pos.find(p=>p.lineId===e.target.value)||{}).id||'';viewLoad()};
+  $('#lp').onchange=e=>{lf.posId=e.target.value};
+  $('#lsave').onclick=()=>{
+    const driverId=$('#ld').value,lId=$('#ll').value,{q,az}=AZ?readSplit($('#lq'),$('#lqa')):{q:readQty($('#lq')),az:{}};
+    if(!driverId)return toast('اختر السواق');if(!lId)return toast('اختر الخط');if(!cart(q))return toast('اكتب الكميات');
+    const rec={id:editing?editing.id:uid(),date:d,driverId,lineId:lId,posId:$('#lp').value,qty:q,az};
+    put('loads',rec);ctx.driverId=driverId;ctx.lf={};toast('اتحفظ التحميل');viewLoad();
+  };
+  const c=$('#lcancel');if(c)c.onclick=()=>{ctx.lf={};viewLoad()};
+  $$('[data-ed]').forEach(b=>b.onclick=()=>{const l=S.loads.find(x=>x.id===b.dataset.ed);ctx.lf={editId:l.id,driverId:l.driverId,lineId:l.lineId,posId:l.posId};viewLoad()});
+  $$('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('حذف التحميل؟')){del('loads',b.dataset.del);viewLoad()}});
+}
+
+/* ---------- الأذونات ---------- */
+function viewPermits(){
+  const d=ctx.date,pf=ctx.pf,ld=driversOfDay(d);
+  const drs=[...S.drivers].sort((a,b)=>(ld.includes(b.id)?1:0)-(ld.includes(a.id)?1:0)||a.name.localeCompare(b.name,'ar'));
+  if(!ctx.driverId&&drs[0])ctx.driverId=ld[0]||'';
+  const dr=ctx.driverId,editing=pf.editId?S.permits.find(x=>x.id===pf.editId):null;
+  const bks=S.booklets.filter(b=>b.driverId===dr);
+  const bid=pf.bookletId!=null?pf.bookletId:(editing?editing.bookletId:(bks[0]?bks[0].id:''));
+  const lineIds=driverLinesOfDay(d,dr);
+  let schools=S.schools.filter(s=>!s.via&&(ctx.allSchools||!dr||lineIds.includes(s.lineId)));
+  if(!schools.length)schools=S.schools.filter(s=>!s.via);
+  schools.sort((a,b)=>(a.ord||999)-(b.ord||999)||a.name.localeCompare(b.name,'ar'));
+  const done=new Set(permitsOf(d).filter(p=>!p.void).map(p=>p.schoolId));
+  const nxt=schools.find(s=>!done.has(s.id));
+  const sid=pf.schoolId||(editing?editing.schoolId:(nxt?nxt.id:''))||'';
+  const sc=schoolById(sid),kids=sc?S.schools.filter(x=>x.via===sc.id):[];
+  const noVal=editing?editing.no:(pf.no!=null?pf.no:nextNo(bid,dr));
+  const closed=dr&&closingOf(d,dr);
+  const mine=permitsOf(d,dr).sort((a,b)=>b.no-a.no).map(p=>{const fl=flagsOf(p);return`<tr><td>${p.no}</td><td>${p.void?'<span class="pill">ملغي</span>':esc(schoolLabel(schoolById(p.schoolId)))}</td><td>${p.void?'':esc(qtyStr(p.qty))}</td><td>${p.void?'':posStr(p)}</td><td>${p.void?'':mealsOf(p.qty).toLocaleString('en')}</td><td>${fl.length?`<span class="pill warn" title="${esc(fl.join(' | '))}">${fl.length}</span> <span class="muted">${esc(fl[0])}</span>`:''}</td><td class="muted">${esc(p.by||'')}</td><td><button class="btn sm sec" data-ed="${esc(p.id)}">تعديل</button>${delBtn('data-del',p.id)}</td></tr>`}).join('');
+  app.innerHTML=`<div class="card"><h2>${editing?'تعديل إذن':'تسجيل إذن'} - ${esc(d)}</h2>
+  ${closed?'<div class="msg warn">السواق ده مقفول ليوم النهارده. لو سجلت أو عدلت، افتح التقفيل وراجعه تاني.</div>':''}
+  <div class="grid"><div><label>السواق</label><select id="pd">${opts(drs,dr,x=>x.id,x=>(ld.includes(x.id)?'✓ ':'')+x.name,'اختر السواق')}</select></div>
+  <div><label>الدفتر</label><select id="pb">${opts(bks,bid,x=>x.id,x=>`${x.code} (${x.from}-${x.to})`,'بدون دفتر')}</select></div>
+  <div><label>رقم الإذن</label><input id="pn" class="big" inputmode="numeric" value="${esc(noVal)}"></div>
+  <div style="display:flex;align-items:flex-end"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="pv" style="width:auto"${editing&&editing.void?' checked':''}> إذن ملغي</label></div></div>
+  ${dr&&!bks.length?'<div class="msg info">السواق ده مفيهوش دفاتر مسجلة. سجلها من البيانات ← الدفاتر عشان يتفحص الرقم.</div>':''}
+  <div id="pbody"><div class="grid" style="margin-top:10px"><div style="grid-column:span 2"><label>المدرسة ${ctx.allSchools?'(كل المدارس)':'(مدارس خط السواق، الباقي من غير إذن أولًا)'}</label><select id="ps">${opts(schools,sid,x=>x.id,x=>(done.has(x.id)?'✓ ':'')+schoolLabel(x)+(x.ord?' ['+x.ord+']':''),'اختر المدرسة')}</select></div>
+  <div style="display:flex;align-items:flex-end"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="pall" style="width:auto"${ctx.allSchools?' checked':''}> كل المدارس</label></div></div>
+  <h2 style="margin-top:12px">الكميات (كراتين)</h2><div class="grid" id="pq">${qtyInputs(editing&&editing.qty)}</div>
+  <div class="grid" style="margin-top:10px">${P.pos.map(g=>`<div><label>${esc(g.label)}</label><input data-pos="${g.k}" inputmode="numeric" value="${editing&&editing[g.k]!=null?editing[g.k]:''}"></div>`).join('')}</div>
+  ${kids.length?`<h2 style="margin-top:12px">تفصيل المراحل (سادة 40)</h2><div class="grid" id="psplit">${kids.map(k=>`<div><label>${esc(k.stage)}: ${esc(k.name)}</label><input data-k="${esc(k.id)}" inputmode="numeric" value="${editing&&editing.split&&editing.split[k.id]?editing.split[k.id]:''}"></div>`).join('')}<div><label>الابتدائي (الباقي)</label><input id="psp0" disabled></div></div>`:''}
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="psave">${editing?'حفظ التعديل':'حفظ وإذن تالي'}</button>${editing?'<button class="btn sec" id="pcancel">إلغاء</button>':''}</div></div>
+  <div class="card"><h2>أذونات ${esc(driverName(dr))} اليوم</h2>${mine?`<div class="wrap"><table class="t"><tr><th>الرقم</th><th>المدرسة</th><th>الكميات</th><th>الماكينة</th><th>وجبات</th><th>تنبيه</th><th>سجّله</th><th></th></tr>${mine}</table></div>`:'<p class="muted">لسه مفيش أذونات.</p>'}</div>`;
+  const body=$('#pbody'),toggleVoid=()=>{body.style.display=$('#pv').checked?'none':''};toggleVoid();
+  $('#pv').onchange=toggleVoid;
+  $('#pd').onchange=e=>{ctx.driverId=e.target.value;ctx.pf={};viewPermits()};
+  $('#pb').onchange=e=>{ctx.pf={bookletId:e.target.value,schoolId:$('#ps').value};viewPermits()};
+  $('#ps').onchange=e=>{ctx.pf={bookletId:$('#pb').value,schoolId:e.target.value,no:$('#pn').value,editId:pf.editId};viewPermits()};
+  $('#pall').onchange=e=>{ctx.allSchools=e.target.checked;viewPermits()};
+  const upd=()=>{const el=$('#psp0');if(!el)return;const main=P.mainQty(readQty($('#pq'))),sp=$$('[data-k]',$('#psplit')).reduce((a,i)=>a+n0(i.value),0);el.value=main-sp};
+  $$('#pq input,#psplit input').forEach(i=>i.oninput=upd);upd();
+  $('#psave').onclick=()=>savePermit(editing,dr,d);
+  const c=$('#pcancel');if(c)c.onclick=()=>{ctx.pf={};viewPermits()};
+  $$('[data-ed]').forEach(b=>b.onclick=()=>{const p=S.permits.find(x=>x.id===b.dataset.ed);ctx.pf={editId:p.id,bookletId:p.bookletId,schoolId:p.schoolId};viewPermits();window.scrollTo(0,0)});
+  $$('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('حذف الإذن؟')){const p=S.permits.find(x=>x.id===b.dataset.del);if(p&&p.bookletId)releaseNo(p.bookletId,p.no);del('permits',b.dataset.del);viewPermits()}});
+  if(!editing)setTimeout(()=>{const x=$('#pq [data-item="i1"]');if(x&&$('#pbody').style.display!=='none'&&!typing())x.focus()},0);
+}
+function savePermit(editing,dr,d){
+  const bookletId=$('#pb').value,no=toN($('#pn').value),isVoid=$('#pv').checked;
+  if(!dr)return toast('اختر السواق');
+  if(!isFinite(no)||no<=0||Math.floor(no)!==no)return toast('اكتب رقم الإذن');
+  const b=S.booklets.find(x=>x.id===bookletId);
+  if(b&&(no<b.from||no>b.to))return toast(`الرقم ${no} خارج نطاق الدفتر ${b.code} (${b.from}-${b.to})`);
+  const holder=b?(b.nums||{})[no]:null;
+  if(b&&holder&&holder!==(editing&&editing.id))return toast(`الرقم ${no} متسجل قبل كده في الدفتر ${b.code}`);
+  if(!b){const dup=S.permits.find(p=>p.id!==(editing&&editing.id)&&!p.bookletId&&p.driverId===dr&&p.no===no);if(dup)return toast(`الرقم ${no} متسجل قبل كده النهارده`)}
+  const rec={id:editing?editing.id:uid(),date:d,driverId:dr,bookletId,no,void:isVoid};
+  const warns=[];
+  if(!isVoid){
+    const sid=$('#ps').value;if(!sid)return toast('اختر المدرسة');
+    const q=readQty($('#pq'));if(!P.hasMain(q))return toast(P.mainMsg);
+    rec.schoolId=sid;rec.qty=q;
+    P.pos.forEach(g=>{const el=$('[data-pos="'+g.k+'"]'),v=el?el.value.trim():'';rec[g.k]=v===''?null:n0(v)});
+    const split={};$$('[data-k]').forEach(i=>{const n=n0(i.value);if(n>0)split[i.dataset.k]=n});rec.split=split;
+    P.pos.forEach(g=>{if(posExp(rec,g)>0&&rec[g.k]==null)warns.push('قراءة '+g.short+' فاضية')});
+    flagsOf(rec).forEach(f=>warns.push(f));
+  }
+  const used=usedNumbers(bookletId).filter(n=>!(editing&&editing.bookletId===bookletId&&n===editing.no));
+  if(b&&used.length){const m=Math.max(...used);if(Math.abs(no-m)>10)warns.push(`الرقم بعيد عن آخر رقم متسجل (${m})`)}
+  if(warns.length&&!confirm('فيه ملاحظات:\n- '+warns.join('\n- ')+'\n\nتحفظ رغم كده؟'))return;
+  if(editing&&editing.bookletId&&(editing.bookletId!==bookletId||editing.no!==no))releaseNo(editing.bookletId,editing.no);
+  put('permits',rec);
+  if(b)claimNo(bookletId,no,isVoid?'void':rec.id,[]);
+  if(!editing&&!isVoid){const sc=schoolById(rec.schoolId),dd=sc&&S.depts.find(x=>x.name===sc.dept);
+    if(dd){const arr=((S.stats[sc.id]||[]).concat(P.mainQty(rec.qty))).slice(-12);S.stats[sc.id]=arr;DB.stat(dd.id,sc.id,arr)}}
+  toast('اتحفظ الإذن');ctx.pf={bookletId};viewPermits();
+}
+
+/* ---------- التقفيل ---------- */
+function viewClose(){
+  const d=ctx.date,ld=driversOfDay(d);
+  const drs=[...S.drivers].sort((a,b)=>(ld.includes(b.id)?1:0)-(ld.includes(a.id)?1:0)||a.name.localeCompare(b.name,'ar'));
+  const dr=ctx.driverId||ld[0]||'';
+  let body='<p class="muted">اختر السواق.</p>';
+  if(dr){
+    const c=calcDay(d,dr),cl=closingOf(d,dr),rets=returnsOf(d,dr);
+    const rows=ITEMS.filter(i=>c.diff[i.id]!==undefined).map(i=>{const v=c.diff[i.id];return`<tr><td>${esc(i.name)}</td><td>${c.loaded[i.id]||0}</td><td>${c.dist[i.id]||0}</td><td>${c.ret[i.id]||0}</td><td class="${v!==0?'red':'grn'}">${v>0?'عجز '+v:v<0?'زيادة '+(-v):'سليم'}</td></tr>`}).join('');
+    const posIssue=c.posDiff!==0||c.missing>0;
+    const retRows=rets.map(r=>`<tr><td>${esc(qtyStr(r.qty))}${r.az&&cart(r.az)?` <span class="chip">منها أزهر ${cart(r.az)}</span>`:''}</td><td>${r.ok?'<span class="pill ok">مبرر</span>':'<span class="pill bad">غير مبرر</span>'}</td><td>${esc(r.reason||'')}</td><td>${cl?'':`<button class="btn sm bad" data-rdel="${esc(r.id)}">حذف</button>`}</td></tr>`).join('');
+    body=`${cl?`<div class="msg ok">مقفول ${esc(new Date(cl.closedAt).toLocaleString('ar-EG'))} بواسطة ${esc(cl.by||'')}${cl.posStatus?' | الماكينة: '+(cl.posStatus==='excused'?'فرق مبرر ('+esc(cl.reason)+')':'فرق غير مبرر'):''}${Object.keys(cl.shortage||{}).length?' | <b>عجز بانتظار التسعير: '+esc(qtyStr(cl.shortage))+'</b>':''} <button class="btn sm sec noprint" id="reopen">فتح التقفيل</button></div>`:''}
+    <div class="card"><h2>١) المحمّل = الموزع + المرتجع</h2>${rows?`<div class="wrap"><table class="t"><tr><th>الصنف</th><th>محمّل</th><th>موزع (أذونات)</th><th>مرتجع</th><th>الرصيد</th></tr>${rows}</table></div>`:'<p class="muted">مفيش تحميل ولا أذونات للسواق في اليوم ده.</p>'}
+    <p class="muted">وجبات موزعة: ${c.meals.toLocaleString('en')} | أذونات: ${c.permits}</p></div>
+    ${c.kinds&&c.kinds.some(x=>Object.keys(x.l).length||Object.keys(x.d).length)?`<div class="card"><h2>حسب الجهة (تربية وتعليم / أزهر)</h2><div class="wrap"><table class="t"><tr><th>الجهة</th><th>الصنف</th><th>محمّل</th><th>موزع (أذونات)</th><th>مرتجع</th><th>الرصيد</th></tr>${c.kinds.flatMap(x=>ITEMS.filter(i=>x.l[i.id]||x.d[i.id]||x.r[i.id]).map(i=>{const v=x.diff[i.id]||0;return`<tr><td>${esc(x.k)}</td><td>${esc(i.short)}</td><td>${x.l[i.id]||0}</td><td>${x.d[i.id]||0}</td><td>${x.r[i.id]||0}</td><td class="${v?'red':'grn'}">${v>0?'عجز '+v:v<0?'زيادة '+(-v):'سليم'}</td></tr>`})).join('')}</table></div><p class="muted">الرصيد الكلي فوق هو المرجع للتقفيل. الفصل بالجهة بيعتمد على اللي اتسجل كأزهر في التحميل والمرتجع.</p></div>`:''}
+    <div class="card"><h2>المرتجع</h2>${retRows?`<div class="wrap"><table class="t"><tr><th>الكميات</th><th>الحالة</th><th>السبب</th><th></th></tr>${retRows}</table></div>`:'<p class="muted">لا يوجد مرتجع.</p>'}
+    ${cl?'':`<div class="noprint"><div class="grid" id="rq" style="margin-top:10px">${qtyInputs()}${AZ?AZ.map(k=>`<div><label>أزهر - ${esc(ITEMS.find(i=>i.id===k).name)}</label><input data-az="${k}" inputmode="numeric"></div>`).join(''):''}<div><label>الحالة</label><select id="rok"><option value="1">مبرر</option><option value="0">غير مبرر</option></select></div><div><label>السبب</label><input id="rreason"></div></div><button class="btn sec" id="radd" style="margin-top:8px">إضافة مرتجع</button></div>`}</div>
+    <div class="card"><h2>٢) الأذونات الورقية مقابل الماكينة</h2>
+    <p>كراتين الأذونات اللي ليها قراءة ماكينة: <b>${c.cartonsWithPos}</b> | المقروء على الماكينة: <b>${c.posSum}</b> | الفرق: <b class="${c.posDiff!==0?'red':'grn'}">${c.posDiff}</b>${c.missing?` | <span class="red">${c.missing} إذن بدون قراءة ماكينة</span>`:''}</p>
+    ${c.mism.length?`<div class="wrap"><table class="t"><tr><th>رقم الإذن</th><th>المدرسة</th><th>التطبيق</th><th>الإذن</th><th>الماكينة</th></tr>${c.mism.map(m=>`<tr><td>${m.p.no}</td><td>${esc(schoolLabel(schoolById(m.p.schoolId)))}</td><td>${esc(m.g.short)}</td><td>${m.exp}</td><td>${m.read}</td></tr>`).join('')}</table></div>`:''}
+    ${cl||!posIssue?'':`<div class="grid noprint" style="margin-top:10px"><div><label>حالة الفرق</label><select id="pstat"><option value="">اختر</option><option value="excused">مبرر (عطل جهاز أو غيره)</option><option value="unexcused">غير مبرر (يخصم من المتعهد)</option></select></div><div><label>السبب</label><input id="preason"></div><div><label>مرجع المحضر / الاتصال</label><input id="pref" placeholder="رقم محضر، اسم وتوقيت اتصال..."></div></div>`}</div>
+    ${cl?'':`<div class="row noprint"><button class="btn" id="doclose">تقفيل اليوم للسواق</button></div>`}
+    <div class="row noprint" style="margin-top:8px"><button class="btn sec" onclick="window.print()">طباعة</button></div>`;
+  }
+  app.innerHTML=`<div class="card noprint"><div class="grid"><div><label>السواق</label><select id="cd">${opts(drs,dr,x=>x.id,x=>(ld.includes(x.id)?'✓ ':'')+x.name,'اختر السواق')}</select></div></div></div>${body}`;
+  $('#cd').onchange=e=>{ctx.driverId=e.target.value;viewClose()};
+  if(!dr)return;
+  const ra=$('#radd');if(ra)ra.onclick=()=>{const {q,az}=AZ?readSplit($('#rq'),$('#rq')):{q:readQty($('#rq')),az:{}};if(!cart(q))return toast('اكتب الكميات');put('returns',{id:uid(),date:d,driverId:dr,qty:q,az,ok:$('#rok').value==='1',reason:$('#rreason').value.trim()});viewClose()};
+  $$('[data-rdel]').forEach(b=>b.onclick=()=>{del('returns',b.dataset.rdel);viewClose()});
+  const ro=$('#reopen');if(ro)ro.onclick=()=>{const cl=closingOf(d,dr);put('closings',{...cl,status:'open'});viewClose()};
+  const dc=$('#doclose');if(dc)dc.onclick=()=>{
+    const c=calcDay(d,dr),posIssue=c.posDiff!==0||c.missing>0;let st='',reason='',ref='';
+    if(posIssue){st=$('#pstat').value;reason=$('#preason').value.trim();ref=$('#pref').value.trim();
+      if(!st)return toast('اختر حالة فرق الماكينة');if(st==='excused'&&!reason)return toast('اكتب سبب الفرق المبرر')}
+    const shortage={};for(const k in c.diff)if(c.diff[k]>0)shortage[k]=c.diff[k];
+    const zero=Object.values(c.diff).some(v=>v<0);
+    if((Object.keys(shortage).length||zero)&&!confirm('فيه فرق في الرصيد: '+(Object.keys(shortage).length?'عجز '+qtyStr(shortage)+' هيتسجل على السواق بانتظار التسعير.':'زيادة في الموزع عن المحمّل.')+'\nتقفل؟'))return;
+    put('closings',{id:d+'_'+dr,date:d,driverId:dr,status:'closed',posStatus:st,reason,ref,posDiff:c.posDiff,shortage,closedAt:Date.now()});toast('اتقفل');viewClose();
+  };
+}
+
+/* ---------- المراجعة ---------- */
+async function loadRange(a,b){const el=$('#rld');if(el)el.textContent='جاري التحميل...';try{ctx.rev={from:a,to:b,rows:await DB.fetchRange('permits',a,b)}}catch(e){reportErr(e);ctx.rev=null}viewReview()}
+function viewReview(){
+  const d=ctx.date,rv=ctx.rev&&!(ctx.rev.from===d&&ctx.rev.to===d)?ctx.rev:null;
+  const base=rv?rv.rows:S.permits,real=base.filter(p=>!p.void);
+  const dk=p=>p.no?(p.bookletId||(WH==='zefta'?'z':'d'+p.driverId))+'|'+p.no:'x'+p.id;const cnt={};real.forEach(p=>{const k=dk(p);cnt[k]=(cnt[k]||0)+1});
+  const ps=real.map(p=>{const f=flagsOf(p);if(cnt[dk(p)]>1)f.push('رقم إذن مكرر');return{p,f}}).filter(x=>x.f.length).sort((a,b)=>b.p.date.localeCompare(a.p.date));
+  const gaps=S.booklets.map(b=>{const u=usedNumbers(b.id).sort((x,y)=>x-y);if(!u.length)return{b,used:0,miss:[]};const miss=[];for(let n=u[0];n<=u[u.length-1];n++)if(!(b.nums&&b.nums[n]))miss.push(n);return{b,used:u.length,miss}});
+  const from=rv?rv.from:d,to=rv?rv.to:d;
+  app.innerHTML=`<div class="card"><h2>أذونات للمراجعة</h2><div class="row noprint"><div><label>من</label><input type="date" id="rf" value="${from}"></div><div><label>إلى</label><input type="date" id="rt" value="${to}"></div><button class="btn sec" id="rgo">عرض</button><button class="btn sec" id="r7">آخر ٧ أيام</button><button class="btn sec" id="rx">تصدير Excel</button><span id="rld" class="muted"></span></div>
+  <p class="muted">${real.length} إذن في الفترة. الفترات الطويلة بتقرا أذونات كتير من السيرفر.</p>
+  ${ps.length?`<div class="wrap"><table class="t"><tr><th>التاريخ</th><th>السواق</th><th>رقم</th><th>المدرسة</th><th>الكميات</th><th>الماكينة</th><th>الملاحظات</th></tr>${ps.map(({p,f})=>`<tr><td>${p.date}</td><td>${esc(driverName(p.driverId))}</td><td>${p.no||'—'}</td><td>${esc(schoolLabel(schoolById(p.schoolId)))}</td><td>${esc(qtyStr(p.qty))}</td><td>${posStr(p)}</td><td>${f.map(x=>`<div>• ${esc(x)}</div>`).join('')}</td></tr>`).join('')}</table></div>`:'<p class="muted">مفيش ملاحظات.</p>'}</div>
+  <div class="card"><h2>أرقام ناقصة في الدفاتر</h2>${gaps.length?`<div class="wrap"><table class="t"><tr><th>السواق</th><th>الدفتر</th><th>النطاق</th><th>المسجل</th><th>الأرقام الناقصة (بين أول وآخر رقم مسجل)</th></tr>${gaps.map(g=>`<tr><td>${esc(driverName(g.b.driverId))}</td><td>${esc(g.b.code)}</td><td>${g.b.from}-${g.b.to}</td><td>${g.used}</td><td>${g.miss.length?`<span class="red">${g.miss.slice(0,40).join('، ')}${g.miss.length>40?' ...':''}</span>`:'<span class="grn">لا يوجد</span>'}</td></tr>`).join('')}</table></div>`:'<p class="muted">مفيش دفاتر مسجلة.</p>'}<p class="muted">الإذن الملغي يتسجل من شاشة الأذونات عشان يتشال من الأرقام الناقصة.</p></div>`;
+  $('#rgo').onclick=()=>{const a=$('#rf').value,b=$('#rt').value;if(!a||!b||a>b)return toast('اختر فترة صحيحة');if(a===ctx.date&&b===ctx.date){ctx.rev=null;viewReview()}else loadRange(a,b)};
+  $('#r7').onclick=()=>{const e=new Date(ctx.date+'T00:00:00');e.setDate(e.getDate()-6);const a=e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0');loadRange(a,ctx.date)};
+  $('#rx').onclick=()=>exportPermits(real);
+}
+function exportPermits(list){if(typeof XLSX==='undefined')return toast('مكتبة Excel مش متحملة، اتأكد من النت');
+  const rows=list.map(p=>{const s=schoolById(p.schoolId)||{};return{'التاريخ':p.date,'السواق':driverName(p.driverId),'رقم الإذن':p.no,'الإدارة':s.dept,'المدرسة':s.name,'المرحلة':s.stage,...Object.fromEntries(ITEMS.map(i=>[i.name,(p.qty||{})[i.id]||0])),'كراتين':cart(p.qty),'الماكينة':posStr(p),'وجبات':mealsOf(p.qty),'سجّله':p.by||''}});
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'الأذونات');XLSX.writeFile(wb,'أذونات-'+todayStr()+'.xlsx')}
+
+/* ---------- استيراد تاريخ الموسم (للمالك) ---------- */
+async function importHistory(H,prog){
+  if(!isOwner())throw new Error('للمالك فقط');
+  let ch=false;
+  Object.values(H.lineDrivers||{}).forEach(n=>{if(!S.drivers.some(d=>d.name===n)){S.drivers.push({id:'R'+hid(n),name:n,wage:0});ch=true}});
+  const drv=n=>(S.drivers.find(d=>d.name===n)||{}).id||'';
+  S.lines.forEach(l=>{const n=(H.lineDrivers||{})[l.name];if(n&&!l.driverId){l.driverId=drv(n);ch=true}});
+  if(ch){saveMaster('drivers');saveMaster('lines')}
+  const lineBy=n=>S.lines.find(l=>l.name===n);
+  const sMap=new Map(S.schools.map(s=>[s.name+'|'+s.stage,s]));
+  const st=()=>({by:DB.user.name,byId:DB.user.email,at:Date.now(),createdBy:DB.user.name,imp:true});
+  const out={loads:[],returns:[],permits:[],receipts:[]},skip={school:0,line:0};
+  (H.loads||[]).forEach(x=>{const l=lineBy(x.line);if(!l){skip.line++;return}out.loads.push({id:x.id,date:x.date,driverId:drv((H.lineDrivers||{})[x.line]),lineId:l.id,posId:'',qty:x.qty,az:x.az||{},...(x.drvNote?{drvNote:x.drvNote}:{}),...st()})});
+  (H.returns||[]).forEach(x=>{const l=lineBy(x.line);if(!l){skip.line++;return}out.returns.push({id:x.id,date:x.date,driverId:drv((H.lineDrivers||{})[x.line]),lineId:l.id,qty:x.qty,az:x.az||{},ok:true,reason:'مرتجع مستورد من الشيت',...st()})});
+  const hist={};
+  (H.permits||[]).forEach(x=>{const s=sMap.get(x.school[0]+'|'+x.school[1]);if(!s){skip.school++;return}
+    const q={...x.qty};if(q.i1)q.io=q.i1;
+    out.permits.push({id:x.id,date:x.date,driverId:drv((H.lineDrivers||{})[x.line]),bookletId:'',no:x.no||0,void:false,schoolId:s.id,qty:q,split:{},posB:null,posM:null,...st()});
+    (hist[s.id]=hist[s.id]||[]).push([x.date,P.mainQty(q)])});
+  (H.receipts||[]).forEach(x=>out.receipts.push({id:x.id,date:x.date,no:x.no,source:x.source,qty:x.qty,detail:x.detail||{},samples:x.samples||0,...st()}));
+  const total=Object.values(out).reduce((a,l)=>a+l.length,0);let done=0;
+  for(const c of ['receipts','loads','returns','permits']){
+    for(let i=0;i<out[c].length;i+=400){const part=out[c].slice(i,i+400);await DB.bulk(c,part);done+=part.length;prog&&prog(done,total)}}
+  Object.entries(hist).forEach(([sid,a])=>{const sc=schoolById(sid),dd=sc&&S.depts.find(x=>x.name===sc.dept);if(!dd)return;
+    const arr=a.sort((p,q)=>p[0].localeCompare(q[0])).map(x=>x[1]).slice(-12);S.stats[sid]=arr;DB.stat(dd.id,sid,arr)});
+  return{counts:Object.fromEntries(Object.entries(out).map(([k,v])=>[k,v.length])),skip};
+}
+function importCard(root){
+  if(!isOwner())return'';
+  return`<div class="card"><h2>استيراد تاريخ الموسم (من الشيت)</h2><p class="muted">اختر ملف history.json اللي اتجهز من شيتات الموسم. بيرفع التحميل والمرتجع والأذونات والتوريد بأرقام الأذونات. لو رفعته مرتين بيحدّث نفس السجلات من غير تكرار.</p><input type="file" id="hf" accept=".json"><div id="hmsg"></div></div>`}
+function bindImport(root){
+  const f=$('#hf',root);if(!f)return;
+  f.onchange=async e=>{const file=e.target.files[0];if(!file)return;const box=$('#hmsg',root);
+    try{const H=JSON.parse(await file.text());if(H.warehouse!==WH)throw new Error('الملف ده لمخزن تاني ('+H.warehouse+')');
+      const r=H.report||{};
+      box.innerHTML=`<div class="msg info">${(H.loads||[]).length} تحميل، ${(H.returns||[]).length} مرتجع، ${(H.permits||[]).length} إذن، ${(H.receipts||[]).length} توريد. أذونات بدون رقم: ${r.permit_no_missing||0}، أرقام مكررة: ${r.permit_no_dup||0}.<div class="prog"><i id="hp"></i></div><div class="row"><button class="btn" id="hgo">ابدأ الاستيراد</button></div></div>`;
+      $('#hgo').onclick=async()=>{$('#hgo').disabled=true;
+        try{const res=await importHistory(H,(a,b)=>{$('#hp').style.width=Math.round(a/b*100)+'%'});
+          box.innerHTML=`<div class="msg ok">تم الاستيراد: ${res.counts.permits} إذن، ${res.counts.loads} تحميل، ${res.counts.returns} مرتجع، ${res.counts.receipts} توريد.${res.skip.school||res.skip.line?` <b class="red">اتخطى ${res.skip.school} إذن (مدرسة غير موجودة) و${res.skip.line} حركة (خط غير موجود).</b>`:''}</div>`;ctx.mt.rows=null;ctx.bal=null}
+        catch(x){reportErr(x);box.innerHTML=`<div class="msg bad">فشل الاستيراد: ${esc(x.message||x.code||x)}. ممكن تعيد المحاولة، الاستيراد بيحدّث ولا بيكرر.</div>`}}
+    }catch(x){box.innerHTML=`<div class="msg bad">${esc(x.message||'الملف مش صالح')}</div>`}};
+}
+
+/* ---------- المطابقة ---------- */
+ctx.mt={kind:'تربية وتعليم',pi:0,from:'',to:'',rows:null,busy:false};
+const schoolKind=s=>(s.kind==='أزهر'||/[اأ]زهر/.test(s.stage||''))?'أزهر':'تربية وتعليم';
+const STAGE_ORD=['فصل واحد','ر اطفال','ابتدائى','اعدادى','ثانوى'];
+const stageRank=s=>{const b=(s||'').replace(/\s*[اأ]زهر\s*/,'').trim();const i=STAGE_ORD.indexOf(b);return i<0?9:i};
+async function matchLoad(){
+  const m=ctx.mt,pl=(P.periods||{})[m.kind]||[];
+  if(m.pi>=0&&pl[m.pi]){m.from=pl[m.pi][1];m.to=pl[m.pi][2]}
+  if(!m.from||!m.to||m.from>m.to)return toast('اختر فترة صحيحة');
+  m.busy=true;viewMatch();
+  try{const rows=await DB.fetchRange('permits',m.from,m.to);m.rows={from:m.from,to:m.to,kind:m.kind,list:rows}}catch(e){reportErr(e);m.rows=null}
+  m.busy=false;viewMatch();
+}
+function matchCalc(){
+  const m=ctx.mt,R=m.rows;if(!R)return null;
+  const sch=S.schools.filter(s=>schoolKind(s)===R.kind);
+  const ids=new Set(sch.map(s=>s.id));
+  const ps=R.list.filter(p=>!p.void&&ids.has(p.schoolId));
+  const by=new Map(sch.map(s=>[s.id,{s,ps:[],i1:0,i108:0,meals:0}]));
+  const cnt={};ps.forEach(p=>{if(p.no)cnt[p.no]=(cnt[p.no]||0)+1});
+  ps.forEach(p=>{const r=by.get(p.schoolId),q=p.qty||{};r.ps.push(p);r.i1+=q.i1||0;r.i108+=q.i108||0;r.meals+=mealsOf(q)});
+  const rows=[...by.values()].sort((a,b)=>stageRank(a.s.stage)-stageRank(b.s.stage)||(lineName(a.s.lineId)).localeCompare(lineName(b.s.lineId),'ar',{numeric:true})||(a.s.ord||999)-(b.s.ord||999));
+  return{rows,ps,nonum:ps.filter(p=>!p.no).length,dup:Object.values(cnt).filter(v=>v>1).length,mixed:ps.filter(p=>(p.qty||{}).i1&&(p.qty||{}).i108).length,
+    tot:rows.reduce((a,r)=>({i1:a.i1+r.i1,i108:a.i108+r.i108,meals:a.meals+r.meals,n:a.n+r.ps.length}),{i1:0,i108:0,meals:0,n:0})};
+}
+function viewMatch(){
+  const m=ctx.mt,pl=(P.periods||{})[m.kind]||[],kinds=[...new Set(S.schools.map(schoolKind))];
+  if(!kinds.includes(m.kind)&&kinds[0])m.kind=kinds[0];
+  const C=matchCalc();
+  let out='';
+  if(m.busy)out='<div class="card"><p class="muted" style="margin:0">جاري قراءة الأذونات من السيرفر...</p></div>';
+  else if(C){
+    const groups=[];C.rows.forEach(r=>{const g=groups[groups.length-1];if(g&&g.stage===r.s.stage)g.rows.push(r);else groups.push({stage:r.s.stage,rows:[r]})});
+    const sub=g=>g.rows.reduce((a,r)=>({i1:a.i1+r.i1,i108:a.i108+r.i108,meals:a.meals+r.meals,n:a.n+r.ps.length}),{i1:0,i108:0,meals:0,n:0});
+    const fmt=n=>n.toLocaleString('en');
+    const none=C.rows.filter(r=>!r.ps.length).length;
+    out=`<div class="tiles"><div class="tile"><b>${fmt(C.tot.n)}</b>إذن</div><div class="tile"><b>${fmt(C.tot.i1)}</b>سادة 40</div><div class="tile"><b>${fmt(C.tot.i108)}</b>سادة 108</div><div class="tile"><b>${fmt(C.tot.meals)}</b>وجبة</div></div>
+    ${C.nonum||C.dup||C.mixed||none?`<div class="msg warn">${[C.nonum?C.nonum+' إذن بدون رقم':'',C.dup?C.dup+' رقم إذن مكرر':'',C.mixed?C.mixed+' إذن مختلط (40 و108)':'',none?none+' مدرسة بدون أي إذن في الفترة':''].filter(Boolean).join(' • ')}</div>`:''}
+    ${groups.map(g=>{const t=sub(g);return`<div class="sec-h">${esc(g.stage)} <span>${g.rows.length} مدرسة • ${fmt(t.n)} إذن • سادة 40: ${fmt(t.i1)} • سادة 108: ${fmt(t.i108)} • ${fmt(t.meals)} وجبة</span></div>
+    <div class="wrap"><table class="t"><tr><th>المدرسة</th><th>الخط</th><th>الأذونات</th><th>سادة 40</th><th>سادة 108</th><th>وجبات</th></tr>${g.rows.map(r=>`<tr><td>${esc(r.s.name)}${r.ps.length?`<details class="dd"><summary>أرقام الأذونات</summary><div>${r.ps.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(p=>`${p.no||'<span class="red">بدون رقم</span>'} (${p.date.slice(5)}: ${esc(qtyStr(p.qty))})`).join(' • ')}</div></details>`:''}</td><td>${esc(lineName(r.s.lineId))}</td><td>${r.ps.length||'<span class="red">0</span>'}</td><td>${r.i1}</td><td>${r.i108}</td><td>${fmt(r.meals)}</td></tr>`).join('')}</table></div>`}).join('')}
+    <div class="row noprint" style="margin-top:12px"><button class="btn sec" id="mx">تصدير Excel</button><button class="btn sec" onclick="window.print()">طباعة</button></div>`;
+  }
+  app.innerHTML=`<div class="card noprint"><h2>المطابقة</h2><div class="row">
+  <div><label>الجهة</label><select id="mk">${kinds.map(k=>`<option${k===m.kind?' selected':''}>${esc(k)}</option>`).join('')}</select></div>
+  <div><label>الفترة</label><select id="mp">${pl.map((p,i)=>`<option value="${i}"${i===m.pi?' selected':''}>${esc(p[0])}: ${p[1].slice(5).replace('-','/')} إلى ${p[2].slice(5).replace('-','/')}</option>`).join('')}<option value="-1"${m.pi<0?' selected':''}>فترة مخصصة</option></select></div>
+  ${m.pi<0?`<div><label>من</label><input type="date" id="mf" value="${m.from}"></div><div><label>إلى</label><input type="date" id="mt" value="${m.to}"></div>`:''}
+  <button class="btn" id="mgo">عرض المطابقة</button></div>
+  <p class="muted" style="margin:8px 0 0">بتقرا أذونات الفترة من السيرفر مرة واحدة عند الضغط، وبتفصل التربية والتعليم عن الأزهر حسب الفترات.</p></div>${out}`;
+  $('#mk').onchange=e=>{m.kind=e.target.value;m.pi=(((P.periods||{})[m.kind]||[]).length?0:-1);m.rows=null;viewMatch()};
+  $('#mp').onchange=e=>{m.pi=Number(e.target.value);m.rows=null;viewMatch()};
+  const mf=$('#mf');if(mf){mf.onchange=e=>m.from=e.target.value;$('#mt').onchange=e=>m.to=e.target.value}
+  $('#mgo').onclick=()=>{if(m.pi<0&&mf){m.from=$('#mf').value;m.to=$('#mt').value}matchLoad()};
+  const mx=$('#mx');if(mx)mx.onclick=()=>exportMatch(C);
+}
+function exportMatch(C){if(typeof XLSX==='undefined')return toast('مكتبة Excel مش متحملة، اتأكد من النت');
+  const m=ctx.mt.rows,s1=C.rows.map(r=>({'المرحلة':r.s.stage,'المدرسة':r.s.name,'الخط':lineName(r.s.lineId),'عدد الأذونات':r.ps.length,'سادة 40':r.i1,'سادة 108':r.i108,'وجبات':r.meals}));
+  const s2=C.ps.slice().sort((a,b)=>a.date.localeCompare(b.date)||(a.no||0)-(b.no||0)).map(p=>{const s=schoolById(p.schoolId)||{};return{'التاريخ':p.date,'رقم الإذن':p.no||'','المدرسة':s.name,'المرحلة':s.stage,'الخط':lineName(s.lineId),'سادة 40':(p.qty||{}).i1||0,'سادة 108':(p.qty||{}).i108||0,'وجبات':mealsOf(p.qty)}});
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s1),'ملخص المدارس');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s2),'الأذونات');
+  XLSX.writeFile(wb,`مطابقة-${m.kind}-${m.from}-${m.to}.xlsx`)}
+
+/* ---------- التقارير ---------- */
+const monthStart=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01'};
+ctx.rp={type:'driver',from:monthStart(),to:todayStr(),driver:'',item:'i1',school:'',rep:null,busy:false};
+const RI=WH==='zefta'?['i1','i108']:['i1'];
+const RI_N=id=>(ITEMS.find(i=>i.id===id)||{}).short||id;
+const fmtN=n=>Number(n||0).toLocaleString('en');
+const REPORTS=[['driver','كشف حساب السواقين'],['stock','حركة المخزون اليومية'],['lines','ملخص الخطوط'],['school','كشف مدرسة']];
+const daysIn=(a,b)=>{const o=[];for(let d=new Date(a+'T00:00:00'),e=new Date(b+'T00:00:00');d<=e;d.setDate(d.getDate()+1))o.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));return o};
+const qOf=(list,id)=>list.reduce((a,x)=>a+(((x.qty||{})[id])||0),0);
+async function buildReport(){
+  const r=ctx.rp,a=r.from,b=r.to;
+  if(r.type!=='school'&&(!a||!b||a>b))throw new Error('اختر فترة صحيحة');
+  if(r.type==='driver'){
+    const [L,R,Pm]=await Promise.all([DB.fetchRange('loads',a,b),DB.fetchRange('returns',a,b),DB.fetchRange('permits',a,b)]);
+    const Pz=Pm.filter(p=>!p.void),ids=r.driver?[r.driver]:[...new Set([...L,...R,...Pz].map(x=>x.driverId))];
+    const heads=[r.driver?'التاريخ':'السواق',...RI.flatMap(i=>[RI_N(i)+' محمّل',RI_N(i)+' موزع',RI_N(i)+' مرتجع',RI_N(i)+' فرق']),'أذونات'];
+    const key=r.driver?x=>x.date:x=>x.driverId;
+    const keys=r.driver?[...new Set([...L,...R,...Pz].map(x=>x.date))].sort():ids.map(id=>id).sort((x,y)=>driverName(x).localeCompare(driverName(y),'ar'));
+    const rows=keys.map(k=>{const l=L.filter(x=>key(x)===k),rt=R.filter(x=>key(x)===k),p=Pz.filter(x=>key(x)===k),row=[r.driver?k:driverName(k)];
+      RI.forEach(i=>{const ld=qOf(l,i),ds=qOf(p,i),rr=qOf(rt,i);row.push(ld,ds,rr,ld-ds-rr)});row.push(p.length);return row});
+    const foot=['الإجمالي',...heads.slice(1).map((h,i)=>rows.reduce((s,x)=>s+(x[i+1]||0),0))];
+    const dr=S.drivers.find(d=>d.id===r.driver),days=new Set([...L,...Pz].filter(x=>!r.driver||x.driverId===r.driver).map(x=>x.date)).size;
+    const note=r.driver?`أيام العمل: ${days}${dr&&dr.wage?` • اليومية ${fmtN(dr.wage)} • الإجمالي ${fmtN(dr.wage*days)} جنيه`:''}. الفرق الموجب = عجز، السالب = زيادة (لسه بدون تسعير).`:'الفرق الموجب = عجز على السواق، السالب = زيادة في الموزع عن المحمّل.';
+    return{title:'كشف حساب '+(r.driver?driverName(r.driver):'السواقين'),sub:`من ${a} إلى ${b}`,heads,rows,foot,note};
+  }
+  if(r.type==='stock'){
+    const [Rc,L,Rt]=await Promise.all([DB.fetchRange('receipts','0000-01-01',b),DB.fetchRange('loads','0000-01-01',b),DB.fetchRange('returns','0000-01-01',b)]);
+    const it=r.item,sel=x=>(x.qty||{})[it]||0,before=(l)=>l.filter(x=>x.date<a).reduce((s,x)=>s+sel(x),0);
+    let bal=before(Rc)-before(L)+before(Rt);const open=bal;
+    const rows=daysIn(a,b).map(d=>{const rc=Rc.filter(x=>x.date===d).reduce((s,x)=>s+sel(x),0),ld=L.filter(x=>x.date===d).reduce((s,x)=>s+sel(x),0),rt=Rt.filter(x=>x.date===d).reduce((s,x)=>s+sel(x),0);
+      if(!(rc||ld||rt))return null;bal+=rc-ld+rt;return[d,rc,ld,rt,bal]}).filter(Boolean);
+    const foot=['الإجمالي',rows.reduce((s,x)=>s+x[1],0),rows.reduce((s,x)=>s+x[2],0),rows.reduce((s,x)=>s+x[3],0),bal];
+    return{title:'حركة مخزون '+((ITEMS.find(i=>i.id===it)||{}).name||''),sub:`من ${a} إلى ${b}`,heads:['التاريخ','توريد','تحميل','مرتجع','الرصيد'],rows,foot,note:`رصيد أول الفترة: ${fmtN(open)} • رصيد آخر الفترة: ${fmtN(bal)}. الرصيد = التوريد − التحميل + المرتجع.`};
+  }
+  if(r.type==='lines'){
+    const [L,Rt,Pm]=await Promise.all([DB.fetchRange('loads',a,b),DB.fetchRange('returns',a,b),DB.fetchRange('permits',a,b)]);
+    const Pz=Pm.filter(p=>!p.void);
+    const rows=S.lines.slice().sort((x,y)=>x.name.localeCompare(y.name,'ar',{numeric:true})).map(l=>{
+      const sch=S.schools.filter(s=>s.lineId===l.id),ids=new Set(sch.map(s=>s.id)),p=Pz.filter(x=>ids.has(x.schoolId)),served=new Set(p.map(x=>x.schoolId)).size;
+      const ld=L.filter(x=>x.lineId===l.id),rt=Rt.filter(x=>x.lineId===l.id);
+      const m=p.reduce((s,x)=>s+mealsOf(x.qty),0),dist=qOf(p,'i1')+(RI.includes('i108')?qOf(p,'i108'):0),lo=qOf(ld,'i1')+(RI.includes('i108')?qOf(ld,'i108'):0),re=qOf(rt,'i1')+(RI.includes('i108')?qOf(rt,'i108'):0);
+      return[l.name,driverName(l.driverId),sch.length,served,p.length,lo,dist,re,lo-dist-re,m]});
+    const foot=['الإجمالي','',...[2,3,4,5,6,7,8,9].map(i=>rows.reduce((s,x)=>s+x[i],0))];
+    return{title:'ملخص الخطوط',sub:`من ${a} إلى ${b}`,heads:['الخط','السواق','مدارس','اتخدمت','أذونات','محمّل','موزع','مرتجع','الفرق','وجبات'],rows,foot,note:'الأرقام بالكراتين (سادة 40 وسادة 108). الفرق الموجب = عجز على الخط.'};
+  }
+  if(r.type==='school'){
+    if(!r.school)throw new Error('اختر المدرسة');
+    const Pm=(await DB.fetchBy('permits','schoolId',r.school)).filter(p=>!p.void).sort((x,y)=>x.date.localeCompare(y.date)||(x.no||0)-(y.no||0));
+    const sc=schoolById(r.school)||{};
+    const rows=Pm.map(p=>[p.date,p.no||'بدون رقم',driverName(p.driverId),...RI.map(i=>(p.qty||{})[i]||0),mealsOf(p.qty)]);
+    const foot=['الإجمالي',Pm.length+' إذن','',...RI.map((i,k)=>rows.reduce((s,x)=>s+x[3+k],0)),rows.reduce((s,x)=>s+x[3+RI.length],0)];
+    return{title:'كشف مدرسة: '+(sc.name||''),sub:`${sc.stage||''} • ${lineName(sc.lineId)} • كل الموسم`,heads:['التاريخ','رقم الإذن','السواق',...RI.map(RI_N),'وجبات'],rows,foot,note:''};
+  }
+}
+function exportReport(R){if(typeof XLSX==='undefined')return toast('مكتبة Excel مش متحملة، اتأكد من النت');
+  const ws=XLSX.utils.aoa_to_sheet([[R.title],[R.sub],[],R.heads,...R.rows,R.foot]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'تقرير');XLSX.writeFile(wb,R.title.replace(/[\\/:*?"<>|]/g,' ')+'.xlsx')}
+async function runReport(){const r=ctx.rp;r.busy=true;r.rep=null;viewReports();
+  try{r.rep=await buildReport()}catch(e){if(e&&e.message&&!e.code)toast(e.message);else reportErr(e);r.rep=null}
+  r.busy=false;viewReports()}
+function viewReports(){
+  const r=ctx.rp,R=r.rep;
+  const schools=S.schools.slice().sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  app.innerHTML=`<div class="card noprint"><h2>التقارير</h2><div class="tabs">${REPORTS.map(t=>`<button data-rt="${t[0]}" class="${r.type===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+  <div class="row">${r.type==='school'?`<div style="flex:1;min-width:230px"><label>المدرسة</label><select id="rsch">${opts(schools,r.school,x=>x.id,x=>schoolLabel(x),'اختر المدرسة')}</select></div>`:`<div><label>من</label><input type="date" id="rfm" value="${r.from}"></div><div><label>إلى</label><input type="date" id="rto" value="${r.to}"></div>`}
+  ${r.type==='driver'?`<div><label>السواق</label><select id="rdr">${opts(S.drivers,r.driver,x=>x.id,x=>x.name,'كل السواقين')}</select></div>`:''}
+  ${r.type==='stock'?`<div><label>الصنف</label><select id="rit">${opts(ITEMS,r.item,x=>x.id,x=>x.name)}</select></div>`:''}
+  <button class="btn" id="rrun">عرض التقرير</button></div>
+  <p class="muted" style="margin:8px 0 0">بتقرا من السيرفر مرة واحدة عند الضغط.${r.type==='school'?'':' الفترات الطويلة بتقرا حركة كتير.'}</p></div>
+  ${r.busy?'<div class="card"><p class="muted" style="margin:0">جاري إعداد التقرير...</p></div>':''}
+  ${R?`<div class="card rep"><div class="rep-h"><div><b style="font-size:19px;color:var(--p)">${esc(R.title)}</b><div class="muted">${esc(P.title)} — ${esc(R.sub)}</div></div><div class="muted">طُبع: ${esc(new Date().toLocaleString('ar-EG'))}</div></div>
+  ${R.rows.length?`<div class="wrap"><table class="t"><tr>${R.heads.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${R.rows.map(x=>`<tr>${x.map(c=>`<td>${typeof c==='number'?fmtN(c):esc(c)}</td>`).join('')}</tr>`).join('')}<tr style="font-weight:800;background:#f7f4ec">${R.foot.map(c=>`<td style="background:#f7f4ec">${typeof c==='number'?fmtN(c):esc(c)}</td>`).join('')}</tr></table></div>`:'<p class="muted">مفيش حركة في الفترة دي.</p>'}
+  ${R.note?`<p class="muted">${esc(R.note)}</p>`:''}
+  <div class="sig"><div>إعداد: ${esc((DB.user&&DB.user.name)||'')}<span></span></div><div>أمين المخزن<span></span></div><div>المراجعة<span></span></div></div>
+  <div class="row noprint" style="margin-top:12px"><button class="btn sec" id="rpx">تصدير Excel</button><button class="btn sec" onclick="window.print()">طباعة</button></div></div>`:''}`;
+  $$('[data-rt]').forEach(b=>b.onclick=()=>{r.type=b.dataset.rt;r.rep=null;viewReports()});
+  const g=(id,f)=>{const e=$('#'+id);if(e)e.onchange=()=>f(e.value)};
+  g('rfm',v=>r.from=v);g('rto',v=>r.to=v);g('rdr',v=>r.driver=v);g('rit',v=>r.item=v);g('rsch',v=>r.school=v);
+  $('#rrun').onclick=runReport;const x=$('#rpx');if(x)x.onclick=()=>exportReport(R);
+}
+
+/* ---------- مسودات الداشبورد (قراءات الماكينات) ---------- */
+S.drafts=S.drafts||[];
+const dN=s=>{s=String(s||'').replace(/[\u064B-\u0652]/g,'');[['أ','ا'],['إ','ا'],['آ','ا'],['ى','ي'],['ة','ه'],['ؤ','و'],['ئ','ي'],['ـ','']].forEach(([a,b])=>s=s.split(a).join(b));
+  s=s.replace(/ت\s*\.?\s*ا(?=\s|$)/g,' ').replace(/[.\-()]/g,' ');
+  const drop=new Set(['الابتدايه','ابتدايه','المشتركه','ش','بزفتي','ب','ال','رقم','الابتدائيه','النموزجيه','النموذجيه']);
+  return s.split(/\s+/).filter(w=>w&&!drop.has(w)).map(w=>w.replace(/^ال/,'')).join('')};
+const dBig=t=>{const m=new Map();for(let i=0;i<t.length-1;i++){const g=t.slice(i,i+2);m.set(g,(m.get(g)||0)+1)}return m};
+const dScore=(d,a)=>{if(!a||!d)return 0;if(a===d)return 2;if(a.length>=4&&d.length>=4&&(a.includes(d)||d.includes(a)))return 1+Math.min(a.length,d.length)/Math.max(a.length,d.length)*0.5;
+  const x=dBig(d),y=dBig(a);let c=0;x.forEach((v,k)=>{if(y.has(k))c+=Math.min(v,y.get(k))});const n=(d.length-1)+(a.length-1);return n>0?2*c/n:0};
+function dSuggest(name,used,q,date){const n=dN(name);
+  const qs=id=>{const t=S.permits.filter(p=>!p.void&&p.schoolId===id&&p.date===date).reduce((x,p)=>x+((p.qty||{}).i1||0),0);return t};
+  const c=S.schools.filter(s=>!s.dcode&&!used.has(s.id)).map(s=>{let sc=dScore(n,dN(s.name)),eq=false;if(q&&q.i1&&qs(s.id)===q.i1){eq=true;sc+=0.35}return{s,sc,eq}}).sort((a,b)=>b.sc-a.sc);
+  if(!c.length)return null;const th=c[0].eq?0.5:0.62;if(c[0].sc<th)return null;if(c[1]&&c[1].sc>c[0].sc-0.05)return null;return c[0].s}
+const dDriverOf=s=>{const l=S.lines.find(x=>x.id===s.lineId);return l?l.driverId||'':''};
+const dQty=r=>{const [,, ,s40,oth,s108]=r,m=S.settings.mainPacks||120,k=S.settings.milkPacks||108;
+  const q={};const a=Math.round(s40/m*100)/100,b=Math.round(oth/m*100)/100,c=Math.round(s108/k*100)/100;if(a)q.i1=a;if(b)q.io=b;if(c)q.i108=c;return q};
+
+// قراءة رقم الإذن (الأحمر المطبوع) من صورة بالكاميرا — Tesseract.js بيتحمل مرة ويتخزن في المتصفح
+function loadTess(){if(window.Tesseract)return Promise.resolve();const one=u=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=()=>{sc.remove();no(new Error('تعذر تحميل مكتبة القراءة من '+new URL(u).host))};document.head.appendChild(sc)});
+  return one('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js').catch(()=>one('https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'))}
+async function ocrRed(src,sw,sh){
+  const W=1000,k=Math.min(1,W/sw),w=Math.round(sw*k),h=Math.round(sh*k);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(src,0,0,w,h);
+  const x0=Math.round(w*.2),y0=Math.round(h*.1),cw=Math.round(w*.75),ch=Math.round(h*.5),d=cx.getImageData(x0,y0,cw,ch),a=d.data;
+  const n=cw*ch,df=new Int16Array(n),hist=new Uint32Array(512);
+  for(let i=0,j=0;i<a.length;i+=4,j++){const v=a[i]-Math.max(a[i+1],a[i+2]);df[j]=v;hist[Math.max(0,Math.min(511,v+256))]++}
+  let acc=0,p995=0;for(let k=511;k>=0;k--){acc+=hist[k];if(acc>=n*0.005){p995=k-256;break}}
+  const th=Math.max(25,0.45*p995),mk=new Uint8Array(n);
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const j=y*cw+x;if(df[j]>th){mk[j]=1;if(x+1<cw)mk[j+1]=1;if(y+1<ch)mk[j+cw]=1}}
+  for(let i=0,j=0;i<a.length;i+=4,j++){const v=mk[j]?0:255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}
+  const o0=document.createElement('canvas');o0.width=cw;o0.height=ch;o0.getContext('2d').putImageData(d,0,0);
+  const o=document.createElement('canvas');o.width=cw*2;o.height=ch*2;const ox=o.getContext('2d');ox.imageSmoothingEnabled=true;ox.drawImage(o0,0,0,cw*2,ch*2);
+  await loadTess();
+  if(!ctx.tw){ctx.tw=await Tesseract.createWorker('eng');await ctx.tw.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'6'})}
+  const r=await ctx.tw.recognize(o),m=(r.data.text||'').match(/\d{4,8}/g);
+  if(!m)return null;m.sort((x,y)=>y.length-x.length);return String(Number(m[0]));
+}
+async function readPermitNo(file){const bmp=await createImageBitmap(file);return ocrRed(bmp,bmp.width,bmp.height)}
+// قراءة مباشرة والكاميرا مفتوحة: بنقرا كل لقطة، والأمين يدوس «تأكيد» لما الرقم يطلع صح
+function scanPermit(onOk){
+  const ov=document.createElement('div');ov.style.cssText='position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:99999;background:#000;overflow:hidden';
+  ov.innerHTML=`<video playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+  <div style="position:absolute;top:22%;left:8%;right:8%;height:30%;border:2px dashed #ffd24d;border-radius:12px;pointer-events:none"></div>
+  <div style="position:absolute;top:0;left:0;right:0;padding:10px 10px 8px;color:#fff;text-align:center;background:rgba(0,0,0,.7)"><div style="font-size:13px">وجّه الرقم الأحمر جوه الإطار الأصفر وثبّت الموبايل</div><div id="sc-no" style="font-size:34px;font-weight:800;letter-spacing:3px;min-height:46px;direction:ltr">…</div><div id="sc-st" style="font-size:13px;min-height:18px">بحمّل القراءة…</div></div>
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 12px calc(18px + env(safe-area-inset-bottom));background:rgba(0,0,0,.7);display:flex;gap:10px;justify-content:center"><button class="btn" id="sc-ok" disabled style="min-width:130px">تأكيد الرقم</button><button class="btn sec" id="sc-re" style="display:none">إعادة القراءة</button><button class="btn sec" id="sc-x">إلغاء</button></div>`;
+  document.body.appendChild(ov);
+  const v=ov.querySelector('video'),no=ov.querySelector('#sc-no'),st=ov.querySelector('#sc-st'),ok=ov.querySelector('#sc-ok');
+  let stream,alive=true,cur=null,last=null,busy=false,timer=null;
+  const close=()=>{alive=false;clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());ov.remove()};
+  ov.querySelector('#sc-x').onclick=close;
+  ok.onclick=()=>{if(cur){const n=cur;close();onOk(n)}};
+  (async()=>{
+    try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});v.srcObject=stream;await v.play()}
+    catch(e){st.textContent='الكاميرا مش متاحة: '+(e&&e.message||e);return}
+    st.textContent='الكاميرا شغالة — بحمّل مكتبة القراءة (محتاج نت أول مرة)…';
+    try{await loadTess();st.textContent='بحمّل ملفات القراءة…';await ocrRed(document.createElement('canvas'),10,10)}catch(e){st.textContent='فشل تحميل القراءة: '+(e&&e.message||e)+' — جرّب نت تاني';return}
+    st.textContent='بقرا… (الكاميرا شغالة)';
+    const votes={};let seen=0,locked=false;const re=ov.querySelector('#sc-re');
+    re.onclick=()=>{locked=false;cur=null;last=null;for(const k in votes)delete votes[k];seen=0;ok.disabled=true;re.style.display='none';no.style.color='#fff';no.textContent='…';st.textContent='بقرا من الأول…'};
+    timer=setInterval(async()=>{if(!alive||busy||locked||!v.videoWidth)return;busy=true;
+      try{const n=await ocrRed(v,v.videoWidth,v.videoHeight);if(!alive||locked)return;
+        if(n&&n.length>=5){votes[n]=(votes[n]||0)+1;seen++;
+          const top=Object.entries(votes).sort((x,y)=>y[1]-x[1])[0];
+          no.textContent=top[0];st.textContent='بتأكد من القراءة… ('+top[1]+'/3)';
+          if(top[1]>=3){locked=true;cur=top[0];no.style.color='#4dff88';st.textContent='الرقم ثبت ✓ قارنه بالورقة، لو صح دوس تأكيد الرقم';ok.disabled=false;re.style.display='';if(navigator.vibrate)navigator.vibrate(60)}
+          else if(seen>=12){for(const k in votes)delete votes[k];seen=0;st.textContent='القراءة مش ثابتة — قرّب شوية وثبّت الموبايل'}}
+        else st.textContent='مش لاقي رقم أحمر — قرّب أو ثبّت'}
+      catch(e){st.textContent='خطأ في القراءة: '+(e&&e.message||e)}finally{busy=false}},350);
+  })();
+}
+function putDraft(o){const i=S.drafts.findIndex(x=>x.id===o.id);stamp(o);if(i>=0)S.drafts[i]=o;else S.drafts.push(o);DB.putDoc('permits',o.id,o)}
+function dashProcess(){
+  const pay=ctx.dpay;if(!pay)return{made:0,upd:0,unm:0};
+  const date=pay.date,byCode=new Map(S.schools.filter(s=>s.dcode).map(s=>[s.dcode,s]));
+  const used=new Set([...byCode.values()].map(s=>s.id));ctx.dunm=[];let made=0,upd=0;
+  pay.rows.forEach(r=>{const [pos,name,code]=r,q=dQty(r),sc=byCode.get(code);
+    if(!sc){const sg=dSuggest(name,used,q,date);ctx.dunm.push({pos,name,code,q,sug:sg&&sg.id});if(sg)used.add(sg.id);return}
+    const id='dr-'+date+'-'+code,conf=S.permits.find(p=>p.id===id);
+    if(conf){if(JSON.stringify(conf.dq||{})!==JSON.stringify(q)&&JSON.stringify(conf.dnow||{})!==JSON.stringify(q)){conf.dnow=q;put('permits',conf);upd++}return}
+    const old=S.drafts.find(p=>p.id===id);if(old&&old.dismissed)return;
+    if(old&&old.edited){if(JSON.stringify(old.dq||{})!==JSON.stringify(q)){old.dq=q;putDraft(old);upd++}return}
+    if(old&&JSON.stringify(old.dq||{})===JSON.stringify(q))return;
+    const rec={id,date,draft:true,no:0,void:false,bookletId:'',driverId:dDriverOf(sc),schoolId:sc.id,qty:q,dq:q,dpos:pos,dcode:code,split:{},src:'dash'};
+    if(P.pos&&P.pos.length>1){const m=S.settings.mainPacks||120;rec.posB=Math.round(((r[3]+r[4])/m)*100)/100;rec.posM=r[5]?Math.round(r[5]/(S.settings.milkPacks||108)*100)/100:null}
+    putDraft(rec);old?upd++:made++});
+  return{made,upd,unm:ctx.dunm.length}}
+window.importDash=async(date,rows)=>{
+  if(!S.depts.length)return'no';
+  if(date!==ctx.date){const g=$('#gdate');g.value=date;g.dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,2500))}
+  ctx.dpay={date,rows,at:Date.now()};const r=dashProcess();if((location.hash||'').startsWith('#/drafts'))viewDrafts();return JSON.stringify(r)};
+function demoDrafts(){const d=ctx.date;let n=0;const per={};
+  S.schools.forEach(sc=>{const dr=dDriverOf(sc);if(!dr||(per[dr]=(per[dr]||0)+1)>8||n>=40)return;
+    const a=[1,2,2,3,4,5,6][n%7],q={i1:a,io:a};if(n%5===0)q.i108=n%3+1;
+    putDraft({id:'dr-'+d+'-demo'+n,date:d,draft:true,no:0,void:false,bookletId:'',driverId:dr,schoolId:sc.id,qty:q,dq:q,dpos:'0'+(1+n%6),dcode:'demo'+n,split:{},src:'dash'});n++});
+  return n}
+function viewDrafts(){
+  if(DB.mode==='local'&&!ctx.demoMade){ctx.demoMade=true;if(!S.drafts.some(x=>x.date===ctx.date))demoDrafts()}
+  const d=ctx.date,pay=ctx.dpay&&ctx.dpay.date===d?ctx.dpay:null;
+  const open=S.drafts.filter(x=>!x.dismissed&&x.date===d),done=S.permits.filter(p=>p.src==='dash'&&p.date===d);
+  const cs=(l,k)=>l.reduce((a,x)=>a+((x.qty||{})[k]||0),0);
+  const by={};open.forEach(x=>(by[x.driverId||'']=by[x.driverId||'']||[]).push(x));
+  const drs=Object.keys(by).sort((a,b)=>driverName(a).localeCompare(driverName(b),'ar'));
+  const baseNo=dr=>{if(ctx.lastNo&&ctx.lastNo[dr]!=null)return ctx.lastNo[dr];const l=S.permits.filter(p=>p.src==='dash'&&p.driverId===dr&&!p.void&&p.no>0).sort((a,b)=>(a.date<b.date?-1:a.date>b.date?1:a.no-b.no));return l.length?l[l.length-1].no:null};
+  const LAB={i1:'سادة 40',io:'أخرى',i108:'سادة 108'};
+  const card=drs.map(dr=>{const rows=by[dr].sort((a,b)=>a.id.localeCompare(b.id)),bn=baseNo(dr),tot=rows.length;
+  return`<div class="card dc" data-dr="${esc(dr)}"><div class="dc-h"><div><h2>${esc(dr?driverName(dr):'بدون سواق')}</h2><div class="muted">${dr?esc([...new Set(rows.map(x=>lineName((schoolById(x.schoolId)||{}).lineId)))].join('، ')):'المدرسة من غير خط'}</div></div><div class="dc-b"><b>${tot}</b><span>متبقي</span></div></div>
+  ${bn!=null?`<div class="dc-n">آخر رقم إذن للسواق: <b>${bn}</b> — الرقم الجاي المقترح <b>${bn+1}</b></div>`:`<div class="dc-n dim">اكتب رقم أول إذن للسواق، والباقي بيتقترح بالترتيب</div>`}
+  ${rows.map((x,ix)=>{const q=x.qty||{};return`<div class="dr" data-id="${esc(x.id)}"><div class="dr-h"><div class="dr-n">${esc(schoolLabel(schoolById(x.schoolId)))}</div>${x.dpos?`<span class="chip">ماكينة ${esc(x.dpos)}</span>`:''}<button class="ib dx" title="مش اتصرف">×</button></div>
+  <div class="dr-q">${['i1','io','i108'].map(k=>`<label class="qf${q[k]?'':' z'}"><span>${LAB[k]}</span><input class="qn" data-q="${k}" type="number" min="0" step="any" inputmode="decimal" value="${q[k]||''}"></label>`).join('')}</div>
+  <div class="dr-a"><div class="pnw"><input class="pn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done" placeholder="رقم الإذن"><button class="ib cm" title="صوّر الإذن">📷</button></div><button class="btn cf">تأكيد ↵</button><button class="ib sp" title="إذن تاني لنفس المدرسة">+</button></div></div>`}).join('')}</div>`}).join('');
+  const unm=(ctx.dunm||[]).length?`<div class="card"><h2>مدارس لسه مش مربوطة (${ctx.dunm.length})</h2><p class="muted">أول مرة بس: اختر المدرسة المناسبة لكل اسم من الداشبورد واحفظ الربط. بعد كده بتتعرف تلقائي بكود المدرسة.</p>
+  ${ctx.dunm.map((u,i)=>`<div class="row" style="align-items:center;margin:6px 0"><div style="flex:1;min-width:210px"><b>${esc(u.name)}</b><div class="muted">${esc(u.code)} • ماكينة ${esc(u.pos)} • ${esc(Object.entries(u.q).map(([k,v])=>v+' '+((ITEMS.find(z=>z.id===k)||{}).short||k)).join('، '))}</div></div>
+  <select data-um="${i}" style="flex:1;min-width:200px">${opts(S.schools.filter(s=>!s.dcode).sort((a,b)=>a.name.localeCompare(b.name,'ar')),u.sug||'',x=>x.id,x=>schoolLabel(x),'— اختر —')}</select></div>`).join('')}
+  <button class="btn" id="umsave">حفظ الربط</button></div>`:'';
+  app.innerHTML=`<div class="card"><h2>مسودات الداشبورد</h2>${DB.mode==='local'?'<div class="dc-n" style="margin:0 0 10px">🧪 نسخة تجريبية — البيانات دي وهمية ومحفوظة على جهازك بس ومش بتتسجل في النظام الحقيقي</div>':''}<p class="muted" style="margin:0 0 8px">الكميات اللي اتقرت على الماكينات النهارده، جاهزة بالمدرسة والسواق. اكتب رقم الإذن الورقي واضغط تأكيد.</p>
+  <div class="tiles"><div class="tile"><b>${open.length}</b><span>مسودة</span></div><div class="tile"><b>${done.length}</b><span>اتأكدت</span></div><div class="tile"><b>${fmtN(cs(open,'i1'))}</b><span>سادة 40 (كرتونة)</span></div><div class="tile"><b>${fmtN(cs(open,'i108'))}</b><span>سادة 108 (كرتونة)</span></div></div>
+  <p class="muted" style="margin:10px 0 0">${pay?'آخر قراءة للداشبورد: '+new Date(pay.at).toLocaleTimeString('ar-EG'):'مفيش قراءة لليوم ده لسه. اطلب من Claude «حدّث الداشبورد».'}</p></div>${unm}${card||(pay?'<div class="card"><p class="muted" style="margin:0">مفيش مسودات مفتوحة.</p></div>':'')}`;
+  $$('.dr').forEach(tr=>{const x=S.drafts.find(z=>z.id===tr.dataset.id);if(!x)return;
+    const rd=()=>{const q={};$$('[data-q]',tr).forEach(i=>{const n=Number(i.value);if(n>0)q[i.dataset.q]=n});return q};
+    const pn=$('.pn',tr);pn.addEventListener('input',()=>pn.classList.remove('sg'));
+    $$('[data-q]',tr).forEach(i=>i.onchange=()=>{x.qty=rd();x.edited=true;if(P.pos.length>1){x.posB=null;x.posM=null}putDraft(x);i.closest('.qf').classList.toggle('z',!i.value)});
+    const confirmRow=()=>{const no=toN(pn.value);if(!isFinite(no)||no<=0||Math.floor(no)!==no)return toast('اكتب رقم الإذن');
+      const q=rd();if(!P.hasMain(q))return toast(P.mainMsg);
+      if(!x.driverId)return toast('المدرسة دي من غير سواق — اربط الخط بسواق الأول');
+      const dup=S.permits.find(p=>p.id!==x.id&&!p.bookletId&&p.driverId===x.driverId&&p.no===no);if(dup)return toast('الرقم '+no+' متسجل قبل كده لنفس السواق');
+      const rec={...x,qty:q,no,draft:false,edited:undefined};delete rec.draft;delete rec.edited;delete rec.dismissed;
+      S.drafts=S.drafts.filter(z=>z.id!==x.id);put('permits',rec);
+      ctx.lastNo=ctx.lastNo||{};ctx.lastNo[x.driverId]=no;ctx.focusDr=x.driverId;
+      const sc=schoolById(rec.schoolId),dd=sc&&S.depts.find(z=>z.name===sc.dept);if(dd){const arr=((S.stats[sc.id]||[]).concat(P.mainQty(rec.qty))).slice(-12);S.stats[sc.id]=arr;DB.stat(dd.id,sc.id,arr)}
+      toast('اتأكد الإذن '+no);viewDrafts()};
+    $('.cf',tr).onclick=confirmRow;
+    pn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();confirmRow()}});
+    $('.cm',tr).onclick=()=>scanPermit(n=>{pn.value=n;pn.classList.remove('sg');toast('الرقم '+n+' — راجعه واضغط تأكيد');pn.focus()});
+    $('.sp',tr).onclick=()=>{let n=2;while(S.drafts.some(z=>z.id===x.id.replace(/-\d+$/,'')+'-'+n))n++;const base=x.id.replace(/-\d+$/,'');putDraft({...x,id:base+'-'+n,qty:{},dq:{},edited:true,dpos:x.dpos});viewDrafts()};
+    $('.dx',tr).onclick=()=>{if(!confirm('المدرسة دي ما اتصرفلهاش؟ هتتشال من المسودات.'))return;x.dismissed=true;putDraft(x);viewDrafts()}});
+  // اقتراح الرقم الجاي: أول صف مفتوح عند كل سواق ياخد آخر رقم + 1
+  $$('.dc').forEach(c=>{const dr=c.dataset.dr,bn=baseNo(dr);const first=$('.dr .pn',c);if(first&&bn!=null&&!first.value){first.value=bn+1;first.classList.add('sg')}});
+  if(ctx.focusDr!=null){const c=$$('.dc').find(z=>z.dataset.dr===ctx.focusDr);ctx.focusDr=null;const f=c&&$('.dr .pn',c);if(f){f.focus({preventScroll:true});f.select&&f.select();f.closest('.dr').scrollIntoView({block:'center',behavior:'smooth'})}}
+  const sv=$('#umsave');if(sv)sv.onclick=()=>{let n=0;$$('[data-um]').forEach(sel=>{if(!sel.value)return;const u=ctx.dunm[Number(sel.dataset.um)],s=schoolById(sel.value);if(!u||!s||s.dcode)return;
+      if(S.schools.some(z=>z.dcode===u.code))return;s.dcode=u.code;saveSchools(s.dept);n++});
+    toast('اتربط '+n+' مدرسة');const r=dashProcess();viewDrafts();if(r.made)toast('اتعملت '+r.made+' مسودة')};
+}
+
+/* ---------- البيانات ---------- */
+function viewData(){
+  const all=[['schools','المدارس'],['lines','الخطوط والسواقين'],['booklets','الدفاتر'],['pos','الماكينات'],['backup','استيراد ونسخ']];
+  if(DB.mode==='firebase')all.push(['staff','الموظفين']);all.push(['log','سجل التعديلات']);
+  const tabs=isOwner()?all:all.filter(t=>t[0]==='booklets');
+  if(!tabs.some(t=>t[0]===ctx.dtab))ctx.dtab=tabs[0][0];
+  app.innerHTML=`<div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${ctx.dtab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="dv"></div>`;
+  $$('[data-t]').forEach(b=>b.onclick=()=>{ctx.dtab=b.dataset.t;viewData()});
+  ({schools:dSchools,lines:dLines,booklets:dBooklets,pos:dPos,backup:dBackup,staff:dStaff,log:dLog})[ctx.dtab]($('#dv'));
+}
+function dSchools(root){
+  const q=ctx.sq.trim();
+  let list=S.schools.filter(s=>(!ctx.sdept||s.dept===ctx.sdept)&&(!ctx.sline||s.lineId===ctx.sline)&&(!ctx.snoline||!s.lineId)&&(!q||s.name.includes(q)));
+  const PAGE=60,pages=Math.max(1,Math.ceil(list.length/PAGE));if(ctx.sp>=pages)ctx.sp=pages-1;
+  const view=list.slice(ctx.sp*PAGE,ctx.sp*PAGE+PAGE);
+  const prim=dept=>S.schools.filter(x=>x.dept===dept&&x.stage==='ابتدائى');
+  root.innerHTML=`<div class="card"><div class="row"><div><label>بحث</label><input id="sq" value="${esc(ctx.sq)}"></div><div><label>الإدارة</label><select id="sd">${opts(S.depts,ctx.sdept,x=>x.name,x=>x.name,'الكل')}</select></div><div><label>الخط</label><select id="sl">${opts(S.lines,ctx.sline,x=>x.id,x=>x.name,'الكل')}</select></div><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="snl" style="width:auto"${ctx.snoline?' checked':''}> بدون خط</label></div>
+  <p class="muted">${list.length} صف. التعديل بيتحفظ فورًا.</p>
+  <div class="wrap"><table class="t"><tr><th>الإدارة</th><th>المدرسة</th><th>المرحلة</th><th>الجهة</th><th>الخط</th><th>الترتيب</th><th>تستلم عن طريق</th><th>الطلاب</th><th>موبايل المسؤول</th></tr>${view.map(s=>`<tr data-s="${esc(s.id)}"><td>${esc(s.dept)}</td><td>${esc(s.name)}</td><td>${esc(s.stage)}</td><td>${esc(s.kind||'')}</td><td><select data-f="lineId">${opts(S.lines,s.lineId,x=>x.id,x=>x.name,'—')}</select></td><td><input data-f="ord" style="width:60px" value="${s.ord||''}"></td><td><select data-f="via">${opts(prim(s.dept).filter(x=>x.id!==s.id),s.via,x=>x.id,x=>x.name,'—')}</select></td><td><input data-f="students" style="width:70px" value="${s.students||''}"></td><td><input data-f="phone" style="width:110px" value="${esc(s.phone)}"></td></tr>`).join('')}</table></div>
+  <div class="row" style="margin-top:8px"><button class="btn sec sm" id="pp">السابق</button><span>صفحة ${ctx.sp+1} من ${pages}</span><button class="btn sec sm" id="pn2">التالي</button></div></div>`;
+  $('#sq').onchange=e=>{ctx.sq=e.target.value;ctx.sp=0;dSchools(root)};
+  $('#sd').onchange=e=>{ctx.sdept=e.target.value;ctx.sp=0;dSchools(root)};
+  $('#sl').onchange=e=>{ctx.sline=e.target.value;ctx.sp=0;dSchools(root)};
+  $('#snl').onchange=e=>{ctx.snoline=e.target.checked;ctx.sp=0;dSchools(root)};
+  $('#pp').onclick=()=>{if(ctx.sp>0){ctx.sp--;dSchools(root)}};$('#pn2').onclick=()=>{if(ctx.sp<pages-1){ctx.sp++;dSchools(root)}};
+  $$('[data-f]',root).forEach(i=>i.onchange=()=>{const id=i.closest('tr').dataset.s,s=schoolById(id),f=i.dataset.f;
+    if(f==='ord'||f==='students')s[f]=n0(i.value)||(f==='students'?null:0);else s[f]=i.value;saveSchools(s.dept)});
+}
+function dLines(root){
+  root.innerHTML=`<div class="card"><h2>الخطوط</h2><div class="wrap"><table class="t"><tr><th>الخط</th><th>الإدارة (للعرض)</th><th>الجهة</th><th>السواق</th><th>ملاحظة</th><th>مدارس</th><th></th></tr>${S.lines.map(l=>`<tr data-l="${esc(l.id)}"><td><input data-f="name" value="${esc(l.name)}"></td><td>${esc(l.dept)}</td><td><select data-f="kind"><option${l.kind==='تربية وتعليم'?' selected':''}>تربية وتعليم</option><option${l.kind==='أزهر'?' selected':''}>أزهر</option></select></td><td><select data-f="driverId">${opts(S.drivers,l.driverId,x=>x.id,x=>x.name,'—')}</select></td><td class="muted">${esc(l.note)}</td><td>${S.schools.filter(s=>s.lineId===l.id).length}</td><td><button class="btn sm bad" data-ldel="${esc(l.id)}">حذف</button></td></tr>`).join('')}</table></div><button class="btn sec" id="addl" style="margin-top:8px">إضافة خط</button></div>
+  <div class="card"><h2>السواقين واليومية</h2><div class="wrap"><table class="t"><tr><th>السواق</th><th>اليومية (جنيه)</th><th></th></tr>${S.drivers.map(d=>`<tr data-d="${esc(d.id)}"><td><input data-f="name" value="${esc(d.name)}"></td><td><input data-f="wage" style="width:100px" value="${d.wage||''}"></td><td><button class="btn sm bad" data-ddel="${esc(d.id)}">حذف</button></td></tr>`).join('')}</table></div><button class="btn sec" id="addd" style="margin-top:8px">إضافة سواق</button></div>`;
+  $$('[data-l] [data-f]',root).forEach(i=>i.onchange=()=>{const l=S.lines.find(x=>x.id===i.closest('tr').dataset.l);l[i.dataset.f]=i.value;saveMaster('lines')});
+  $$('[data-d] [data-f]',root).forEach(i=>i.onchange=()=>{const d=S.drivers.find(x=>x.id===i.closest('tr').dataset.d);d[i.dataset.f]=i.dataset.f==='wage'?n0(i.value):i.value.trim();saveMaster('drivers')});
+  $$('[data-ldel]',root).forEach(b=>b.onclick=()=>{if(confirm('حذف الخط؟ المدارس اللي عليه هتبقى من غير خط.')){const id=b.dataset.ldel,depts=new Set();S.lines=S.lines.filter(x=>x.id!==id);S.schools.forEach(s=>{if(s.lineId===id){s.lineId='';depts.add(s.dept)}});saveMaster('lines');depts.forEach(saveSchools);dLines(root)}});
+  $$('[data-ddel]',root).forEach(b=>b.onclick=()=>{const id=b.dataset.ddel;if(S.booklets.some(x=>x.driverId===id&&usedNumbers(x.id).length))return toast('السواق عنده دفاتر عليها أذونات، مينفعش يتحذف');if(confirm('حذف السواق؟ (لو ليه حركة قديمة هيظهر اسمه "—")')){S.drivers=S.drivers.filter(x=>x.id!==id);S.lines.forEach(l=>{if(l.driverId===id)l.driverId=''});S.booklets.filter(x=>x.driverId===id).forEach(x=>DB.delDoc('booklets',x.id));S.booklets=S.booklets.filter(x=>x.driverId!==id);saveMaster('drivers');saveMaster('lines');dLines(root)}});
+  $('#addl').onclick=()=>{const n=(prompt('اسم الخط:')||'').trim();if(!n)return;const dept=(prompt('الإدارة (للعرض):',S.depts[0]?S.depts[0].name:'')||'').trim();S.lines.push({id:'L'+hid(dept+'|'+n),name:n,dept,kind:'تربية وتعليم',driverId:'',note:''});saveMaster('lines');dLines(root)};
+  $('#addd').onclick=()=>{const n=(prompt('اسم السواق:')||'').trim();if(!n)return;if(S.drivers.some(d=>d.name===n))return toast('الاسم موجود');S.drivers.push({id:'R'+hid(n),name:n,wage:0});saveMaster('drivers');dLines(root)};
+}
+function dBooklets(root){
+  root.innerHTML=`<div class="card"><h2>إضافة دفتر</h2><div class="grid"><div><label>السواق</label><select id="bd">${opts(S.drivers,'',x=>x.id,x=>x.name,'اختر')}</select></div><div><label>كود الدفتر (لون/رقم)</label><input id="bc"></div><div><label>من رقم</label><input id="bf" inputmode="numeric"></div><div><label>إلى رقم</label><input id="bt" inputmode="numeric"></div></div><button class="btn" id="badd" style="margin-top:8px">إضافة</button></div>
+  <div class="card"><h2>الدفاتر</h2>${S.booklets.length?`<div class="wrap"><table class="t"><tr><th>السواق</th><th>الدفتر</th><th>من</th><th>إلى</th><th>مستخدم</th><th></th></tr>${S.booklets.map(b=>`<tr><td>${esc(driverName(b.driverId))}</td><td>${esc(b.code)}</td><td>${b.from}</td><td>${b.to}</td><td>${usedNumbers(b.id).length}</td><td>${canDel()?`<button class="btn sm bad" data-bdel="${esc(b.id)}">حذف</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="muted">لسه مفيش دفاتر.</p>'}</div>`;
+  $('#badd').onclick=()=>{const dr=$('#bd').value,code=$('#bc').value.trim(),f=n0($('#bf').value),t=n0($('#bt').value);if(!dr||!code||!f||!t||t<f)return toast('اكمل البيانات (من أقل من إلى)');
+    const ov=S.booklets.find(b=>b.driverId===dr&&!(t<b.from||f>b.to));if(ov&&!confirm('النطاق بيتداخل مع دفتر '+ov.code+' لنفس السواق. تكمل؟'))return;
+    const rec={id:uid(),driverId:dr,code,from:f,to:t,nums:{}};S.booklets.push(rec);DB.putDoc('booklets',rec.id,rec);dBooklets(root)};
+  $$('[data-bdel]',root).forEach(b=>b.onclick=()=>{const id=b.dataset.bdel;if(usedNumbers(id).length)return toast('الدفتر عليه أذونات، مينفعش يتحذف');S.booklets=S.booklets.filter(x=>x.id!==id);DB.delDoc('booklets',id);dBooklets(root)});
+}
+function dPos(root){
+  root.innerHTML=`<div class="card"><h2>إضافة ماكينة</h2><div class="grid"><div><label>كود الماكينة</label><input id="mc"></div><div><label>الخط (اختياري)</label><select id="ml">${opts(S.lines,'',x=>x.id,x=>x.name,'—')}</select></div></div><button class="btn" id="madd" style="margin-top:8px">إضافة</button></div>
+  <div class="card"><h2>الماكينات</h2>${S.pos.length?`<table class="t"><tr><th>الكود</th><th>الخط</th><th></th></tr>${S.pos.map(p=>`<tr><td>${esc(p.code)}</td><td>${esc(lineName(p.lineId))}</td><td><button class="btn sm bad" data-mdel="${esc(p.id)}">حذف</button></td></tr>`).join('')}</table>`:'<p class="muted">لسه مفيش ماكينات.</p>'}</div>`;
+  $('#madd').onclick=()=>{const c=$('#mc').value.trim();if(!c)return toast('اكتب الكود');S.pos.push({id:uid(),code:c,lineId:$('#ml').value});saveMaster('pos');dPos(root)};
+  $$('[data-mdel]',root).forEach(b=>b.onclick=()=>{S.pos=S.pos.filter(x=>x.id!==b.dataset.mdel);saveMaster('pos');dPos(root)});
+}
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function dBackup(root){
+  const local=DB.mode==='local';
+  root.innerHTML=`${importCard()}<div class="card"><h2>استيراد المدارس والخطوط من Excel</h2><p class="muted">استخدم ملف "المدارس والخطوط" (ورقة المدارس + ورقة الخطوط). الاستيراد بيستبدل المدارس والخطوط، والأذونات والتحميلات المسجلة بتفضل. اتأكد إن أسماء الخطوط ما اتغيرتش عن اللي مسجل عليه حركة.</p><input type="file" id="xf" accept=".xlsx,.xls"></div>
+  <div class="card"><h2>البيانات التجريبية</h2><p class="muted">بترفع كشف المدارس والخطوط الأساسي الجاهز في التطبيق (للمخزن الرئيسي: توزيع عشوائي تجريبي على الخطوط)، وبتستبدل المدارس والخطوط الحالية.</p><button class="btn sec" id="sd">رفع البيانات التجريبية</button></div>
+  <div class="card"><h2>نسخة احتياطية</h2><p class="muted">${local?'البيانات محفوظة على المتصفح ده بس.':'بتقرا كل البيانات من السيرفر (قراءات كتير، استخدمها بحساب).'}</p><div class="row"><button class="btn" id="bk">تنزيل نسخة (JSON)</button>${local?'<div><label>استرجاع نسخة</label><input type="file" id="rf" accept=".json"></div>':''}</div></div>
+  ${local?'<div class="card"><h2>إعادة ضبط</h2><button class="btn bad" id="rs">مسح كل البيانات المحلية</button></div>':''}`;
+  bindImport(root);
+  $('#bk').onclick=async()=>{try{download('نسخة-المخزن-'+todayStr()+'.json',new Blob([JSON.stringify(await DB.exportAll())],{type:'application/json'}))}catch(e){reportErr(e)}};
+  const rf=$('#rf');if(rf)rf.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.master||!j.days)throw 0;if(confirm('هيتم استبدال كل البيانات المحلية. تكمل؟')){await DB.restore(j);location.reload()}}catch(x){toast('الملف مش نسخة صالحة')}};
+  const rs=$('#rs');if(rs)rs.onclick=async()=>{if(confirm('هتتمسح كل البيانات المحلية. متأكد؟')){await DB.reset();location.reload()}};
+  $('#sd').onclick=()=>{if(confirm('هيتم استبدال المدارس والخطوط بالبيانات التجريبية. تكمل؟')){const T=P.seed();T.drivers=mergeDrivers(T.drivers);applyMasterToS(T,true);toast('تم رفع البيانات التجريبية');dBackup(root)}};
+  $('#xf').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(typeof XLSX==='undefined')return toast('مكتبة Excel مش متحملة، اتأكد من النت');
+    try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),sh=wb.Sheets['المدارس'];if(!sh)return toast('مفيش ورقة اسمها المدارس');
+      const g=(r,k)=>{k=Object.keys(r).find(x=>x.trim().startsWith(k));return k?r[k]:''};
+      const schools=XLSX.utils.sheet_to_json(sh,{defval:''}).filter(r=>String(g(r,'المدرسة')).trim()).map(r=>({dept:String(g(r,'الإدارة')).trim(),name:String(g(r,'المدرسة')).trim(),stage:String(g(r,'المرحلة')).trim()||'ابتدائى',kind:String(g(r,'الجهة')).trim()==='أزهر'?'أزهر':'تربية وتعليم',wh:String(g(r,'المخزن')).trim(),line:String(g(r,'الخط')).trim(),ord:n0(g(r,'ترتيب')),viaName:String(g(r,'تستلم')).trim(),students:n0(g(r,'عدد الطلاب'))||null,phone:String(g(r,'موبايل')).trim()}));
+      let lines;const ls=wb.Sheets['الخطوط'];
+      if(ls)lines=XLSX.utils.sheet_to_json(ls,{defval:''}).filter(r=>String(g(r,'الخط')).trim()).map(r=>({dept:String(g(r,'الإدارة')).trim(),name:String(g(r,'الخط')).trim(),kind:String(g(r,'الجهة')).trim()==='أزهر'?'أزهر':'تربية وتعليم',driver:String(g(r,'السواق')).trim(),wage:n0(g(r,'اليومية')),note:String(g(r,'ملاحظة')).trim()}));
+      else lines=S.lines.map(l=>({dept:l.dept,name:l.name,kind:l.kind,driver:driverName(l.driverId),note:l.note}));
+      if(!confirm(`هيتم استيراد ${schools.length} صف مدرسة و${lines.length} خط. تكمل؟`))return;
+      const T={drivers:mergeDrivers([])};buildMaster(T,schools,lines);applyMasterToS(T,true);toast('تم الاستيراد');dBackup(root)}catch(x){console.error(x);toast('الملف مش بالشكل المطلوب')}};
+}
+const mergeDrivers=base=>{const m=[...S.drivers.map(d=>({...d}))];base.forEach(d=>{if(!m.some(x=>x.name===d.name))m.push(d)});return m};
+async function dStaff(root){
+  root.innerHTML='<div class="card">جاري التحميل...</div>';
+  let list=[];try{list=await DB.listStaff()}catch(e){reportErr(e)}
+  root.innerHTML=`<div class="card"><h2>إضافة موظف</h2><div class="grid"><div><label>إيميل جوجل</label><input id="se" type="email" dir="ltr"></div><div><label>الاسم</label><input id="sn"></div><div><label>الدور</label><select id="sr"><option value="staff">موظف</option><option value="owner">مالك</option></select></div></div><button class="btn" id="sadd" style="margin-top:8px">إضافة</button></div>
+  <div class="card"><h2>الموظفين</h2>${list.length?`<table class="t"><tr><th>الإيميل</th><th>الاسم</th><th>الدور</th><th>مفعّل</th></tr>${list.map(s=>`<tr><td dir="ltr">${esc(s.email)}</td><td>${esc(s.name)}</td><td>${s.role==='owner'?'مالك':'موظف'}</td><td><input type="checkbox" data-sa="${esc(s.email)}" style="width:auto"${s.active?' checked':''}></td></tr>`).join('')}</table>`:'<p class="muted">لسه مفيش موظفين.</p>'}</div>`;
+  $('#sadd').onclick=async()=>{const e=$('#se').value.trim().toLowerCase(),n=$('#sn').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)||!n)return toast('اكتب إيميل واسم');try{await DB.putStaff(e,{name:n,role:$('#sr').value,active:true});dStaff(root)}catch(x){reportErr(x)}};
+  $$('[data-sa]',root).forEach(c=>c.onchange=async()=>{const s=list.find(x=>x.email===c.dataset.sa);try{await DB.putStaff(s.email,{name:s.name,role:s.role,active:c.checked});s.active=c.checked}catch(x){reportErr(x);c.checked=!c.checked}});
+}
+async function dLog(root){
+  root.innerHTML='<div class="card">جاري التحميل...</div>';
+  let list=[];try{list=await DB.fetchLog()}catch(e){reportErr(e)}
+  root.innerHTML=`<div class="card"><h2>آخر ١٠٠ تعديل أو حذف</h2>${list.length?`<div class="wrap"><table class="t"><tr><th>الوقت</th><th>العملية</th><th>النوع</th><th>بواسطة</th><th>قبل التعديل</th></tr>${list.map(x=>`<tr><td>${esc(new Date(x.at).toLocaleString('ar-EG'))}</td><td>${x.action==='delete'?'حذف':'تعديل'}</td><td>${esc(x.col)}</td><td>${esc(x.by||x.byId)}</td><td class="muted" style="max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(x.before)}">${esc(x.before)}</td></tr>`).join('')}</table></div>`:'<p class="muted">لا يوجد.</p>'}</div>`;
+}
+
+
+/* ---------- المخزون والتوريد ---------- */
+ctx.rf={};ctx.bal=null;
+function viewStock(){
+  const d=ctx.date,rf=ctx.rf,ed=rf.editId?S.receipts.find(x=>x.id===rf.editId):null;
+  const list=S.receipts.slice().sort((a,b)=>String(a.no).localeCompare(String(b.no),'en',{numeric:true})).map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(r.source||'')}</td><td>${esc(qtyStr(r.qty))}</td><td>${P.mainQty(r.qty)}</td><td class="muted">${esc(r.by||'')}</td><td><button class="btn sm sec" data-red="${esc(r.id)}">تعديل</button>${delBtn('data-rdel',r.id)}</td></tr>`).join('');
+  const b=ctx.bal;
+  let bal='<p class="muted">الرصيد = كل التوريد − كل التحميل + المرتجع. بيتحسب من السيرفر عند الضغط، فمش بيستهلك قراءات كل مرة.</p>';
+  if(b){
+    const dups=Object.entries(b.dups).filter(x=>x[1]>1).map(x=>x[0]);
+    bal=`<div class="wrap"><table class="t"><tr><th>الصنف</th><th>توريد</th><th>تحميل</th><th>مرتجع</th><th>الرصيد</th></tr>${ITEMS.map(i=>`<tr><td>${esc(i.name)}</td><td>${b.rec[i.id]||0}</td><td>${b.load[i.id]||0}</td><td>${b.ret[i.id]||0}</td><td class="${(b.rec[i.id]||0)-(b.load[i.id]||0)+(b.ret[i.id]||0)<0?'red':'grn'}">${(b.rec[i.id]||0)-(b.load[i.id]||0)+(b.ret[i.id]||0)}</td></tr>`).join('')}</table></div>
+    <p class="muted">محسوب ${esc(new Date(b.at).toLocaleTimeString('ar-EG'))} | ${b.n} إذن توريد${dups.length?` | <span class="red">أرقام توريد مكررة: ${esc(dups.join('، '))}</span>`:''}</p>`;
+  }
+  app.innerHTML=`<div class="card"><h2>${ed?'تعديل توريد':'تسجيل توريد'} - ${esc(d)}</h2>
+  <div class="grid"><div><label>رقم إذن التوريد</label><input id="rn" class="big" value="${esc(ed?ed.no:(rf.no||''))}"></div><div><label>المورد / المصدر</label><input id="rs" list="srcs" value="${esc(ed?ed.source:(rf.source||''))}" placeholder="المخزن الرئيسي، اسم المصنع..."><datalist id="srcs"><option value="المخزن الرئيسي">${[...new Set(((ctx.bal&&ctx.bal.list)||[]).map(x=>x.source).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div><div><label>عينات (كراتين)</label><input id="rsm" inputmode="numeric" value="${ed&&ed.samples?ed.samples:''}"></div></div>
+  <h2 style="margin-top:12px">الكميات</h2><div class="grid" id="rq">${qtyInputs(ed&&ed.qty)}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="rsave">${ed?'حفظ التعديل':'حفظ التوريد'}</button>${ed?'<button class="btn sec" id="rcancel">إلغاء</button>':''}</div></div>
+  <div class="card"><h2>توريد يوم ${esc(d)}</h2>${list?`<div class="wrap"><table class="t"><tr><th>رقم الإذن</th><th>المصدر</th><th>الكميات</th><th>سادة</th><th>سجّله</th><th></th></tr>${list}</table></div>`:'<p class="muted">لا يوجد توريد في اليوم ده.</p>'}</div>
+  <div class="card"><h2>رصيد المخزن</h2>${bal}<div class="row noprint" style="margin-top:8px"><button class="btn sec" id="rbal">احسب الرصيد وسجل التوريد</button></div></div>${b&&b.list?`<div class="card"><h2>سجل التوريد بأرقام الأذونات (${b.list.length})</h2><div class="wrap"><table class="t"><tr><th>التاريخ</th><th>رقم الإذن</th><th>المورد</th><th>الكميات</th><th>عينات</th></tr>${b.list.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.no)}</td><td>${esc(r.source||'')}</td><td>${esc(qtyStr(r.qty))}</td><td>${r.samples||''}</td></tr>`).join('')}</table></div></div>`:''}`;
+  $('#rsave').onclick=()=>{
+    const no=$('#rn').value.trim(),q=readQty($('#rq'));
+    if(!no)return toast('اكتب رقم إذن التوريد');if(!cart(q))return toast('اكتب الكميات');
+    const src=$('#rs').value.trim();
+    if(S.receipts.some(x=>x.id!==(ed&&ed.id)&&String(x.no)===no&&(x.source||'')===src)&&!confirm('رقم التوريد ده متسجل النهارده من نفس المصدر. تحفظ؟'))return;
+    put('receipts',{...(ed||{}),id:ed?ed.id:uid(),date:ed?ed.date:d,no,source:src,qty:q,samples:n0($('#rsm').value)});ctx.rf={source:src};ctx.bal=null;toast('اتحفظ التوريد');viewStock()};
+  const c=$('#rcancel');if(c)c.onclick=()=>{ctx.rf={};viewStock()};
+  $$('[data-red]').forEach(x=>x.onclick=()=>{ctx.rf={editId:x.dataset.red};viewStock();window.scrollTo(0,0)});
+  $$('[data-rdel]').forEach(x=>x.onclick=()=>{if(confirm('حذف التوريد؟')){del('receipts',x.dataset.rdel);ctx.bal=null;viewStock()}});
+  $('#rbal').onclick=async()=>{
+    $('#rbal').textContent='جاري الحساب...';
+    try{const [r,l,t]=await Promise.all([DB.fetchRange('receipts','0000-01-01','9999-12-31'),DB.fetchRange('loads','0000-01-01','9999-12-31'),DB.fetchRange('returns','0000-01-01','9999-12-31')]);
+      const dups={};r.forEach(x=>{const k=(x.source||'')+'|'+x.no;dups[k]=(dups[k]||0)+1});
+      ctx.bal={list:r.slice().sort((a,b)=>a.date.localeCompare(b.date)||String(a.no).localeCompare(String(b.no),'en',{numeric:true})),rec:sumQty(r),load:sumQty(l),ret:sumQty(t),n:r.length,dups:Object.fromEntries(Object.entries(dups).map(([k,v])=>[k.replace('|',' / '),v])),at:Date.now()};viewStock()}catch(e){reportErr(e);viewStock()}};
+}
+
+/* ---------- الدخول والتشغيل ---------- */
+const app=document.getElementById('app');
+const routes={drafts:viewDrafts,reports:viewReports,match:viewMatch,stock:viewStock,home:viewHome,load:viewLoad,permits:viewPermits,close:viewClose,review:viewReview,data:viewData};
+function go(){if(!started)return;const r=(location.hash.replace('#/','')||'home');$$('nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r));const mo=$('#more');mo.classList.remove('open');$('#morebtn').classList.toggle('on',!!$('#more a.on'));const bk=$('#back');if(bk){bk.style.display=r==='home'?'none':'inline-flex';bk.onclick=()=>{if(history.length>1)history.back();else location.hash='#/home'}};const m=$('main');m.style.animation='none';void m.offsetWidth;m.style.animation='';(routes[r]||viewHome)()}
+let started=false;
+function renderWho(){const w=$('#who');if(DB.mode==='firebase'){w.innerHTML=`<span>${esc(DB.user.name)}${DB.user.owner?' (مالك)':''}</span><button class="btn sm sec" id="so">خروج</button>`;$('#so').onclick=async()=>{await DB.signOut();location.reload()}}else w.innerHTML='<span>وضع تجريبي محلي</span>'}
+function startApp(){
+  if(started)return;started=true;
+  DB.start(handlers);DB.setDay(ctx.date);renderWho();updSync();
+  if(DB.mode==='local'&&!S.depts.length){applyMasterToS(P.seed(),true)}
+  go();
+}
+const LOGO='<div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>';
+const msgCard=(t,btn)=>{app.innerHTML=`<div class="card login">${LOGO}<h2>مخزن البسكوت</h2><p class="muted" style="font-size:14px">${t}</p>${btn||''}</div>`};
+async function boot(){
+  document.title=P.title;{const h=$('.brand h1');if(h)h.innerHTML=esc(P.title)+'<small>'+esc(P.sub)+'</small>'}
+  $('#morebtn').onclick=e=>{e.preventDefault();$('#more').classList.toggle('open')};document.addEventListener('click',e=>{if(!e.target.closest('#nav'))$('#more').classList.remove('open')});
+  window.addEventListener('hashchange',()=>{ctx.pf={};ctx.lf={};go()});
+  $('#gdate').value=ctx.date;$('#gdate').onchange=e=>{ctx.date=e.target.value||todayStr();ctx.pf={};ctx.rev=null;COLS.forEach(k=>S[k]=[]);S.drafts=[];if(started)DB.setDay(ctx.date);go()};
+  if(!FB_ON){DB=makeLocal();startApp();return}
+  msgCard('جاري التحميل...');
+  try{DB=await makeFirebase()}catch(e){console.error(e);msgCard('تعذر تحميل Firebase. اتأكد من النت وإعدادات config.js.');return}
+  DB.onAuth(async u=>{
+    if(!u){msgCard('سجّل الدخول بحساب جوجل للمتابعة.','<button class="btn" id="lg">الدخول بحساب جوجل</button>');$('#lg').onclick=async()=>{try{await DB.signIn()}catch(e){toast('تعذر تسجيل الدخول: '+(e.code||e.message))}};return}
+    const r=await DB.authorize(u);
+    if(!r.ok){msgCard(`الحساب ${esc(u.email)} مش مصرّح له بالدخول. اطلب من المالك يضيفه في الموظفين.`,'<button class="btn sec" id="lo">تسجيل خروج</button>');$('#lo').onclick=async()=>{await DB.signOut();location.reload()};return}
+    startApp();
+  });
+}
+boot();
+
+</script>
+</body>
+</html>
