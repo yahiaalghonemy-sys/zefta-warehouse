@@ -809,7 +809,8 @@ const dQty=r=>{const [,, ,s40,oth,s108]=r,m=S.settings.mainPacks||120,k=S.settin
   const q={};const a=Math.round(s40/m*100)/100,b=Math.round(oth/m*100)/100,c=Math.round(s108/k*100)/100;if(a)q.i1=a;if(b)q.io=b;if(c)q.i108=c;return q};
 
 // قراءة رقم الإذن (الأحمر المطبوع) من صورة بالكاميرا — Tesseract.js بيتحمل مرة ويتخزن في المتصفح
-function loadTess(){return window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('تعذر تحميل مكتبة القراءة'));document.head.appendChild(sc)})}
+function loadTess(){if(window.Tesseract)return Promise.resolve();const one=u=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=()=>{sc.remove();no(new Error('تعذر تحميل مكتبة القراءة من '+new URL(u).host))};document.head.appendChild(sc)});
+  return one('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js').catch(()=>one('https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'))}
 async function ocrRed(src,sw,sh){
   const W=1000,k=Math.min(1,W/sw),w=Math.round(sw*k),h=Math.round(sh*k);
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(src,0,0,w,h);
@@ -824,12 +825,11 @@ async function ocrRed(src,sw,sh){
 async function readPermitNo(file){const bmp=await createImageBitmap(file);return ocrRed(bmp,bmp.width,bmp.height)}
 // قراءة مباشرة والكاميرا مفتوحة: بنقرا كل لقطة، والأمين يدوس «تأكيد» لما الرقم يطلع صح
 function scanPermit(onOk){
-  const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column';
-  ov.innerHTML=`<video playsinline muted autoplay style="flex:1;min-height:0;width:100%;object-fit:cover"></video>
-  <div style="position:absolute;top:8%;left:12%;right:4%;height:36%;border:2px dashed #ffd24d;border-radius:12px;pointer-events:none"></div>
-  <div style="position:absolute;top:0;left:0;right:0;padding:10px;color:#fff;text-align:center;background:rgba(0,0,0,.45);font-size:14px">وجّه الرقم الأحمر جوه الإطار الأصفر وثبّت الموبايل</div>
-  <div style="background:#111;color:#fff;padding:12px;text-align:center"><div id="sc-no" style="font-size:34px;font-weight:800;letter-spacing:3px;min-height:46px">…</div><div id="sc-st" style="font-size:12px;opacity:.7;min-height:18px">بحمّل القراءة…</div>
-  <div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button class="btn" id="sc-ok" disabled>تأكيد الرقم</button><button class="btn sec" id="sc-x">إلغاء</button></div></div>`;
+  const ov=document.createElement('div');ov.style.cssText='position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:99999;background:#000;overflow:hidden';
+  ov.innerHTML=`<video playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+  <div style="position:absolute;top:22%;left:8%;right:8%;height:30%;border:2px dashed #ffd24d;border-radius:12px;pointer-events:none"></div>
+  <div style="position:absolute;top:0;left:0;right:0;padding:10px 10px 8px;color:#fff;text-align:center;background:rgba(0,0,0,.7)"><div style="font-size:13px">وجّه الرقم الأحمر جوه الإطار الأصفر وثبّت الموبايل</div><div id="sc-no" style="font-size:34px;font-weight:800;letter-spacing:3px;min-height:46px;direction:ltr">…</div><div id="sc-st" style="font-size:13px;min-height:18px">بحمّل القراءة…</div></div>
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 12px calc(18px + env(safe-area-inset-bottom));background:rgba(0,0,0,.7);display:flex;gap:10px;justify-content:center"><button class="btn" id="sc-ok" disabled style="min-width:140px">تأكيد الرقم</button><button class="btn sec" id="sc-x">إلغاء</button></div>`;
   document.body.appendChild(ov);
   const v=ov.querySelector('video'),no=ov.querySelector('#sc-no'),st=ov.querySelector('#sc-st'),ok=ov.querySelector('#sc-ok');
   let stream,alive=true,cur=null,last=null,busy=false,timer=null;
@@ -839,13 +839,14 @@ function scanPermit(onOk){
   (async()=>{
     try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});v.srcObject=stream;await v.play()}
     catch(e){st.textContent='الكاميرا مش متاحة: '+(e&&e.message||e);return}
-    try{await loadTess();await ocrRed(document.createElement('canvas'),10,10).catch(()=>{});}catch(e){st.textContent='محتاج نت أول مرة لتحميل القراءة';return}
-    st.textContent='بقرا…';
+    st.textContent='الكاميرا شغالة — بحمّل مكتبة القراءة (محتاج نت أول مرة)…';
+    try{await loadTess();st.textContent='بحمّل ملفات القراءة…';await ocrRed(document.createElement('canvas'),10,10)}catch(e){st.textContent='فشل تحميل القراءة: '+(e&&e.message||e)+' — جرّب نت تاني';return}
+    st.textContent='بقرا… (الكاميرا شغالة)';
     timer=setInterval(async()=>{if(!alive||busy||!v.videoWidth)return;busy=true;
       try{const n=await ocrRed(v,v.videoWidth,v.videoHeight);if(!alive)return;
         if(n){no.textContent=n;cur=n;ok.disabled=false;st.textContent=(n===last?'ثابت ✓ ':'')+'لو الرقم صح دوس تأكيد';last=n}
         else{st.textContent='مش لاقي رقم أحمر — قرّب أو ثبّت';last=null}}
-      catch(e){}finally{busy=false}},350);
+      catch(e){st.textContent='خطأ في القراءة: '+(e&&e.message||e)}finally{busy=false}},350);
   })();
 }
 function putDraft(o){const i=S.drafts.findIndex(x=>x.id===o.id);stamp(o);if(i>=0)S.drafts[i]=o;else S.drafts.push(o);DB.putDoc('permits',o.id,o)}
