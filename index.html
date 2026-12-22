@@ -60,6 +60,26 @@ table.t td input,table.t td select{padding:5px 8px;font-size:13px;min-height:36p
 .pill{display:inline-block;padding:2px 11px;border-radius:20px;font-size:12px;font-weight:800;color:#fff;background:#8a9694}
 .pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
 header .pill{background:#ece8dd;color:var(--mu)}header .pill.ok{background:var(--okbg);color:var(--ok)}header .pill.warn{background:var(--warnbg);color:var(--warn)}header .pill.bad{background:var(--badbg);color:var(--bad)}
+/* شاشة المسودات */
+.dc{padding:0;overflow:hidden}
+.dc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 10px;background:linear-gradient(180deg,var(--p3),transparent)}
+.dc-h h2{margin:0 0 2px;font-size:19px}.dc-b{text-align:center;background:var(--p);color:#fff;border-radius:14px;padding:6px 14px;min-width:62px}.dc-b b{display:block;font-size:22px;line-height:1.1}.dc-b span{font-size:11px;opacity:.8}
+.dc-n{margin:0 18px 10px;padding:8px 12px;border-radius:12px;background:var(--acc2);color:var(--warn);font-size:13px;font-weight:700}.dc-n b{font-size:15px;color:var(--p)}.dc-n.dim{background:var(--p3);color:var(--mu)}
+.dr{margin:0 12px 12px;padding:12px;border:1px solid var(--bd);border-right:5px solid var(--acc);border-radius:16px;background:#fff;box-shadow:0 6px 16px -12px rgba(16,32,31,.35)}
+.dr-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}.dr-n{flex:1;font-weight:800;color:var(--ink);line-height:1.4}
+.chip{background:var(--p3);color:var(--p);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.ib{border:1px solid var(--bd);background:#fff;color:var(--mu);border-radius:12px;min-width:42px;min-height:42px;font-size:18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.ib:hover{background:var(--p3);color:var(--p)}.ib.dx:hover{background:var(--badbg);color:var(--bad);border-color:#f2c4bc}
+.dr-q{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.qf{display:flex;flex-direction:column;gap:3px;background:var(--p3);border-radius:12px;padding:6px 10px}.qf span{font-size:11px;font-weight:800;color:var(--p2)}
+.qf input{border:0;background:transparent;font:inherit;font-size:19px;font-weight:800;color:var(--p);width:100%;padding:0;min-height:28px;outline:none;text-align:right}
+.qf.z{background:#f4f4f1}.qf.z span{color:var(--mu)}.qf.z input{color:#a3acaa}
+.dr-a{display:flex;gap:8px;align-items:center}
+.pnw{flex:1;display:flex;align-items:center;gap:6px;border:2px solid var(--bd);border-radius:14px;padding:3px 4px 3px 10px;background:#fff;transition:.15s}.pnw:focus-within{border-color:var(--p2);box-shadow:0 0 0 4px rgba(15,118,110,.15)}
+.pn{flex:1;min-width:90px;width:100%;border:0;outline:none;background:transparent;font:inherit;font-size:22px;font-weight:800;letter-spacing:1px;color:var(--ink);padding:6px 4px;direction:ltr;text-align:right}
+.pn.sg{color:var(--p2);font-style:italic;opacity:.75}.pn.sg::selection{background:var(--acc2)}
+.pnw .ib{border:0;background:var(--p3);min-height:38px;min-width:38px}
+.dr-a .btn{white-space:nowrap;padding:8px 16px}.pnw{min-width:0}.dr-a .ib.sp{flex:none}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .tile{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;box-shadow:var(--sh);color:var(--mu);font-size:13px;font-weight:700}
 .tile b{display:block;font-size:28px;line-height:1.15;color:var(--p);font-weight:800}
@@ -887,11 +907,14 @@ function viewDrafts(){
   const cs=(l,k)=>l.reduce((a,x)=>a+((x.qty||{})[k]||0),0);
   const by={};open.forEach(x=>(by[x.driverId||'']=by[x.driverId||'']||[]).push(x));
   const drs=Object.keys(by).sort((a,b)=>driverName(a).localeCompare(driverName(b),'ar'));
-  const card=drs.map(dr=>`<div class="card"><h2>${esc(dr?driverName(dr):'بدون سواق')}</h2><div class="muted" style="margin:-6px 0 8px">${dr?esc([...new Set(by[dr].map(x=>lineName((schoolById(x.schoolId)||{}).lineId)))].join('، ')):'المدرسة من غير خط'}</div>
-  <div class="wrap"><table class="t"><tr><th>المدرسة</th><th>ماكينة</th><th>40</th><th>أخرى</th><th>108</th><th>رقم الإذن</th><th></th></tr>${by[dr].sort((a,b)=>a.id.localeCompare(b.id)).map(x=>{const q=x.qty||{};return`<tr data-id="${esc(x.id)}"><td>${esc(schoolLabel(schoolById(x.schoolId)))}</td><td>${esc(x.dpos||'')}</td>
-  ${['i1','io','i108'].map(k=>`<td><input class="qn" data-q="${k}" type="number" min="0" step="any" inputmode="decimal" value="${q[k]||''}" style="width:62px;min-height:36px;padding:2px 6px"></td>`).join('')}
-  <td style="white-space:nowrap"><input class="pn" type="number" inputmode="numeric" placeholder="رقم" style="width:92px;min-height:36px;padding:2px 6px"> <button class="btn sec sm cm" title="صوّر الإذن">📷</button></td>
-  <td style="white-space:nowrap"><button class="btn sm cf">تأكيد</button> <button class="btn sec sm sp" title="إذن تاني لنفس المدرسة">+</button> <button class="btn sec sm dx" title="مش اتصرف">×</button></td></tr>`}).join('')}</table></div></div>`).join('');
+  const baseNo=dr=>{if(ctx.lastNo&&ctx.lastNo[dr]!=null)return ctx.lastNo[dr];const l=S.permits.filter(p=>p.src==='dash'&&p.driverId===dr&&!p.void&&p.no>0).sort((a,b)=>(a.date<b.date?-1:a.date>b.date?1:a.no-b.no));return l.length?l[l.length-1].no:null};
+  const LAB={i1:'سادة 40',io:'أخرى',i108:'سادة 108'};
+  const card=drs.map(dr=>{const rows=by[dr].sort((a,b)=>a.id.localeCompare(b.id)),bn=baseNo(dr),tot=rows.length;
+  return`<div class="card dc" data-dr="${esc(dr)}"><div class="dc-h"><div><h2>${esc(dr?driverName(dr):'بدون سواق')}</h2><div class="muted">${dr?esc([...new Set(rows.map(x=>lineName((schoolById(x.schoolId)||{}).lineId)))].join('، ')):'المدرسة من غير خط'}</div></div><div class="dc-b"><b>${tot}</b><span>متبقي</span></div></div>
+  ${bn!=null?`<div class="dc-n">آخر رقم إذن للسواق: <b>${bn}</b> — الرقم الجاي المقترح <b>${bn+1}</b></div>`:`<div class="dc-n dim">اكتب رقم أول إذن للسواق، والباقي بيتقترح بالترتيب</div>`}
+  ${rows.map((x,ix)=>{const q=x.qty||{};return`<div class="dr" data-id="${esc(x.id)}"><div class="dr-h"><div class="dr-n">${esc(schoolLabel(schoolById(x.schoolId)))}</div>${x.dpos?`<span class="chip">ماكينة ${esc(x.dpos)}</span>`:''}<button class="ib dx" title="مش اتصرف">×</button></div>
+  <div class="dr-q">${['i1','io','i108'].map(k=>`<label class="qf${q[k]?'':' z'}"><span>${LAB[k]}</span><input class="qn" data-q="${k}" type="number" min="0" step="any" inputmode="decimal" value="${q[k]||''}"></label>`).join('')}</div>
+  <div class="dr-a"><div class="pnw"><input class="pn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done" placeholder="رقم الإذن"><button class="ib cm" title="صوّر الإذن">📷</button></div><button class="btn cf">تأكيد ↵</button><button class="ib sp" title="إذن تاني لنفس المدرسة">+</button></div></div>`}).join('')}</div>`}).join('');
   const unm=(ctx.dunm||[]).length?`<div class="card"><h2>مدارس لسه مش مربوطة (${ctx.dunm.length})</h2><p class="muted">أول مرة بس: اختر المدرسة المناسبة لكل اسم من الداشبورد واحفظ الربط. بعد كده بتتعرف تلقائي بكود المدرسة.</p>
   ${ctx.dunm.map((u,i)=>`<div class="row" style="align-items:center;margin:6px 0"><div style="flex:1;min-width:210px"><b>${esc(u.name)}</b><div class="muted">${esc(u.code)} • ماكينة ${esc(u.pos)} • ${esc(Object.entries(u.q).map(([k,v])=>v+' '+((ITEMS.find(z=>z.id===k)||{}).short||k)).join('، '))}</div></div>
   <select data-um="${i}" style="flex:1;min-width:200px">${opts(S.schools.filter(s=>!s.dcode).sort((a,b)=>a.name.localeCompare(b.name,'ar')),u.sug||'',x=>x.id,x=>schoolLabel(x),'— اختر —')}</select></div>`).join('')}
@@ -899,20 +922,27 @@ function viewDrafts(){
   app.innerHTML=`<div class="card"><h2>مسودات الداشبورد</h2><p class="muted" style="margin:0 0 8px">الكميات اللي اتقرت على الماكينات النهارده، جاهزة بالمدرسة والسواق. اكتب رقم الإذن الورقي واضغط تأكيد.</p>
   <div class="tiles"><div class="tile"><b>${open.length}</b><span>مسودة</span></div><div class="tile"><b>${done.length}</b><span>اتأكدت</span></div><div class="tile"><b>${fmtN(cs(open,'i1'))}</b><span>سادة 40 (كرتونة)</span></div><div class="tile"><b>${fmtN(cs(open,'i108'))}</b><span>سادة 108 (كرتونة)</span></div></div>
   <p class="muted" style="margin:10px 0 0">${pay?'آخر قراءة للداشبورد: '+new Date(pay.at).toLocaleTimeString('ar-EG'):'مفيش قراءة لليوم ده لسه. اطلب من Claude «حدّث الداشبورد».'}</p></div>${unm}${card||(pay?'<div class="card"><p class="muted" style="margin:0">مفيش مسودات مفتوحة.</p></div>':'')}`;
-  $$('tr[data-id]').forEach(tr=>{const x=S.drafts.find(z=>z.id===tr.dataset.id);if(!x)return;
+  $$('.dr').forEach(tr=>{const x=S.drafts.find(z=>z.id===tr.dataset.id);if(!x)return;
     const rd=()=>{const q={};$$('[data-q]',tr).forEach(i=>{const n=Number(i.value);if(n>0)q[i.dataset.q]=n});return q};
-    $$('[data-q]',tr).forEach(i=>i.onchange=()=>{x.qty=rd();x.edited=true;if(P.pos.length>1){const m=S.settings.mainPacks||120;x.posB=null;x.posM=null}putDraft(x)});
-    $('.cf',tr).onclick=()=>{const no=toN($('.pn',tr).value);if(!isFinite(no)||no<=0||Math.floor(no)!==no)return toast('اكتب رقم الإذن');
+    const pn=$('.pn',tr);pn.addEventListener('input',()=>pn.classList.remove('sg'));
+    $$('[data-q]',tr).forEach(i=>i.onchange=()=>{x.qty=rd();x.edited=true;if(P.pos.length>1){x.posB=null;x.posM=null}putDraft(x);i.closest('.qf').classList.toggle('z',!i.value)});
+    const confirmRow=()=>{const no=toN(pn.value);if(!isFinite(no)||no<=0||Math.floor(no)!==no)return toast('اكتب رقم الإذن');
       const q=rd();if(!P.hasMain(q))return toast(P.mainMsg);
       if(!x.driverId)return toast('المدرسة دي من غير سواق — اربط الخط بسواق الأول');
       const dup=S.permits.find(p=>p.id!==x.id&&!p.bookletId&&p.driverId===x.driverId&&p.no===no);if(dup)return toast('الرقم '+no+' متسجل قبل كده لنفس السواق');
       const rec={...x,qty:q,no,draft:false,edited:undefined};delete rec.draft;delete rec.edited;delete rec.dismissed;
       S.drafts=S.drafts.filter(z=>z.id!==x.id);put('permits',rec);
+      ctx.lastNo=ctx.lastNo||{};ctx.lastNo[x.driverId]=no;ctx.focusDr=x.driverId;
       const sc=schoolById(rec.schoolId),dd=sc&&S.depts.find(z=>z.name===sc.dept);if(dd){const arr=((S.stats[sc.id]||[]).concat(P.mainQty(rec.qty))).slice(-12);S.stats[sc.id]=arr;DB.stat(dd.id,sc.id,arr)}
       toast('اتأكد الإذن '+no);viewDrafts()};
-    $('.cm',tr).onclick=()=>scanPermit(n=>{$('.pn',tr).value=n;toast('الرقم '+n+' — راجعه واضغط تأكيد');$('.pn',tr).focus()});
+    $('.cf',tr).onclick=confirmRow;
+    pn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();confirmRow()}});
+    $('.cm',tr).onclick=()=>scanPermit(n=>{pn.value=n;pn.classList.remove('sg');toast('الرقم '+n+' — راجعه واضغط تأكيد');pn.focus()});
     $('.sp',tr).onclick=()=>{let n=2;while(S.drafts.some(z=>z.id===x.id.replace(/-\d+$/,'')+'-'+n))n++;const base=x.id.replace(/-\d+$/,'');putDraft({...x,id:base+'-'+n,qty:{},dq:{},edited:true,dpos:x.dpos});viewDrafts()};
     $('.dx',tr).onclick=()=>{if(!confirm('المدرسة دي ما اتصرفلهاش؟ هتتشال من المسودات.'))return;x.dismissed=true;putDraft(x);viewDrafts()}});
+  // اقتراح الرقم الجاي: أول صف مفتوح عند كل سواق ياخد آخر رقم + 1
+  $$('.dc').forEach(c=>{const dr=c.dataset.dr,bn=baseNo(dr);const first=$('.dr .pn',c);if(first&&bn!=null&&!first.value){first.value=bn+1;first.classList.add('sg')}});
+  if(ctx.focusDr!=null){const c=$$('.dc').find(z=>z.dataset.dr===ctx.focusDr);ctx.focusDr=null;const f=c&&$('.dr .pn',c);if(f){f.focus({preventScroll:true});f.select&&f.select();f.closest('.dr').scrollIntoView({block:'center',behavior:'smooth'})}}
   const sv=$('#umsave');if(sv)sv.onclick=()=>{let n=0;$$('[data-um]').forEach(sel=>{if(!sel.value)return;const u=ctx.dunm[Number(sel.dataset.um)],s=schoolById(sel.value);if(!u||!s||s.dcode)return;
       if(S.schools.some(z=>z.dcode===u.code))return;s.dcode=u.code;saveSchools(s.dept);n++});
     toast('اتربط '+n+' مدرسة');const r=dashProcess();viewDrafts();if(r.made)toast('اتعملت '+r.made+' مسودة')};
