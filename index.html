@@ -810,16 +810,43 @@ const dQty=r=>{const [,, ,s40,oth,s108]=r,m=S.settings.mainPacks||120,k=S.settin
 
 // قراءة رقم الإذن (الأحمر المطبوع) من صورة بالكاميرا — Tesseract.js بيتحمل مرة ويتخزن في المتصفح
 function loadTess(){return window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('تعذر تحميل مكتبة القراءة'));document.head.appendChild(sc)})}
-async function readPermitNo(file){
-  const bmp=await createImageBitmap(file),W=1400,k=Math.min(1,W/bmp.width),w=Math.round(bmp.width*k),h=Math.round(bmp.height*k);
-  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.drawImage(bmp,0,0,w,h);
+async function ocrRed(src,sw,sh){
+  const W=1000,k=Math.min(1,W/sw),w=Math.round(sw*k),h=Math.round(sh*k);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(src,0,0,w,h);
   const x0=Math.round(w*.2),y0=Math.round(h*.1),cw=Math.round(w*.75),ch=Math.round(h*.5),d=cx.getImageData(x0,y0,cw,ch),a=d.data;
-  for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2],red=r-Math.max(g,b)>60;const v=red?0:255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}
+  for(let i=0;i<a.length;i+=4){const red=a[i]-Math.max(a[i+1],a[i+2])>60;const v=red?0:255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}
   const o=document.createElement('canvas');o.width=cw;o.height=ch;o.getContext('2d').putImageData(d,0,0);
   await loadTess();
   if(!ctx.tw){ctx.tw=await Tesseract.createWorker('eng');await ctx.tw.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'6'})}
   const r=await ctx.tw.recognize(o),m=(r.data.text||'').match(/\d{4,8}/g);
   if(!m)return null;m.sort((x,y)=>y.length-x.length);return String(Number(m[0]));
+}
+async function readPermitNo(file){const bmp=await createImageBitmap(file);return ocrRed(bmp,bmp.width,bmp.height)}
+// قراءة مباشرة والكاميرا مفتوحة: بنقرا كل لقطة، والأمين يدوس «تأكيد» لما الرقم يطلع صح
+function scanPermit(onOk){
+  const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column';
+  ov.innerHTML=`<video playsinline muted autoplay style="flex:1;min-height:0;width:100%;object-fit:cover"></video>
+  <div style="position:absolute;top:8%;left:12%;right:4%;height:36%;border:2px dashed #ffd24d;border-radius:12px;pointer-events:none"></div>
+  <div style="position:absolute;top:0;left:0;right:0;padding:10px;color:#fff;text-align:center;background:rgba(0,0,0,.45);font-size:14px">وجّه الرقم الأحمر جوه الإطار الأصفر وثبّت الموبايل</div>
+  <div style="background:#111;color:#fff;padding:12px;text-align:center"><div id="sc-no" style="font-size:34px;font-weight:800;letter-spacing:3px;min-height:46px">…</div><div id="sc-st" style="font-size:12px;opacity:.7;min-height:18px">بحمّل القراءة…</div>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button class="btn" id="sc-ok" disabled>تأكيد الرقم</button><button class="btn sec" id="sc-x">إلغاء</button></div></div>`;
+  document.body.appendChild(ov);
+  const v=ov.querySelector('video'),no=ov.querySelector('#sc-no'),st=ov.querySelector('#sc-st'),ok=ov.querySelector('#sc-ok');
+  let stream,alive=true,cur=null,last=null,busy=false,timer=null;
+  const close=()=>{alive=false;clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());ov.remove()};
+  ov.querySelector('#sc-x').onclick=close;
+  ok.onclick=()=>{if(cur){const n=cur;close();onOk(n)}};
+  (async()=>{
+    try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});v.srcObject=stream;await v.play()}
+    catch(e){st.textContent='الكاميرا مش متاحة: '+(e&&e.message||e);return}
+    try{await loadTess();await ocrRed(document.createElement('canvas'),10,10).catch(()=>{});}catch(e){st.textContent='محتاج نت أول مرة لتحميل القراءة';return}
+    st.textContent='بقرا…';
+    timer=setInterval(async()=>{if(!alive||busy||!v.videoWidth)return;busy=true;
+      try{const n=await ocrRed(v,v.videoWidth,v.videoHeight);if(!alive)return;
+        if(n){no.textContent=n;cur=n;ok.disabled=false;st.textContent=(n===last?'ثابت ✓ ':'')+'لو الرقم صح دوس تأكيد';last=n}
+        else{st.textContent='مش لاقي رقم أحمر — قرّب أو ثبّت';last=null}}
+      catch(e){}finally{busy=false}},350);
+  })();
 }
 function putDraft(o){const i=S.drafts.findIndex(x=>x.id===o.id);stamp(o);if(i>=0)S.drafts[i]=o;else S.drafts.push(o);DB.putDoc('permits',o.id,o)}
 function dashProcess(){
@@ -850,7 +877,7 @@ function viewDrafts(){
   const card=drs.map(dr=>`<div class="card"><h2>${esc(dr?driverName(dr):'بدون سواق')}</h2><div class="muted" style="margin:-6px 0 8px">${dr?esc([...new Set(by[dr].map(x=>lineName((schoolById(x.schoolId)||{}).lineId)))].join('، ')):'المدرسة من غير خط'}</div>
   <div class="wrap"><table class="t"><tr><th>المدرسة</th><th>ماكينة</th><th>40</th><th>أخرى</th><th>108</th><th>رقم الإذن</th><th></th></tr>${by[dr].sort((a,b)=>a.id.localeCompare(b.id)).map(x=>{const q=x.qty||{};return`<tr data-id="${esc(x.id)}"><td>${esc(schoolLabel(schoolById(x.schoolId)))}</td><td>${esc(x.dpos||'')}</td>
   ${['i1','io','i108'].map(k=>`<td><input class="qn" data-q="${k}" type="number" min="0" step="any" inputmode="decimal" value="${q[k]||''}" style="width:62px;min-height:36px;padding:2px 6px"></td>`).join('')}
-  <td style="white-space:nowrap"><input class="pn" type="number" inputmode="numeric" placeholder="رقم" style="width:92px;min-height:36px;padding:2px 6px"> <button class="btn sec sm cm" title="صوّر الإذن">📷</button><input class="cam" type="file" accept="image/*" capture="environment" hidden></td>
+  <td style="white-space:nowrap"><input class="pn" type="number" inputmode="numeric" placeholder="رقم" style="width:92px;min-height:36px;padding:2px 6px"> <button class="btn sec sm cm" title="صوّر الإذن">📷</button></td>
   <td style="white-space:nowrap"><button class="btn sm cf">تأكيد</button> <button class="btn sec sm sp" title="إذن تاني لنفس المدرسة">+</button> <button class="btn sec sm dx" title="مش اتصرف">×</button></td></tr>`}).join('')}</table></div></div>`).join('');
   const unm=(ctx.dunm||[]).length?`<div class="card"><h2>مدارس لسه مش مربوطة (${ctx.dunm.length})</h2><p class="muted">أول مرة بس: اختر المدرسة المناسبة لكل اسم من الداشبورد واحفظ الربط. بعد كده بتتعرف تلقائي بكود المدرسة.</p>
   ${ctx.dunm.map((u,i)=>`<div class="row" style="align-items:center;margin:6px 0"><div style="flex:1;min-width:210px"><b>${esc(u.name)}</b><div class="muted">${esc(u.code)} • ماكينة ${esc(u.pos)} • ${esc(Object.entries(u.q).map(([k,v])=>v+' '+((ITEMS.find(z=>z.id===k)||{}).short||k)).join('، '))}</div></div>
@@ -870,10 +897,7 @@ function viewDrafts(){
       S.drafts=S.drafts.filter(z=>z.id!==x.id);put('permits',rec);
       const sc=schoolById(rec.schoolId),dd=sc&&S.depts.find(z=>z.name===sc.dept);if(dd){const arr=((S.stats[sc.id]||[]).concat(P.mainQty(rec.qty))).slice(-12);S.stats[sc.id]=arr;DB.stat(dd.id,sc.id,arr)}
       toast('اتأكد الإذن '+no);viewDrafts()};
-    const cam=$('.cam',tr),cb=$('.cm',tr);cb.onclick=()=>cam.click();
-    cam.onchange=async()=>{const f=cam.files&&cam.files[0];cam.value='';if(!f)return;cb.disabled=true;cb.textContent='⏳';
-      try{const no=await readPermitNo(f);if(no){$('.pn',tr).value=no;toast('اتقرا الرقم '+no+' — راجعه على الورقة');$('.pn',tr).focus()}else toast('مقدرتش أقرا الرقم، صوّر تاني والرقم الأحمر واضح')}
-      catch(e){toast('القراءة محتاجة نت أول مرة: '+(e&&e.message||e))}finally{cb.disabled=false;cb.textContent='📷'}};
+    $('.cm',tr).onclick=()=>scanPermit(n=>{$('.pn',tr).value=n;toast('الرقم '+n+' — راجعه واضغط تأكيد');$('.pn',tr).focus()});
     $('.sp',tr).onclick=()=>{let n=2;while(S.drafts.some(z=>z.id===x.id.replace(/-\d+$/,'')+'-'+n))n++;const base=x.id.replace(/-\d+$/,'');putDraft({...x,id:base+'-'+n,qty:{},dq:{},edited:true,dpos:x.dpos});viewDrafts()};
     $('.dx',tr).onclick=()=>{if(!confirm('المدرسة دي ما اتصرفلهاش؟ هتتشال من المسودات.'))return;x.dismissed=true;putDraft(x);viewDrafts()}});
   const sv=$('#umsave');if(sv)sv.onclick=()=>{let n=0;$$('[data-um]').forEach(sel=>{if(!sel.value)return;const u=ctx.dunm[Number(sel.dataset.um)],s=schoolById(sel.value);if(!u||!s||s.dcode)return;
