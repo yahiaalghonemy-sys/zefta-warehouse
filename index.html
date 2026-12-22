@@ -815,8 +815,14 @@ async function ocrRed(src,sw,sh){
   const W=1000,k=Math.min(1,W/sw),w=Math.round(sw*k),h=Math.round(sh*k);
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(src,0,0,w,h);
   const x0=Math.round(w*.2),y0=Math.round(h*.1),cw=Math.round(w*.75),ch=Math.round(h*.5),d=cx.getImageData(x0,y0,cw,ch),a=d.data;
-  for(let i=0;i<a.length;i+=4){const red=a[i]-Math.max(a[i+1],a[i+2])>60;const v=red?0:255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}
-  const o=document.createElement('canvas');o.width=cw;o.height=ch;o.getContext('2d').putImageData(d,0,0);
+  const n=cw*ch,df=new Int16Array(n),hist=new Uint32Array(512);
+  for(let i=0,j=0;i<a.length;i+=4,j++){const v=a[i]-Math.max(a[i+1],a[i+2]);df[j]=v;hist[Math.max(0,Math.min(511,v+256))]++}
+  let acc=0,p995=0;for(let k=511;k>=0;k--){acc+=hist[k];if(acc>=n*0.005){p995=k-256;break}}
+  const th=Math.max(25,0.45*p995),mk=new Uint8Array(n);
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const j=y*cw+x;if(df[j]>th){mk[j]=1;if(x+1<cw)mk[j+1]=1;if(y+1<ch)mk[j+cw]=1}}
+  for(let i=0,j=0;i<a.length;i+=4,j++){const v=mk[j]?0:255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}
+  const o0=document.createElement('canvas');o0.width=cw;o0.height=ch;o0.getContext('2d').putImageData(d,0,0);
+  const o=document.createElement('canvas');o.width=cw*2;o.height=ch*2;const ox=o.getContext('2d');ox.imageSmoothingEnabled=true;ox.drawImage(o0,0,0,cw*2,ch*2);
   await loadTess();
   if(!ctx.tw){ctx.tw=await Tesseract.createWorker('eng');await ctx.tw.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'6'})}
   const r=await ctx.tw.recognize(o),m=(r.data.text||'').match(/\d{4,8}/g);
