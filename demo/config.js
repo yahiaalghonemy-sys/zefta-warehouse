@@ -2,6 +2,7 @@
 // ملحوظة: القيم دي مش أسرار، الحماية الحقيقية في قواعد Firestore وتسجيل الدخول.
 window.APP_CONFIG = {
   ownerEmail: "PUT_OWNER_GMAIL_HERE",
+  warehouse: "zefta",
   firebase: {
     apiKey: "PUT_API_KEY_HERE",
     authDomain: "PUT_PROJECT_ID_HERE.firebaseapp.com",
