@@ -71,6 +71,7 @@ header .pill{background:#ece8dd;color:var(--mu)}header .pill.ok{background:var(-
 .ib{border:1px solid var(--bd);background:#fff;color:var(--mu);border-radius:12px;min-width:42px;min-height:42px;font-size:18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
 .ib:hover{background:var(--p3);color:var(--p)}.ib.dx:hover{background:var(--badbg);color:var(--bad);border-color:#f2c4bc}
 .dr-q{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.dr-q.q4{grid-template-columns:repeat(4,1fr)}@media (max-width:480px){.dr-q.q4{grid-template-columns:repeat(2,1fr)}}
 .qf{display:flex;flex-direction:column;gap:3px;background:var(--p3);border-radius:12px;padding:6px 10px}.qf span{font-size:11px;font-weight:800;color:var(--p2)}
 .qf input{border:0;background:transparent;font:inherit;font-size:19px;font-weight:800;color:var(--p);width:100%;padding:0;min-height:28px;outline:none;text-align:right}
 .qf.z{background:#f4f4f1}.qf.z span{color:var(--mu)}.qf.z input{color:#a3acaa}
@@ -133,7 +134,8 @@ details.dd div{font-size:12.5px;color:var(--mu);padding-top:4px}
  header{padding:9px 12px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
  header h1 small{display:none}
  header h1{font-size:15px}
- .brand{min-width:0}
+ .brand{min-width:0;flex:1}
+ .hr{flex:none}
  #who span{display:none}
  header input[type=date]{max-width:138px;padding:4px 8px}
  nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:10px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:26px;padding:7px;gap:2px;justify-content:space-around;box-shadow:0 18px 40px -12px rgba(16,32,31,.35);z-index:40}
@@ -146,6 +148,12 @@ details.dd div{font-size:12.5px;color:var(--mu);padding-top:4px}
  #morebtn{display:flex}
  main{padding:12px}.card{padding:14px;border-radius:18px}
  .hero{padding:18px;border-radius:22px}.hero .big2{font-size:38px}.hero .hs{margin-inline-start:0;width:100%}.hero .hs div{flex:1 1 40%}
+}
+@media (max-width:480px){
+ header{gap:8px}header .logo{display:none}
+ header .bk{padding:0 9px}header .bk span{display:none}
+ header{flex-wrap:wrap}.hr{display:contents}.brand h1{white-space:nowrap}
+ header input[type=date]{order:4;flex:1 0 100%;max-width:none;min-height:34px;padding:2px 12px}
 }
 @media print{.rep-h{border-bottom:2px solid #000}header,nav,.noprint,#toast{display:none!important}body{background:#fff;padding:0}.card{border:0;box-shadow:none}.hero{display:none}}
 </style>
@@ -183,6 +191,7 @@ const CFG=window.APP_CONFIG||{};
 const FB_ON=!!(CFG.firebase&&CFG.firebase.apiKey&&CFG.firebase.projectId&&!/PUT_|…/.test(CFG.firebase.apiKey));
 const WH=CFG.warehouse||'main';
 const sumK=(q,ks)=>ks.reduce((a,k)=>a+((q&&q[k])||0),0);
+const milkOf=n=>Math.round((n||0)*4*100)/100; // كل كرتونة سادة 108 معاها 4 شرنك لبن
 const PROFILES={
  main:{title:'مخزن البسكوت',sub:'توزيع مدارس الغربية',ls:'warehouse_local_v2',mixedKinds:false,periods:{},
   items:[{id:'i1',name:'سادة 40 جم (رئيسي)',short:'سادة 40'},{id:'i2',name:'سادة 80 جم',short:'سادة 80'},{id:'i3',name:'عجوة 80 جم',short:'عجوة 80'},{id:'i4',name:'ويفر 45 جم',short:'ويفر 45'},{id:'i5',name:'لبن بالفواكه',short:'لبن'}],
@@ -203,7 +212,7 @@ const PROFILES={
   meals:(q,st)=>((q&&q.i1)||0)*st.mainPacks+((q&&q.i108)||0)*st.milkPacks,
   checks:q=>{const f=[],i1=q.i1||0,io=q.io||0,i108=q.i108||0,im=q.im||0;
     if(io!==i1)f.push(`أصناف أخرى (${io}) لا تساوي سادة 40 (${i1})`);
-    if(im!==i108*4)f.push(`شرنك اللبن (${im}) لا يساوي سادة 108 × 4 (${i108*4})`);
+    if(Math.abs(im-i108*4)>0.005)f.push(`شرنك اللبن (${im}) لا يساوي سادة 108 × 4 (${milkOf(i108)})`);
     if(i1>0&&i108>0)f.push('إذن مختلط (سادة 40 وسادة 108)');return f},
   pos:[{k:'posB',label:'قراءة ماكينة البسكوت (سادة 40 + أخرى)',short:'ماكينة البسكوت',items:['i1','io']},{k:'posM',label:'قراءة ماكينة اللبن (سادة 108 + شرنك)',short:'ماكينة اللبن',items:['i108','im']}],
   seed:()=>seedZefta()}
@@ -828,6 +837,11 @@ const dDriverOf=s=>{const l=S.lines.find(x=>x.id===s.lineId);return l?l.driverId
 const dQty=r=>{const [,, ,s40,oth,s108]=r,m=S.settings.mainPacks||120,k=S.settings.milkPacks||108;
   const q={};const a=Math.round(s40/m*100)/100,b=Math.round(oth/m*100)/100,c=Math.round(s108/k*100)/100;if(a)q.i1=a;if(b)q.io=b;if(c)q.i108=c;return q};
 
+// الداشبورد مش بيبعت شرنك اللبن: بنحسبه من سادة 108، وبنضيفه لقراءة ماكينة اللبن لأنها بتتقارن بمجموع الاتنين
+const HAS_MILK=ITEMS.some(i=>i.id==='im');
+const withMilk=x=>{const q=x.qty||{};if(!HAS_MILK||!(q.i108>0)||q.im!=null)return x;const im=milkOf(q.i108);
+  return{...x,qty:{...q,im},posM:x.posM!=null?Math.round((x.posM+im)*100)/100:x.posM}};
+
 // قراءة رقم الإذن (الأحمر المطبوع) من صورة بالكاميرا — Tesseract.js بيتحمل مرة ويتخزن في المتصفح
 function loadTess(){if(window.Tesseract)return Promise.resolve();const one=u=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=()=>{sc.remove();no(new Error('تعذر تحميل مكتبة القراءة من '+new URL(u).host))};document.head.appendChild(sc)});
   return one('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js').catch(()=>one('https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'))}
@@ -908,12 +922,12 @@ function viewDrafts(){
   const by={};open.forEach(x=>(by[x.driverId||'']=by[x.driverId||'']||[]).push(x));
   const drs=Object.keys(by).sort((a,b)=>driverName(a).localeCompare(driverName(b),'ar'));
   const baseNo=dr=>{if(ctx.lastNo&&ctx.lastNo[dr]!=null)return ctx.lastNo[dr];const l=S.permits.filter(p=>p.src==='dash'&&p.driverId===dr&&!p.void&&p.no>0).sort((a,b)=>(a.date<b.date?-1:a.date>b.date?1:a.no-b.no));return l.length?l[l.length-1].no:null};
-  const LAB={i1:'سادة 40',io:'أخرى',i108:'سادة 108'};
+  const LAB={i1:'سادة 40',io:'أخرى',i108:'سادة 108',im:'لبن شرنك'},DK=['i1','io','i108'].concat(HAS_MILK?['im']:[]);
   const card=drs.map(dr=>{const rows=by[dr].sort((a,b)=>a.id.localeCompare(b.id)),bn=baseNo(dr),tot=rows.length;
   return`<div class="card dc" data-dr="${esc(dr)}"><div class="dc-h"><div><h2>${esc(dr?driverName(dr):'بدون سواق')}</h2><div class="muted">${dr?esc([...new Set(rows.map(x=>lineName((schoolById(x.schoolId)||{}).lineId)))].join('، ')):'المدرسة من غير خط'}</div></div><div class="dc-b"><b>${tot}</b><span>متبقي</span></div></div>
   ${bn!=null?`<div class="dc-n">آخر رقم إذن للسواق: <b>${bn}</b> — الرقم الجاي المقترح <b>${bn+1}</b></div>`:`<div class="dc-n dim">اكتب رقم أول إذن للسواق، والباقي بيتقترح بالترتيب</div>`}
-  ${rows.map((x,ix)=>{const q=x.qty||{};return`<div class="dr" data-id="${esc(x.id)}"><div class="dr-h"><div class="dr-n">${esc(schoolLabel(schoolById(x.schoolId)))}</div>${x.dpos?`<span class="chip">ماكينة ${esc(x.dpos)}</span>`:''}<button class="ib dx" title="مش اتصرف">×</button></div>
-  <div class="dr-q">${['i1','io','i108'].map(k=>`<label class="qf${q[k]?'':' z'}"><span>${LAB[k]}</span><input class="qn" data-q="${k}" type="number" min="0" step="any" inputmode="decimal" value="${q[k]||''}"></label>`).join('')}</div>
+  ${rows.map((x,ix)=>{const q=withMilk(x).qty||{};return`<div class="dr" data-id="${esc(x.id)}"><div class="dr-h"><div class="dr-n">${esc(schoolLabel(schoolById(x.schoolId)))}</div>${x.dpos?`<span class="chip">ماكينة ${esc(x.dpos)}</span>`:''}<button class="ib dx" title="مش اتصرف">×</button></div>
+  <div class="dr-q${HAS_MILK?' q4':''}">${DK.map(k=>`<label class="qf${q[k]?'':' z'}"><span>${LAB[k]}</span><input class="qn" data-q="${k}" type="number" min="0" step="any" inputmode="decimal" value="${q[k]||''}"></label>`).join('')}</div>
   <div class="dr-a"><div class="pnw"><input class="pn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done" placeholder="رقم الإذن"><button class="ib cm" title="صوّر الإذن">📷</button></div><button class="btn cf">تأكيد ↵</button><button class="ib sp" title="إذن تاني لنفس المدرسة">+</button></div></div>`}).join('')}</div>`}).join('');
   const unm=(ctx.dunm||[]).length?`<div class="card"><h2>مدارس لسه مش مربوطة (${ctx.dunm.length})</h2><p class="muted">أول مرة بس: اختر المدرسة المناسبة لكل اسم من الداشبورد واحفظ الربط. بعد كده بتتعرف تلقائي بكود المدرسة.</p>
   ${ctx.dunm.map((u,i)=>`<div class="row" style="align-items:center;margin:6px 0"><div style="flex:1;min-width:210px"><b>${esc(u.name)}</b><div class="muted">${esc(u.code)} • ماكينة ${esc(u.pos)} • ${esc(Object.entries(u.q).map(([k,v])=>v+' '+((ITEMS.find(z=>z.id===k)||{}).short||k)).join('، '))}</div></div>
@@ -922,10 +936,11 @@ function viewDrafts(){
   app.innerHTML=`<div class="card"><h2>مسودات الداشبورد</h2><p class="muted" style="margin:0 0 8px">الكميات اللي اتقرت على الماكينات النهارده، جاهزة بالمدرسة والسواق. اكتب رقم الإذن الورقي واضغط تأكيد.</p>
   <div class="tiles"><div class="tile"><b>${open.length}</b><span>مسودة</span></div><div class="tile"><b>${done.length}</b><span>اتأكدت</span></div><div class="tile"><b>${fmtN(cs(open,'i1'))}</b><span>سادة 40 (كرتونة)</span></div><div class="tile"><b>${fmtN(cs(open,'i108'))}</b><span>سادة 108 (كرتونة)</span></div></div>
   <p class="muted" style="margin:10px 0 0">${pay?'آخر قراءة للداشبورد: '+new Date(pay.at).toLocaleTimeString('ar-EG'):'مفيش قراءة لليوم ده لسه. اطلب من Claude «حدّث الداشبورد».'}</p></div>${unm}${card||(pay?'<div class="card"><p class="muted" style="margin:0">مفيش مسودات مفتوحة.</p></div>':'')}`;
-  $$('.dr').forEach(tr=>{const x=S.drafts.find(z=>z.id===tr.dataset.id);if(!x)return;
-    const rd=()=>{const q={};$$('[data-q]',tr).forEach(i=>{const n=Number(i.value);if(n>0)q[i.dataset.q]=n});return q};
+  $$('.dr').forEach(tr=>{const x0=S.drafts.find(z=>z.id===tr.dataset.id);if(!x0)return;const x=withMilk(x0);
+    const rd=()=>{const q={};$$('[data-q]',tr).forEach(i=>{const n=Number(i.value);if(n>0)q[i.dataset.q]=n});if(HAS_MILK&&q.i108>0&&q.im==null)q.im=0;return q};
     const pn=$('.pn',tr);pn.addEventListener('input',()=>pn.classList.remove('sg'));
-    $$('[data-q]',tr).forEach(i=>i.onchange=()=>{x.qty=rd();x.edited=true;if(P.pos.length>1){x.posB=null;x.posM=null}putDraft(x);i.closest('.qf').classList.toggle('z',!i.value)});
+    $$('[data-q]',tr).forEach(i=>i.onchange=()=>{const mi=$('[data-q="im"]',tr);if(mi&&i.dataset.q==='i108'){mi.value=milkOf(Number(i.value))||'';mi.closest('.qf').classList.toggle('z',!mi.value)}
+      x.qty=rd();x.edited=true;if(P.pos.length>1){x.posB=null;x.posM=null}putDraft(x);i.closest('.qf').classList.toggle('z',!i.value)});
     const confirmRow=()=>{const no=toN(pn.value);if(!isFinite(no)||no<=0||Math.floor(no)!==no)return toast('اكتب رقم الإذن');
       const q=rd();if(!P.hasMain(q))return toast(P.mainMsg);
       if(!x.driverId)return toast('المدرسة دي من غير سواق — اربط الخط بسواق الأول');
